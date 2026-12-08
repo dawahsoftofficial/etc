@@ -1,5 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { signOutAction } from "@/app/admin/login/actions";
+import { siteVisibility } from "@/lib/site-gate";
+import { SITE_PREFIX } from "@/lib/site-path";
 
 export function TopBar({ user }: { user: { name: string; email: string; role: string } }) {
   const initials = user.name
@@ -11,7 +13,7 @@ export function TopBar({ user }: { user: { name: string; email: string; role: st
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-end gap-3 border-b border-line bg-white/90 px-4 backdrop-blur sm:px-6">
       <a
-        href="/"
+        href={siteVisibility(process.env.SITE_VISIBILITY) === "public" ? "/" : SITE_PREFIX}
         target="_blank"
         rel="noopener"
         className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-green-700 hover:bg-mint-50"

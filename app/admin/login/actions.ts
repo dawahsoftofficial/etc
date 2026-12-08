@@ -2,15 +2,11 @@
 
 import { AuthError } from "next-auth";
 import { signIn, signOut } from "@/auth";
+import { safeNext } from "@/lib/safe-next";
 
 type LoginState = { error?: string; email?: string };
 
 const LOGIN_ERROR = "Email or password is incorrect, or the account is locked. Try again in 15 minutes.";
-
-function safeNext(raw: FormDataEntryValue | null): string {
-  const next = typeof raw === "string" ? raw : "";
-  return next.startsWith("/admin") && !next.startsWith("//") && next !== "/admin/login" ? next : "/admin";
-}
 
 export async function loginAction(_prev: LoginState, fd: FormData): Promise<LoginState> {
   const email = String(fd.get("email") ?? "");

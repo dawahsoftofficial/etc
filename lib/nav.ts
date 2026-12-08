@@ -1,4 +1,6 @@
 // Site navigation, ported from mockup/assets/js/partials.js (NAV) with routes mapped to the Next.js app.
+import { withoutSitePrefix } from "./site-path";
+
 export type NavId = "about" | "tests" | "candidate" | "institutions" | "quality" | "news" | "gallery" | "resources" | "contact";
 export type NavItem = { id: NavId; label: string; href: string; blurb: string; links: [label: string, href: string][] };
 
@@ -128,7 +130,8 @@ const HIDDEN_FROM_HEADER: NavId[] = ["candidate", "institutions"];
 export const HEADER_NAV: NavItem[] = NAV.filter((item) => !HIDDEN_FROM_HEADER.includes(item.id));
 
 /** The nav section a pathname belongs to (detail pages map to their parent; FAQs sit under Candidate Services). */
-export function activeSection(pathname: string): NavId | undefined {
+export function activeSection(rawPath: string): NavId | undefined {
+  const pathname = withoutSitePrefix(rawPath);
   if (pathname === "/faqs") return "candidate";
   const seg = pathname.split("/")[1];
   const map: Record<string, NavId> = {
