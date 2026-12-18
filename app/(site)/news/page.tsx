@@ -62,7 +62,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
             </ol>
           </nav>
           <p className="eyebrow mt-8">News &amp; Notices</p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">Official announcements</h1>
+          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">Official Announcements</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/80">
             Registration, schedules, results and recruitment notices from the Education Testing Council.
           </p>

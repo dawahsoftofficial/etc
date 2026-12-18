@@ -1,4 +1,3 @@
-import type { FaqCategory } from "@prisma/client";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionItem, ConfirmAction } from "@/components/admin/ActionButtons";
@@ -7,7 +6,8 @@ import { RowActions } from "@/components/admin/RowActions";
 import { PublishedBadge } from "@/components/admin/StatusBadge";
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
-import { FAQ_CATEGORY } from "@/lib/labels";
+import { htmlToText } from "@/lib/format";
+import { FAQ_CATEGORY, FAQ_CATEGORY_ORDER } from "@/lib/labels";
 import { can } from "@/lib/rbac";
 import { deleteFaq, moveFaq, setFaqPublished } from "./actions";
 
@@ -18,7 +18,7 @@ export default async function FaqsAdminPage() {
   const user = await requireUser("content:write");
   const faqs = await prisma.faq.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] });
   const canDelete = can(user.role, "content:delete");
-  const groups = (Object.keys(FAQ_CATEGORY) as FaqCategory[]).map((c) => ({ category: c, items: faqs.filter((f) => f.category === c) }));
+  const groups = FAQ_CATEGORY_ORDER.map((c) => ({ category: c, items: faqs.filter((f) => f.category === c) }));
 
   return (
     <>
@@ -43,7 +43,7 @@ export default async function FaqsAdminPage() {
                       <Link href={`/admin/faqs/${f.id}`} className="font-semibold text-ink hover:text-green-700 hover:underline">
                         {f.question}
                       </Link>
-                      <p className="mt-0.5 line-clamp-1 text-sm text-muted">{f.answer}</p>
+                      <p className="mt-0.5 line-clamp-1 text-sm text-muted">{htmlToText(f.answer)}</p>
                     </div>
                     <PublishedBadge published={f.published} />
                     <RowActions label={f.question}>

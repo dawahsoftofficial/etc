@@ -5,9 +5,9 @@ import { RESOURCE_TYPE } from "@/lib/labels";
 import type { ResourceCard as ResourceCardData } from "@/lib/content/types";
 import { SampleChip } from "./StatusChip";
 
-const TYPE_ICON: Record<ResourceType, IconName> = { SYLLABUS: "file", SAMPLE_PAPER: "register", GUIDE: "help", POLICY: "shield" };
+const TYPE_ICON: Record<ResourceType, IconName> = { SYLLABUS: "file", SAMPLE_PAPER: "register", GUIDE: "help", NOTIFICATION: "shield" };
 
-/** Downloadable PDF card (mockup R.resourceCard). */
+/** Downloadable document card (mockup R.resourceCard). */
 export function ResourceCard({ resource: r }: { resource: ResourceCardData }) {
   return (
     <li className="group relative flex gap-4 rounded-xl border border-line bg-white p-5 hover:border-green-700 hover:shadow-card">
@@ -27,7 +27,7 @@ export function ResourceCard({ resource: r }: { resource: ResourceCardData }) {
           </a>
         </h3>
         <p className="mt-1 text-xs text-muted">
-          PDF · {r.sizeLabel} · Updated {formatDate(r.date)}
+          {r.fileKind} · {r.sizeLabel} · Updated {formatDate(r.date)}
         </p>
       </div>
       <Icon name="download" className="h-5 w-5 shrink-0 self-center text-gold-500" />

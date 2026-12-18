@@ -53,7 +53,7 @@ export function ResourceForm({ action, resource: r, tests }: { action: FormActio
           />
           <DateField name="date" label="Document date" required defaultValue={r.date} hint="Shown as “Updated …”." />
         </div>
-        <MediaPicker name="mediaId" label="PDF" accept="pdf" required value={r.media} />
+        <MediaPicker name="mediaId" label="File" accept="document" required value={r.media} hint="PDF, Word or Excel." />
       </Panel>
     </AdminForm>
   );

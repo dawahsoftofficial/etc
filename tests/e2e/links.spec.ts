@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 // Port of the mockup's links test: every internal link reachable from the 13 templates resolves (no 404s).
-const START = ["/", "/about", "/tests", "/tests/usat", "/candidate-services", "/institutions", "/quality", "/news", "/news/usat-reg-dec-2026", "/resources", "/faqs", "/contact"];
+const START = ["/", "/about", "/tests", "/tests/usat", "/candidate-services", "/institutions", "/quality", "/news", "/news/public-notice-gre-hat-general-haat-subject-tests-fall-2027", "/resources", "/faqs", "/contact"];
 
 test("no internal link returns 404", async ({ page, request }) => {
   test.setTimeout(300_000);

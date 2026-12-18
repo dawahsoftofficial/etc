@@ -131,9 +131,9 @@ describe("resource filters", () => {
     expect(parseResourceFilters({ type: "Sample paper" }, ["lat"])).toEqual({ page: 1 });
   });
   test("resourceWhere", () => {
-    expect(resourceWhere({ type: "POLICY", test: "general", q: "means", page: 1 })).toEqual({
+    expect(resourceWhere({ type: "GUIDE", test: "general", q: "means", page: 1 })).toEqual({
       published: true,
-      type: "POLICY",
+      type: "GUIDE",
       testId: null,
       title: { contains: "means" },
     });

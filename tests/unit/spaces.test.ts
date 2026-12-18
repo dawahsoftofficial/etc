@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { assertEtcUploadKey, buildUploadKey, checkUpload, sniffMime, UPLOAD_RULES } from "@/lib/upload-rules";
+import { assertEtcUploadKey, buildUploadKey, checkUpload, declaredMime, EXCEL_XLS, EXCEL_XLSX, fileKind, sniffMime, UPLOAD_RULES, WORD_DOC, WORD_DOCX } from "@/lib/upload-rules";
 
 const d = new Date("2026-10-22T10:00:00Z");
 
@@ -7,6 +7,8 @@ describe("upload keys", () => {
   test("keys live under ETC/uploads/yyyy/mm with a uuid and a slug of the file name", () => {
     expect(buildUploadKey("USAT Syllabus (E).PDF", "application/pdf", d, "3f2a")).toBe("ETC/uploads/2026/10/3f2a-usat-syllabus-e.pdf");
     expect(buildUploadKey("Hero photo.jpeg", "image/jpeg", d, "ab12")).toBe("ETC/uploads/2026/10/ab12-hero-photo.jpg");
+    expect(buildUploadKey("Answer Key.DOCX", WORD_DOCX, d, "ab12")).toBe("ETC/uploads/2026/10/ab12-answer-key.docx");
+    expect(buildUploadKey("Merit list.xls", EXCEL_XLS, d, "ab12")).toBe("ETC/uploads/2026/10/ab12-merit-list.xls");
   });
   test("names with nothing usable fall back to 'file'", () => {
     expect(buildUploadKey("داخلہ.pdf", "application/pdf", d, "ab")).toBe("ETC/uploads/2026/10/ab-file.pdf");
@@ -16,6 +18,7 @@ describe("upload keys", () => {
   });
   test("assertEtcUploadKey refuses anything outside ETC/uploads", () => {
     expect(() => assertEtcUploadKey("ETC/uploads/2026/10/ab-file.pdf")).not.toThrow();
+    for (const ok of ["doc", "docx", "xls", "xlsx"]) expect(() => assertEtcUploadKey(`ETC/uploads/2026/10/ab-file.${ok}`)).not.toThrow();
     for (const bad of ["ETC/mockup/x.jpg", "ETC/uploads/2026/10/../../x.pdf", "other/ETC/uploads/2026/10/a.pdf", "ETC/uploads/2026/10/a.exe", "/ETC/uploads/2026/10/a.pdf"]) {
       expect(() => assertEtcUploadKey(bad), bad).toThrow("Refusing key outside ETC/uploads/");
     }
@@ -29,8 +32,18 @@ describe("checkUpload", () => {
     expect(checkUpload({ mime: "image/png", size: 5 * 1024 * 1024 + 1, filename: "a.png" })).toEqual({ ok: false, error: "Images must be 5 MB or smaller." });
     expect(checkUpload({ mime: "image/webp", size: 5 * 1024 * 1024, filename: "a.webp" })).toEqual({ ok: true });
   });
-  test("only PDF, JPG, PNG and WebP are accepted", () => {
-    expect(checkUpload({ mime: "image/svg+xml", size: 10, filename: "a.svg" })).toEqual({ ok: false, error: "Only PDF, JPG, PNG or WebP files can be uploaded." });
+  test("only PDF, Word, Excel, JPG, PNG and WebP are accepted", () => {
+    expect(checkUpload({ mime: "image/svg+xml", size: 10, filename: "a.svg" })).toEqual({ ok: false, error: "Only PDF, Word, Excel, JPG, PNG or WebP files can be uploaded." });
+    expect(checkUpload({ mime: WORD_DOCX, size: 10, filename: "key.docx" })).toEqual({ ok: true });
+    expect(checkUpload({ mime: EXCEL_XLSX, size: 15 * 1024 * 1024 + 1, filename: "a.xlsx" })).toEqual({ ok: false, error: "Excel files must be 15 MB or smaller." });
+  });
+  test("Office files reported without a type fall back to their extension", () => {
+    expect(declaredMime({ type: "", name: "Key.DOC" })).toBe(WORD_DOC);
+    expect(declaredMime({ type: "application/octet-stream", name: "list.xlsx" })).toBe(EXCEL_XLSX);
+    expect(declaredMime({ type: "image/png", name: "a.png" })).toBe("image/png");
+    expect(declaredMime({ type: "", name: "a.exe" })).toBe("");
+    expect(fileKind(WORD_DOCX)).toBe("Word");
+    expect(fileKind("text/html")).toBe("File");
   });
   test("the file name extension must match the type", () => {
     expect(checkUpload({ mime: "application/pdf", size: 10, filename: "a.exe" }).ok).toBe(false);
@@ -48,6 +61,17 @@ describe("sniffMime", () => {
     expect(sniffMime(bytes(0xff, 0xd8, 0xff, 0xe0))).toBe("image/jpeg");
     expect(sniffMime(bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a))).toBe("image/png");
     expect(sniffMime(new TextEncoder().encode("RIFF\x00\x00\x00\x00WEBPVP8 "))).toBe("image/webp");
+  });
+  test("tells Word from Excel inside Office containers", () => {
+    const enc = (t: string) => new TextEncoder().encode(t);
+    const utf16 = (t: string) => [...t].flatMap((c) => [c.charCodeAt(0), 0]);
+    const ole = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1];
+    expect(sniffMime(new Uint8Array([...ole, 0, 0, ...utf16("WordDocument")]))).toBe(WORD_DOC);
+    expect(sniffMime(new Uint8Array([...ole, 0, 0, ...utf16("Workbook")]))).toBe(EXCEL_XLS);
+    expect(sniffMime(new Uint8Array([...ole, 0, 0]))).toBeNull();
+    expect(sniffMime(enc("PK\x03\x04....[Content_Types].xml word/document.xml"))).toBe(WORD_DOCX);
+    expect(sniffMime(enc("PK\x03\x04....[Content_Types].xml xl/workbook.xml"))).toBe(EXCEL_XLSX);
+    expect(sniffMime(enc("PK\x03\x04....evil/payload.js"))).toBeNull();
   });
   test("anything else is null (a renamed executable or HTML file)", () => {
     expect(sniffMime(new TextEncoder().encode("MZ\x90\x00"))).toBeNull();

@@ -58,6 +58,9 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
               Check individual scores
             </PortalLink>
           )}
+          <Link href="/answer-keys" className="ml-3 mt-6 inline-flex items-center gap-2 rounded-md px-4 py-2.5 font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
+            Answer keys
+          </Link>
         </div>
       </section>
 

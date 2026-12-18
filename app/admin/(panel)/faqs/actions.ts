@@ -1,9 +1,10 @@
 "use server";
 
-import { defineAction } from "@/lib/admin/action";
+import { defineAction, UserFacingError } from "@/lib/admin/action";
 import { updateLocked } from "@/lib/admin/lock";
 import type { SaveData } from "@/lib/admin/result";
 import { prisma } from "@/lib/db";
+import { sanitizeRichText } from "@/lib/sanitize";
 import { faqForm, idInput, moveInput, publishInput } from "@/lib/validation/admin";
 
 export const saveFaq = defineAction({
@@ -13,7 +14,9 @@ export const saveFaq = defineAction({
   action: (i) => (i.id ? "UPDATE" : "CREATE"),
   tags: ["faqs"],
   async run(input): Promise<SaveData & { question: string }> {
-    const data = { category: input.category, question: input.question, answer: input.answer, published: input.published };
+    const answer = sanitizeRichText(input.answer);
+    if (!answer) throw new UserFacingError("Answer is required.");
+    const data = { category: input.category, question: input.question, answer, published: input.published };
     if (input.id) {
       await updateLocked(prisma.faq, input.id, input.updatedAt, data);
       const f = await prisma.faq.findUniqueOrThrow({ where: { id: input.id }, select: { updatedAt: true } });

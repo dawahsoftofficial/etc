@@ -48,7 +48,7 @@ export default async function Page() {
           </nav>
           <p className="eyebrow mt-8">Candidate Services</p>
           <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-semibold leading-tight max-w-2xl">
-            Everything you need, from registration to results
+            Everything You Need, from Registration to Results
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">
             Clear guidance on every step, with direct links to the official ETC portal for registration, admit cards and results.
@@ -58,7 +58,7 @@ export default async function Page() {
       {/* Four services */}
       <section aria-labelledby="svc-title" className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <h2 id="svc-title" className="sr-only">
-          Candidate services
+          Candidate Services
         </h2>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <li id="register" className="scroll-mt-48 flex flex-col rounded-2xl border border-line p-6">
@@ -152,7 +152,7 @@ export default async function Page() {
             <div>
               <p className="eyebrow">Plan ahead</p>
               <h2 id="schedule-title" className="mt-3 font-serif text-3xl font-semibold text-green-700">
-                Upcoming test schedule
+                Upcoming Test Schedule
               </h2>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default async function Page() {
           <div className="lg:col-span-4">
             <p className="eyebrow">Test day</p>
             <h2 id="day-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-              Your test-day journey
+              Your Test-Day Journey
             </h2>
             <p className="mt-4 text-muted">The same steps, the same rules and the same timing for every candidate, in every city.</p>
             <div className="mt-8 rounded-2xl bg-green-900 p-6 text-white on-dark">
@@ -332,7 +332,7 @@ export default async function Page() {
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <p className="eyebrow">Transparency</p>
           <h2 id="rights-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-            Our commitment to candidates
+            Our Commitment to Candidates
           </h2>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <div className="rounded-2xl bg-white p-7 ring-1 ring-line">
@@ -405,8 +405,8 @@ export default async function Page() {
                 Cases of alleged unfair means are heard by ETC’s independent Quality Assurance Department through a set, documented
                 procedure. The candidate is always heard before a decision is made.
               </p>
-              <Link href="/resources?type=policy" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold hover:text-gold-300">
-                Read the unfair means policy
+              <Link href="/resources?type=guide" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold hover:text-gold-300">
+                Read ETC’s SOPs and instructions
               </Link>
             </div>
             <div id="accessibility" className="scroll-mt-40 rounded-2xl bg-white p-7 ring-1 ring-line">
@@ -451,7 +451,7 @@ export default async function Page() {
       <section className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-col gap-6 rounded-2xl bg-mint-50 p-8 sm:flex-row sm:items-center sm:justify-between ring-1 ring-line">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-green-700">Still have a question?</h2>
+            <h2 className="font-serif text-2xl font-semibold text-green-700">Still Have a Question?</h2>
             <p className="mt-1 text-muted">Browse answers to common questions, or contact the ETC helpline.</p>
           </div>
           <div className="flex flex-wrap gap-3">

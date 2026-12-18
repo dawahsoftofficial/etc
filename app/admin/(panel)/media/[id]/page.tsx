@@ -6,6 +6,7 @@ import { TextArea } from "@/components/admin/fields/TextField";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Icon } from "@/components/ui/icon";
 import { isImage, toMediaItem } from "@/lib/admin/media";
+import { fileKind } from "@/lib/upload-rules";
 import { findMediaUsage } from "@/lib/admin/media-usage";
 import { formDataToObject } from "@/lib/admin/form-data";
 import { requireUser } from "@/lib/auth/session";
@@ -104,7 +105,7 @@ export default async function MediaItemPage({ params }: { params: Promise<{ id: 
             <img src={m.url} alt={m.alt} className="max-h-[28rem] w-full rounded-md bg-mint-50 object-contain" />
           ) : (
             <a href={m.url} target="_blank" rel="noopener" className="flex items-center gap-3 rounded-md bg-mint-50 p-6 text-green-700 hover:underline">
-              <Icon name="file" className="h-8 w-8" /> Open PDF
+              <Icon name="file" className="h-8 w-8" /> Open {fileKind(m.mime)} file
             </a>
           )}
           <TextArea

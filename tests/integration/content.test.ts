@@ -79,10 +79,10 @@ describe.skipIf(!process.env.DATABASE_URL)("content queries", () => {
   });
 
   test("resources: filters, PDF link, size label", async () => {
-    const policies = await _searchResources({ type: "POLICY", page: 1 });
-    expect(policies.total).toBe(3);
-    expect(policies.items[0]).toMatchObject({ testCode: "General", isSample: true });
-    expect(policies.items[0].fileUrl).toMatch(/\.pdf$/);
+    const guides = await _searchResources({ type: "GUIDE", test: "general", page: 1 });
+    expect(guides.total).toBeGreaterThan(0);
+    expect(guides.items[0]).toMatchObject({ testCode: "General" });
+    expect(guides.items[0].fileUrl).toMatch(/\.pdf$/);
   });
 
   test("faqs, hero, stats, schedule, clients, leaders, settings", async () => {

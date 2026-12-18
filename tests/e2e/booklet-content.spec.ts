@@ -30,15 +30,17 @@ test("home: the record in numbers", async ({ page }) => {
   await expect(numbers).not.toContainText("230,685");
 });
 
-test("about: current figures, international administration, vision and the five priorities", async ({ page }) => {
+test("about: HEC's ETC overview (set-up notification, vision, mission, objectives) and current figures", async ({ page }) => {
   await page.goto("/about");
   await expect(page.locator("#history")).toContainText("203 test centres in 40 cities");
-  await expect(page.locator("#overview")).toContainText("United Arab Emirates, Saudi Arabia, Afghanistan, Bangladesh and Sri Lanka");
-  await expect(page.locator("#vision")).toContainText("with an unwavering commitment to quality, fairness and excellence");
-  const roadmap = page.locator("#roadmap");
-  for (const p of ["Digital transformation", "Research and innovation", "Quality and certification", "Institutional capacity", "Stakeholder confidence"]) {
-    await expect(roadmap.getByText(p, { exact: true })).toBeVisible();
-  }
+  const overview = page.locator("#overview");
+  await expect(overview).toContainText("No. 19-54 HEC/HRM/14/584, dated 25 January 2017");
+  await expect(overview).toContainText("34th meeting");
+  await expect(overview).toContainText("United Arab Emirates, Saudi Arabia, Afghanistan, Bangladesh and Sri Lanka");
+  await expect(page.locator("#vision")).toContainText("uncompromising commitment to quality, equity and fairness");
+  await expect(page.locator("#vision")).toContainText("SAT, GRE and GMAT");
+  await expect(page.locator("#vision ol li")).toHaveCount(7);
+  await expect(page.locator("#roadmap")).toHaveCount(0);
 });
 
 test("quality: item bank size, expert reviews, item analysis rules, reliability and validity, and the glossary", async ({ page }) => {
@@ -55,7 +57,7 @@ test("quality: item bank size, expert reviews, item analysis rules, reliability 
   await expect(ps).toContainText("Test–retest");
   await expect(ps).toContainText("Criterion relationships");
   const glossary = page.locator("#glossary");
-  await expect(glossary.getByRole("heading", { name: "Assessment glossary" })).toBeVisible();
+  await expect(glossary.getByRole("heading", { name: "Assessment Glossary" })).toBeVisible();
   await expect(glossary.locator("dt")).toHaveCount(25);
   await expect(page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Glossary" })).toHaveAttribute("href", "#glossary");
 });
@@ -80,7 +82,7 @@ test("contact details from the booklet", async ({ page }) => {
   await expect(page.locator("main")).not.toContainText("[to be provided]");
 });
 
-test("updated A4 profile: NSCT, result validity, 48 clients, values and vision", async ({ page }) => {
+test("updated A4 profile: NSCT, result validity, 48 clients and vision", async ({ page }) => {
   await page.goto("/tests/nsct");
   await expect(page.getByRole("heading", { level: 1, name: "National Skill Competency Test" })).toBeVisible();
   await page.goto("/tests/law-gat");
@@ -89,7 +91,6 @@ test("updated A4 profile: NSCT, result validity, 48 clients, values and vision",
   await expect(page.locator("#client-groups li")).toHaveCount(48);
   await page.goto("/about");
   await expect(page.locator("#vision")).toContainText("Be the enabler for coming generations of students");
-  await expect(page.locator("#vision ul li")).toHaveCount(7);
   // site photos come from DigitalOcean Spaces, not the app server
   await page.goto("/about#leadership");
   for (const id of ["chairman", "executive-director", "ceo"]) {

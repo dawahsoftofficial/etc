@@ -45,7 +45,7 @@ export default async function ResourcesAdminPage({ searchParams }: { searchParam
     <>
       <PageHeader
         title="Resources"
-        description="Syllabi, sample papers, guides and policies in the public resource library."
+        description="Syllabi, sample papers, guides and notifications in the public resource library."
         actions={<PrimaryLink href="/admin/resources/new" icon="upload">New resource</PrimaryLink>}
       />
       <DataTable

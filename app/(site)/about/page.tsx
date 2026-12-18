@@ -35,7 +35,7 @@ export default async function Page() {
             </ol>
           </nav>
           <p className="eyebrow mt-8">About the Education Testing Council</p>
-          <h1 className="mt-3 font-serif text-4xl sm:text-6xl font-semibold leading-[1.08] max-w-3xl">HEC’s own national testing arm</h1>
+          <h1 className="mt-3 font-serif text-4xl sm:text-6xl font-semibold leading-[1.08] max-w-3xl">HEC’s Own National Testing Arm</h1>
           <p className="mt-5 max-w-2xl text-lg text-white/85">
             Publicly owned, run as an autonomous and self-financing body, and legally responsible for key national tests such as LAT and
             LAW-GAT.
@@ -79,17 +79,17 @@ export default async function Page() {
           </li>
           <li>
             <a className="block whitespace-nowrap px-3 py-3.5 text-muted hover:text-green-700" href="#vision">
-              Vision & values
+              Vision & mission
+            </a>
+          </li>
+          <li>
+            <a className="block whitespace-nowrap px-3 py-3.5 text-muted hover:text-green-700" href="#objectives">
+              Objectives
             </a>
           </li>
           <li>
             <a className="block whitespace-nowrap px-3 py-3.5 text-muted hover:text-green-700" href="#governance">
               Governance
-            </a>
-          </li>
-          <li>
-            <a className="block whitespace-nowrap px-3 py-3.5 text-muted hover:text-green-700" href="#roadmap">
-              Roadmap
             </a>
           </li>
         </ul>
@@ -99,20 +99,20 @@ export default async function Page() {
         <div className="lg:col-span-7" data-reveal>
           <p className="eyebrow">Overview</p>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-            Standardized, centralized and secure assessment
+            HEC’s Independent, Transparent Testing Service
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-ink/90">
-            The Education Testing Council (ETC) is Pakistan’s public-sector national testing body, set up under the Higher Education
-            Commission (HEC) Ordinance to provide standardized, centralized and secure assessment for education and professional
-            opportunities.
+            The Education Testing Council (ETC) was set up by the Higher Education Commission of Pakistan (HEC) vide notification
+            No. 19-54 HEC/HRM/14/584, dated 25 January 2017.
           </p>
           <p className="mt-4 leading-relaxed text-ink/80">
-            Tests are designed to a fixed plan, delivered under the same conditions everywhere, and scored in the same way for every
-            candidate — so results from different cities, sessions and test forms can be compared fairly.
+            In August 2018, the Supreme Court of Pakistan directed HEC to conduct assessment tests for admission into LLB degree
+            programmes and for the enrolment of law graduates with the Pakistan Bar Council.
           </p>
           <p className="mt-4 leading-relaxed text-ink/80">
-            The Council supports candidates, universities, scholarship programmes, government departments and regulatory bodies. Its
-            work brings test design, item development, secure delivery, scoring and reporting into one assessment system.
+            Recognizing the need for a state-of-the-art, independent, financially viable, transparent and accountable testing service
+            provider, the Commission approved the establishment of a revamped Education Testing Council in its 34th meeting, held on
+            30–31 August 2018.
           </p>
           <p className="mt-4 leading-relaxed text-ink/80">
             ETC operates through 203 test centres in 40 cities, with capacity for about 100,000 candidates in a shift. It also conducts
@@ -122,20 +122,20 @@ export default async function Page() {
         </div>
         <dl className="lg:col-span-5 grid grid-cols-2 gap-4 content-start" data-reveal>
           <div className="rounded-xl bg-mint-50 p-5">
-            <dt className="text-sm text-muted">Standardized</dt>
-            <dd className="mt-1 text-sm">Same rules, same conditions, same scoring for every candidate.</dd>
+            <dt className="text-sm text-muted">Set up</dt>
+            <dd className="mt-1 text-sm">25 January 2017, by HEC notification No. 19-54 HEC/HRM/14/584.</dd>
           </div>
           <div className="rounded-xl bg-cream-50 p-5">
-            <dt className="text-sm text-muted">Centralized</dt>
-            <dd className="mt-1 text-sm">One national system for design, printing, delivery and results.</dd>
+            <dt className="text-sm text-muted">Supreme Court direction</dt>
+            <dd className="mt-1 text-sm">August 2018: tests for LLB admission and law graduates’ enrolment.</dd>
           </div>
           <div className="rounded-xl bg-cream-50 p-5">
-            <dt className="text-sm text-muted">Secure</dt>
-            <dd className="mt-1 text-sm">Controlled handling of papers, data and materials at every step.</dd>
+            <dt className="text-sm text-muted">Revamped</dt>
+            <dd className="mt-1 text-sm">Approved at the Commission’s 34th meeting, 30–31 August 2018.</dd>
           </div>
           <div className="rounded-xl bg-mint-50 p-5">
-            <dt className="text-sm text-muted">Quality-driven</dt>
-            <dd className="mt-1 text-sm">Every question reviewed, piloted and analysed before and after use.</dd>
+            <dt className="text-sm text-muted">Reach</dt>
+            <dd className="mt-1 text-sm">203 test centres in 40 cities, and tests abroad with Pakistan’s embassies.</dd>
           </div>
         </dl>
       </section>
@@ -145,7 +145,7 @@ export default async function Page() {
       <section id="history" className="scroll-mt-48 bg-cream-50 border-y border-gold-300/50">
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <p className="eyebrow">Our journey</p>
-          <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">From conception to a national platform</h2>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">From Conception to a National Platform</h2>
           <ol className="mt-12 relative grid gap-8 lg:grid-cols-5 lg:gap-6">
             <li className="relative lg:pt-10" data-reveal>
               <span className="hidden lg:block absolute top-3 left-0 right-0 h-px bg-gold-300" aria-hidden="true"></span>
@@ -154,8 +154,8 @@ export default async function Page() {
                 aria-hidden="true"
               ></span>
               <p className="font-serif text-3xl text-green-700">2017</p>
-              <p className="mt-1 font-semibold">Conceived</p>
-              <p className="mt-2 text-sm text-muted">ETC conceived as a public-sector testing body under the HEC Ordinance.</p>
+              <p className="mt-1 font-semibold">Set up</p>
+              <p className="mt-2 text-sm text-muted">ETC set up by HEC notification No. 19-54 HEC/HRM/14/584, dated 25 January 2017.</p>
             </li>
             <li className="relative lg:pt-10" data-reveal>
               <span className="hidden lg:block absolute top-3 left-0 right-0 h-px bg-gold-300" aria-hidden="true"></span>
@@ -210,7 +210,7 @@ export default async function Page() {
       <section id="mandate" className="scroll-mt-48 max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5" data-reveal>
           <p className="eyebrow">Legal mandate</p>
-          <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">Legal education reforms</h2>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">Legal Education Reforms</h2>
           <p className="mt-5 text-ink/80 leading-relaxed">
             On 31 August 2018, while considering the reports of the Legal Education Reform Committees in Constitution Petition No. 134/2012
             and related applications, the Supreme Court of Pakistan decided that:
@@ -254,58 +254,67 @@ export default async function Page() {
           </li>
         </ol>
       </section>
-      {/* Vision, mission, values */}
+      {/* Vision, mission, objectives (HEC ETC Overview) */}
       <section id="vision" className="scroll-mt-48 relative overflow-hidden bg-green-900 text-white on-dark">
         <div className="absolute inset-0 pattern-dots" aria-hidden="true"></div>
         <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid gap-10 lg:grid-cols-2">
             <div data-reveal>
               <p className="eyebrow">Our vision</p>
-              <p className="mt-4 text-lg text-white/85 leading-relaxed">
-                Be the enabler for coming generations of students to unlock their true potential in service of the nation, as well as help
-                establish and ensure meritocracy at all levels of education, public service and professional endeavour through
-                uncompromising commitment to equity and fairness in all our efforts.
+              <p className="mt-4 font-serif text-xl text-white/90 leading-relaxed">
+                “Be the enabler for coming generations of students to unlock their true potential in service of the nation, as well as
+                establish and help ensure merit at all levels of education, public service and professional endeavour through
+                uncompromising commitment to quality, equity and fairness in all our efforts.”
               </p>
             </div>
             <div data-reveal>
               <p className="eyebrow">Our mission</p>
-              <p className="mt-4 text-lg text-white/85 leading-relaxed">
-                To advance quality and equity in education, public service and professional endeavour throughout the nation by making such
-                prudent decisions possible that are informed by core values of quality, integrity and equal opportunity.
+              <p className="mt-4 text-white/85 leading-relaxed">
+                To realize the vision of a merit-based induction system for higher education, novel methods involving stochastic modelling
+                and probability theory are essential. They help create testing systems that determine students’ merit, aptitude and
+                inclinations, and give feedback on their strengths and the areas that need reinforcement. The system aims to standardize
+                assessment across diverse educational backgrounds and align with international best practice, such as that of the SAT, GRE
+                and GMAT.
+              </p>
+              <p className="mt-4 text-white/85 leading-relaxed">
+                Technology plays a crucial role by reducing human involvement in the testing process. The internet, cloud computing,
+                blockchain and AI can streamline registration, testing and the release of results, giving secure, efficient and timely
+                feedback. An interim plan is in place to improve current processes: automating and digitizing parts of them, and improving
+                printing and binding with better hardware.
               </p>
             </div>
           </div>
-          <h2 className="mt-16 font-serif text-3xl font-semibold">Our core values</h2>
-          <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            <li className="bg-green-900 p-6">
-              <p className="font-serif text-xl text-gold-300">Merit</p>
-              <p className="mt-2 text-sm text-white/75">Opportunity based on ability and performance.</p>
+          <h2 id="objectives" className="scroll-mt-48 mt-16 font-serif text-3xl font-semibold">ETC Objectives</h2>
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-white/10 lg:grid-cols-2">
+            <li className="flex gap-4 bg-green-900 p-6">
+              <span className="font-serif text-2xl text-gold-300 shrink-0" aria-hidden="true">01</span>
+              <p className="text-sm leading-relaxed text-white/80">To develop, administer and score tests for admission into higher education programmes, in such areas and fields as determined by the Board of Governors or as may be directed by the superior judiciary of Pakistan.</p>
             </li>
-            <li className="bg-green-900 p-6">
-              <p className="font-serif text-xl text-gold-300">Transparency</p>
-              <p className="mt-2 text-sm text-white/75">Clear, accountable and understandable processes.</p>
+            <li className="flex gap-4 bg-green-900 p-6">
+              <span className="font-serif text-2xl text-gold-300 shrink-0" aria-hidden="true">02</span>
+              <p className="text-sm leading-relaxed text-white/80">To develop, administer and score tests for the assessment of graduates of higher education programmes with respect to general skills and specific expertise, so as to have a pool of duly benchmarked candidates for employment in the public and private sectors, in such areas and fields as determined by the Board of Governors.</p>
             </li>
-            <li className="bg-green-900 p-6">
-              <p className="font-serif text-xl text-gold-300">Fairness</p>
-              <p className="mt-2 text-sm text-white/75">Impartial assessment for every candidate.</p>
+            <li className="flex gap-4 bg-green-900 p-6">
+              <span className="font-serif text-2xl text-gold-300 shrink-0" aria-hidden="true">03</span>
+              <p className="text-sm leading-relaxed text-white/80">To provide an objective measurement of students’ and graduates’ knowledge, skills and aptitude, thereby providing a uniform, transparent and standardized evaluation of candidates’ abilities.</p>
             </li>
-            <li className="bg-green-900 p-6">
-              <p className="font-serif text-xl text-gold-300">Integrity</p>
-              <p className="mt-2 text-sm text-white/75">Ethical conduct and protection of assessment credibility.</p>
+            <li className="flex gap-4 bg-green-900 p-6">
+              <span className="font-serif text-2xl text-gold-300 shrink-0" aria-hidden="true">04</span>
+              <p className="text-sm leading-relaxed text-white/80">To provide highly effective and efficient testing services by using the latest technologies, at a reasonable cost.</p>
             </li>
-            <li className="bg-green-900 p-6">
-              <p className="font-serif text-xl text-gold-300">Quality</p>
-              <p className="mt-2 text-sm text-white/75">Consistent standards and continuous improvement.</p>
+            <li className="flex gap-4 bg-green-900 p-6">
+              <span className="font-serif text-2xl text-gold-300 shrink-0" aria-hidden="true">05</span>
+              <p className="text-sm leading-relaxed text-white/80">To provide advisory services and training/capacity building on educational testing to relevant stakeholders.</p>
             </li>
-            <li className="bg-green-900 p-6">
-              <p className="font-serif text-xl text-gold-300">Innovation</p>
-              <p className="mt-2 text-sm text-white/75">Responsible use of technology and modern assessment practices.</p>
+            <li className="flex gap-4 bg-green-900 p-6">
+              <span className="font-serif text-2xl text-gold-300 shrink-0" aria-hidden="true">06</span>
+              <p className="text-sm leading-relaxed text-white/80">To undertake high-quality research in the field of educational assessment, including a focus on global best practices, to develop more effective and innovative assessment tools.</p>
             </li>
-            <li className="bg-green-900 p-6 lg:col-span-2">
-              <p className="font-serif text-xl text-gold-300">Accountability</p>
-              <p className="mt-2 text-sm text-white/75">Ownership, governance and responsible service delivery.</p>
+            <li className="flex gap-4 bg-green-900 p-6">
+              <span className="font-serif text-2xl text-gold-300 shrink-0" aria-hidden="true">07</span>
+              <p className="text-sm leading-relaxed text-white/80">To develop and evolve into a globally recognized testing and assessment solutions provider.</p>
             </li>
-          </ul>
+          </ol>
         </div>
       </section>
       {/* Governance */}
@@ -433,41 +442,6 @@ export default async function Page() {
             </Link>
           </li>
         </ul>
-      </section>
-      {/* Roadmap */}
-      <section id="roadmap" className="scroll-mt-48 max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4" data-reveal>
-            <p className="eyebrow">Strategic roadmap</p>
-            <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">Priorities for the years ahead</h2>
-            <p className="mt-5 font-serif text-xl leading-snug text-ink/80">
-              ETC aims to become a fully digital, research-led and internationally certified national testing body that every candidate and
-              institution in Pakistan can trust.
-            </p>
-          </div>
-          <ul className="lg:col-span-8 grid gap-4 sm:grid-cols-2" data-reveal>
-            <li className="rounded-xl bg-mint-50 p-5">
-              <p className="font-semibold text-green-700">Digital transformation</p>
-              <p className="mt-1 text-sm text-muted">Strengthen technology across test development, delivery, candidate services and reporting.</p>
-            </li>
-            <li className="rounded-xl bg-cream-50 p-5">
-              <p className="font-semibold text-green-700">Research and innovation</p>
-              <p className="mt-1 text-sm text-muted">Use assessment research and psychometric evidence to improve tests and decisions.</p>
-            </li>
-            <li className="rounded-xl bg-cream-50 p-5">
-              <p className="font-semibold text-green-700">Quality and certification</p>
-              <p className="mt-1 text-sm text-muted">Strengthen standards, quality systems and progress towards international certification.</p>
-            </li>
-            <li className="rounded-xl bg-mint-50 p-5">
-              <p className="font-semibold text-green-700">Institutional capacity</p>
-              <p className="mt-1 text-sm text-muted">Develop professional skills, governance and the systems needed for sustained growth.</p>
-            </li>
-            <li className="rounded-xl bg-mint-50 p-5 sm:col-span-2">
-              <p className="font-semibold text-green-700">Stakeholder confidence</p>
-              <p className="mt-1 text-sm text-muted">Improve communication and responsiveness to candidates, partners and clients.</p>
-            </li>
-          </ul>
-        </div>
       </section>
     </>
   );

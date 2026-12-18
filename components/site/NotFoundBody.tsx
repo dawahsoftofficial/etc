@@ -28,7 +28,7 @@ export function NotFoundBody() {
             </ol>
           </nav>
           <p className="eyebrow mt-8">Error 404</p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">We couldn’t find that page.</h1>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">We Couldn’t Find That Page.</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/80">
             The link may be out of date, or the page may have moved. Try one of the routes below, or search our resources.
           </p>
@@ -50,7 +50,7 @@ export function NotFoundBody() {
             <button className="rounded-md bg-green-700 px-5 py-3 font-semibold text-white hover:bg-green-800">Search</button>
           </div>
         </form>
-        <h2 className="mt-14 font-serif text-2xl text-green-700">Popular destinations</h2>
+        <h2 className="mt-14 font-serif text-2xl text-green-700">Popular Destinations</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {DESTINATIONS.map(([href, title, text]) => (
             <li key={href}>

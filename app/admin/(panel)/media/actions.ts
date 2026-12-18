@@ -3,7 +3,7 @@
 import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { defineAction, UserFacingError } from "@/lib/admin/action";
-import { toMediaItem, type MediaItem } from "@/lib/admin/media";
+import { mediaKindWhere, toMediaItem, type MediaItem, type MediaKind } from "@/lib/admin/media";
 import { findMediaUsage, mediaInUseMessage } from "@/lib/admin/media-usage";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
@@ -50,11 +50,11 @@ export const deleteMedia = defineAction({
 const PAGE = 24;
 
 /** Library listing for the picker dialog (read-only; any signed-in editor). */
-export async function listMedia(input: { q?: string; kind?: "image" | "pdf"; page?: number }): Promise<{ items: MediaItem[]; total: number; pages: number }> {
+export async function listMedia(input: { q?: string; kind?: MediaKind; page?: number }): Promise<{ items: MediaItem[]; total: number; pages: number }> {
   const user = await getCurrentUser();
   if (!user || !can(user.role, "content:write")) return { items: [], total: 0, pages: 1 };
   const where: Prisma.MediaWhereInput = {
-    ...(input.kind === "image" ? { mime: { startsWith: "image/" } } : input.kind === "pdf" ? { mime: "application/pdf" } : {}),
+    ...mediaKindWhere(input.kind),
     ...(input.q ? { OR: [{ key: { contains: input.q } }, { alt: { contains: input.q } }] } : {}),
     NOT: { key: { startsWith: "local/brand/" } },
   };

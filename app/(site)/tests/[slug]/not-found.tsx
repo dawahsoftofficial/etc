@@ -6,7 +6,7 @@ export default function TestNotFound() {
       <div className="pattern-dots absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-site px-4 py-20 sm:px-6 lg:px-8">
         <p className="eyebrow">Tests &amp; Assessments</p>
-        <h1 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Test not found</h1>
+        <h1 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Test Not Found</h1>
         <p className="mt-4 max-w-xl text-lg text-white/80">
           We couldn’t find that test. It may have been renamed, or the link may be incomplete.
         </p>

@@ -1,6 +1,7 @@
 // Prisma rows → content DTOs. Shared by the content modules.
 import type { Media, Notice, Resource, ScheduleEntry, Test } from "@prisma/client";
 import { formatBytes, toIsoDate } from "@/lib/format";
+import { fileKind } from "@/lib/upload-rules";
 import type { MediaRef, NoticeRow, ResourceCard, ScheduleItem, TestCard } from "./types";
 
 export const mediaRef = (m: Media | null): MediaRef | null =>
@@ -42,6 +43,7 @@ export const resourceCard = (r: Resource & { test: { code: string } | null; medi
   type: r.type,
   testCode: r.test?.code ?? "General",
   fileUrl: r.media.url,
+  fileKind: fileKind(r.media.mime),
   sizeLabel: formatBytes(r.media.size),
   date: toIsoDate(r.date),
   isSample: r.isSample,

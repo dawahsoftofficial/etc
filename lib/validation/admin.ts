@@ -3,6 +3,11 @@ import { z } from "zod";
 import { normalizeTos } from "@/lib/admin/tos";
 import { PASSWORD_MIN } from "@/lib/auth/password";
 import {
+  answerKeyFileInput,
+  advertisementInput,
+  closesAfterOpening,
+  CLOSES_AFTER_OPENING_MESSAGE,
+  answerKeyInput,
   clientInput,
   faqInput,
   heroSlideInput,
@@ -48,9 +53,21 @@ export const noticeForm = noticeInput.extend({
   deadline: optionalDate("a deadline"),
   published: checkbox,
   isSample: checkbox,
-  attachments: z.array(noticeAttachmentInput.extend({ mediaId: requiredId("Choose a PDF for this attachment.") })).default([]),
+  attachments: z.array(noticeAttachmentInput.extend({ mediaId: requiredId("Choose a file for this attachment.") })).default([]),
 });
 export type NoticeFormInput = z.infer<typeof noticeForm>;
+
+export const answerKeyForm = answerKeyInput.extend({
+  id: idOrNull.optional().default(null),
+  updatedAt: version,
+  testId: idOrNull.optional().default(null),
+  published: checkbox,
+  files: z
+    .array(answerKeyFileInput.extend({ mediaId: requiredId("Choose the answer key file.") }))
+    .min(1, "Add at least one answer key file.")
+    .max(300, "An answer key can have up to 300 files."),
+});
+export type AnswerKeyFormInput = z.infer<typeof answerKeyForm>;
 
 export const idInput = z.object({ id: z.number().int().positive() });
 export const publishInput = z.object({ id: z.number().int().positive(), published: z.boolean() });
@@ -85,10 +102,24 @@ export const resourceForm = resourceInput.extend({
   id: idOrNull.optional().default(null),
   updatedAt: version,
   testId: idOrNull.optional().default(null),
-  mediaId: requiredId("Choose the PDF for this resource."),
+  mediaId: requiredId("Choose the file for this resource."),
   published: checkbox,
   isSample: checkbox,
 });
+
+export const advertisementForm = advertisementInput
+  .extend({
+    id: idOrNull.optional().default(null),
+    updatedAt: version,
+    testId: idOrNull.optional().default(null),
+    mediaId: requiredId("Choose the advert image or PDF."),
+    // an empty "Details link" box means no link
+    linkUrl: z.preprocess((v) => (typeof v === "string" && !v.trim() ? null : v), advertisementInput.shape.linkUrl),
+    closesOn: optionalDate("a closing date"),
+    published: checkbox,
+  })
+  .refine(closesAfterOpening, { message: CLOSES_AFTER_OPENING_MESSAGE, path: ["closesOn"] });
+export type AdvertisementFormInput = z.infer<typeof advertisementForm>;
 
 export const faqForm = faqInput.extend({
   id: idOrNull.optional().default(null),

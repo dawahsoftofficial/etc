@@ -13,7 +13,7 @@ import { getTestOptions } from "@/lib/content/tests";
 
 export const metadata: Metadata = pageMetadata({
   title: "Resources",
-  description: "Syllabi, sample papers, candidate guides and policies for ETC tests, in one searchable library.",
+  description: "Syllabi, sample papers, candidate guides and official ETC notifications, in one searchable library.",
   path: "/resources",
 });
 
@@ -56,7 +56,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
             </ol>
           </nav>
           <p className="eyebrow mt-8">Resources</p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">Syllabi, sample papers and guides</h1>
+          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">Syllabi, Sample Papers and Guides</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/80">
             Everything you need to prepare, in one searchable library. Test formats, syllabi and rules are published in advance.
           </p>
@@ -65,7 +65,7 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
 
       <section className="mx-auto max-w-site scroll-mt-40 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="lib-title">
         <h2 id="lib-title" className="sr-only">
-          Resource library
+          Resource Library
         </h2>
         <FilterForm label="Filter resources" className="grid gap-4 rounded-2xl bg-mint-50 p-5 ring-1 ring-line sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-5">

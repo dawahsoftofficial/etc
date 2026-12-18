@@ -96,7 +96,7 @@ export function resourceWhere(f: ResourceFilters): Prisma.ResourceWhereInput {
 }
 
 /** Client-side FAQ search (live as the user types): question or answer text, optionally within a category. */
-export function searchFaqs<T extends { question: string; answer: string; category: FaqCategory }>(
+export function searchFaqs<T extends { question: string; answer: string; answerText?: string; category: FaqCategory }>(
   list: T[],
   q: string,
   category?: FaqCategory,
@@ -105,6 +105,6 @@ export function searchFaqs<T extends { question: string; answer: string; categor
   return list.filter(
     (f) =>
       (!category || f.category === category) &&
-      (!needle || `${f.question} ${f.answer}`.toLowerCase().includes(needle)),
+      (!needle || `${f.question} ${f.answerText ?? f.answer}`.toLowerCase().includes(needle)),
   );
 }

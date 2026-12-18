@@ -125,28 +125,34 @@ export function MegaMenu() {
                     <p className="mt-3 font-serif text-2xl leading-snug text-green-700">{item.blurb}</p>
                     <Link
                       href={item.href}
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-green-700 hover:text-green-900"
+                      className="mt-6 inline-flex items-center gap-2 rounded-md bg-green-700 px-4 py-2.5 text-sm font-semibold text-white shadow-card hover:bg-green-800"
                     >
                       Go to {item.label}
                       <Icon name="arrow" className="h-4 w-4" />
                     </Link>
                   </div>
-                  <ul className="col-span-8 grid grid-cols-2 content-start gap-x-6 gap-y-1">
-                    {item.links.map(([label, href]) => (
-                      <li key={label}>
-                        <Link
-                          href={href}
-                          className="group flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm text-ink hover:bg-mint-50 hover:text-green-700"
-                        >
-                          {label}
-                          <Icon
-                            name="arrow"
-                            className="h-4 w-4 -translate-x-1 text-gold-500 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100"
-                          />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  {item.groups ? (
+                    <div className="col-span-8 grid grid-cols-2 gap-x-6">
+                      {item.groups.map((g, i) => (
+                        <div key={g.label}>
+                          <p id={`${panelId}-group-${i}`} className="px-3 text-xs font-semibold uppercase tracking-eyebrow text-gold-600">
+                            {g.label}
+                          </p>
+                          <ul aria-labelledby={`${panelId}-group-${i}`} className="mt-2 grid gap-y-1">
+                            {g.links.map(([label, href]) => (
+                              <PanelLink key={label} label={label} href={href} />
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="col-span-8 grid grid-cols-2 content-start gap-x-6 gap-y-1">
+                      {item.links.map(([label, href]) => (
+                        <PanelLink key={label} label={label} href={href} />
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
             </li>
@@ -154,5 +160,16 @@ export function MegaMenu() {
         })}
       </ul>
     </nav>
+  );
+}
+
+function PanelLink({ label, href }: { label: string; href: string }) {
+  return (
+    <li>
+      <Link href={href} className="group flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm text-ink hover:bg-mint-50 hover:text-green-700">
+        {label}
+        <Icon name="arrow" className="h-4 w-4 -translate-x-1 text-gold-500 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+      </Link>
+    </li>
   );
 }

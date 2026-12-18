@@ -2,11 +2,9 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { ClientSector } from "@prisma/client";
-import type { NoticeRow as NoticeRowData, ScheduleItem as ScheduleItemData, StatItem, TestCard as TestCardData } from "@/lib/content/types";
+import type { NoticeRow as NoticeRowData, ScheduleItem as ScheduleItemData, StatItem } from "@/lib/content/types";
 import { NoticeRow } from "../NoticeRow";
-import { ResultCards } from "../ResultCards";
 import { ScheduleItem } from "../ScheduleItem";
-import { TestCard } from "../TestCard";
 import { Counter } from "../Counter";
 
 const CANDIDATE_LINKS: { href: string; label: string; icon: IconName; accent: string }[] = [
@@ -33,19 +31,34 @@ export function CandidateLinks() {
   );
 }
 
-export function HomeResults({ notices }: { notices: NoticeRowData[] }) {
+/** Results take two thirds of the row; the advertisements box (passed in) takes the rest. */
+export function HomeResults({ notices, aside }: { notices: NoticeRowData[]; aside: React.ReactNode }) {
   return (
-    <section id="results" aria-labelledby="home-results-title" className="scroll-mt-40 border-b border-line bg-mint-50">
-      <div className="mx-auto max-w-site px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 id="home-results-title" className="font-serif text-3xl font-semibold text-green-700 sm:text-4xl">Results</h1>
-          <Link href="/results" className="inline-flex items-center gap-2 rounded-md border border-green-700/30 bg-white px-4 py-2.5 text-sm font-semibold text-green-800 hover:border-green-700 hover:bg-cream-50">
-            View all results <Icon name="arrow" className="size-4" />
-          </Link>
+    <section id="results" aria-labelledby="home-results-title" className="scroll-mt-40 border-b border-line">
+      <div className="mx-auto grid max-w-site gap-12 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-12 lg:px-8">
+        <div className="min-w-0 lg:col-span-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Test results</p>
+              <h1 id="home-results-title" className="mt-3 font-serif text-3xl font-semibold text-green-700 sm:text-4xl">
+                Results
+              </h1>
+            </div>
+            <Link href="/results" className="inline-flex items-center gap-2 text-sm font-semibold text-green-700 hover:text-green-900">
+              View all results <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+          </div>
+          {notices.length ? (
+            <ul id="home-results" aria-label="Result notices" className="mt-6 border-t border-line">
+              {notices.map((n) => (
+                <NoticeRow key={n.slug} notice={n} />
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 text-muted">No results have been published yet.</p>
+          )}
         </div>
-        <div className="mt-5">
-          {notices.length ? <ResultCards notices={notices} /> : <p className="text-muted">No results have been published yet.</p>}
-        </div>
+        <div className="min-w-0 lg:col-span-4">{aside}</div>
       </div>
     </section>
   );
@@ -60,7 +73,7 @@ export function Announcements({ notices, schedule }: { notices: NoticeRowData[];
             <div>
               <p className="eyebrow">News &amp; Notices</p>
               <h2 id="news-title" className="mt-3 font-serif text-3xl font-semibold text-green-700 sm:text-4xl">
-                Latest announcements
+                Latest Announcements
               </h2>
             </div>
             <Link href="/news" className="inline-flex items-center gap-2 text-sm font-semibold text-green-700 hover:text-green-900">
@@ -79,7 +92,7 @@ export function Announcements({ notices, schedule }: { notices: NoticeRowData[];
             <div className="relative">
               <p className="eyebrow">Plan ahead</p>
               <h2 id="dates-title" className="mt-3 font-serif text-2xl font-semibold">
-                Upcoming test dates
+                Upcoming Test Dates
               </h2>
               <ul id="home-schedule" className="mt-4">
                 {schedule.slice(0, 4).map((s) => (
@@ -101,41 +114,6 @@ export function Announcements({ notices, schedule }: { notices: NoticeRowData[];
   );
 }
 
-export function FindYourTest({ tests }: { tests: TestCardData[] }) {
-  return (
-    <section aria-labelledby="tests-title" className="border-y border-line bg-mint-50">
-      <div className="mx-auto max-w-site px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-        <div className="max-w-3xl" data-reveal>
-          <p className="eyebrow">Tests &amp; Assessments</p>
-          <h2 id="tests-title" className="mt-3 font-serif text-3xl font-semibold text-green-700 sm:text-4xl">
-            Find your test
-          </h2>
-          <p className="mt-4 text-lg text-muted">
-            Six national standardized tests and customized assessments — each built to a blueprint, piloted before use and
-            analysed after every session.
-          </p>
-        </div>
-        <div
-          id="home-tests"
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-wrap xl:justify-center xl:gap-x-5 xl:*:basis-[calc((100%_-_3.75rem)/4)]"
-        >
-          {tests.map((t) => (
-            <TestCard
-              key={t.slug}
-              test={t}
-              compact
-              imageSizes="(min-width: 1280px) 289px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            />
-          ))}
-        </div>
-        <p className="mt-6 text-xs text-muted">
-          *Fee per candidate as per ETC Institutional Profile 2026; always confirm in the official announcement.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export function Numbers({ stats }: { stats: StatItem[] }) {
   return (
     <section aria-labelledby="numbers-title" className="border-y border-gold-300/50 bg-cream-50">
@@ -144,7 +122,7 @@ export function Numbers({ stats }: { stats: StatItem[] }) {
           <div>
             <p className="eyebrow">ETC at a glance</p>
             <h2 id="numbers-title" className="mt-3 font-serif text-3xl font-semibold text-green-700 sm:text-4xl">
-              Our record in numbers
+              Our Record in Numbers
             </h2>
           </div>
           <p className="text-sm text-muted">Candidates tested since 2017; project and development figures since 1 July 2021, as recorded in ETC’s institutional data.</p>
@@ -179,7 +157,7 @@ export function ClientsMarquee({ clients }: { clients: Record<ClientSector, stri
       <div className="mx-auto max-w-site px-4 text-center sm:px-6 lg:px-8">
         <p className="eyebrow justify-center">Track record</p>
         <h2 id="clients-title" className="mt-3 font-serif text-2xl font-semibold text-green-700 sm:text-3xl">
-          Trusted by institutions across Pakistan
+          Trusted by Institutions Across Pakistan
         </h2>
       </div>
       <div className="marquee relative mt-10" tabIndex={0} aria-label="Client institutions (scrolling list)" role="region">

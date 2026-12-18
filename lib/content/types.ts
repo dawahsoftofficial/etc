@@ -47,6 +47,8 @@ export type ResourceCard = {
   type: ResourceType;
   testCode: string;
   fileUrl: string;
+  /** "PDF", "Word", "Excel"… */
+  fileKind: string;
   sizeLabel: string;
   date: string;
   isSample: boolean;
@@ -84,7 +86,8 @@ export type TestDetail = TestCard & {
 
 export type NoticeDetail = NoticeRow & {
   bodyHtml: string;
-  attachments: { label: string; url: string; sizeLabel: string }[];
+  /** Image attachments also carry their alt text and size so the page can show them in full. */
+  attachments: { label: string; url: string; fileKind: string; sizeLabel: string; image: { alt: string; width: number; height: number } | null }[];
   related: NoticeRow[];
   seoTitle: string | null;
   seoDescription: string | null;
@@ -93,7 +96,8 @@ export type NoticeDetail = NoticeRow & {
 
 export type Paged<T> = { items: T[]; total: number; page: number; pages: number };
 
-export type FaqItem = { id: number; category: FaqCategory; question: string; answer: string };
+/** answer is sanitised HTML; answerText is its plain text for search. */
+export type FaqItem = { id: number; category: FaqCategory; question: string; answer: string; answerText: string };
 
 export type HeroSlideItem = {
   id: number;

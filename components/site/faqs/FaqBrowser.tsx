@@ -5,16 +5,16 @@ import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { searchFaqs } from "@/lib/filters";
-import { FAQ_CATEGORY } from "@/lib/labels";
+import { FAQ_CATEGORY, FAQ_CATEGORY_ORDER } from "@/lib/labels";
 import type { FaqItem } from "@/lib/content/types";
 
-const CATS: (FaqCategory | "")[] = ["", "REGISTRATION", "TEST_DAY", "RESULTS", "FEES", "ACCESSIBILITY", "INSTITUTIONS"];
 
 /** Help & FAQs: live search in the hero, topic filter and an accordion of answers (mockup faqs.html). */
 export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<FaqCategory | "">("");
   const [open, setOpen] = useState<Record<number, boolean>>({});
+  const CATS: (FaqCategory | "")[] = ["", ...FAQ_CATEGORY_ORDER.filter((c) => faqs.some((f) => f.category === c))];
   const query = useDeferredValue(q);
   const shown = searchFaqs(faqs, query, cat || undefined);
   const count = `${shown.length} ${shown.length === 1 ? "question" : "questions"}${query.trim() ? ` matching “${query.trim()}”` : ""}`;
@@ -44,7 +44,7 @@ export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
             </ol>
           </nav>
           <p className="eyebrow mt-8">Help &amp; FAQs</p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">How can we help?</h1>
+          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">How Can We Help?</h1>
           <form role="search" className="mt-8 max-w-2xl" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="faq-q" className="sr-only">
               Search questions
@@ -66,7 +66,7 @@ export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
 
       <section className="mx-auto grid max-w-site gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8" aria-labelledby="faq-title">
         <h2 id="faq-title" className="sr-only">
-          Frequently asked questions
+          Frequently Asked Questions
         </h2>
         <div className="min-w-0 lg:col-span-3">
           <p className="text-xs font-semibold uppercase tracking-eyebrow text-gold-600" id="faq-cat-label">
@@ -121,9 +121,10 @@ export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
                         </span>
                       </button>
                     </h3>
-                    <div id={`faq-a-${f.id}`} role="region" aria-labelledby={`faq-b-${f.id}`} hidden={!isOpen} className="pb-6 pr-12 leading-relaxed text-ink/80">
-                      {f.answer}
-                    </div>
+                    <div id={`faq-a-${f.id}`} role="region" aria-labelledby={`faq-b-${f.id}`} hidden={!isOpen} className="rich pb-6 pr-12 leading-relaxed text-ink/80"
+                      // answer is sanitised in lib/content/faqs.ts (lib/sanitize.ts allow-list)
+                      dangerouslySetInnerHTML={{ __html: f.answer }}
+                    />
                   </div>
                 );
               })

@@ -100,6 +100,20 @@ export const noticeInput = z.object({
   attachments: z.array(noticeAttachmentInput).default([]),
 });
 
+export const answerKeyFileInput = z.object({
+  paper: z.string().trim().max(191, "Paper names must be 191 characters or fewer.").default(""),
+  label: text("Booklet colour or label", 191),
+});
+
+export const answerKeyInput = z.object({
+  slug,
+  title: text("Title", 191),
+  testDate: isoDate("the test date"),
+  intro: z.string().trim().max(1000, "The introduction must be 1,000 characters or fewer.").default(""),
+  published: z.boolean(),
+  files: z.array(answerKeyFileInput).default([]),
+});
+
 export const resourceInput = z.object({
   title: text("Title"),
   type: z.enum(ResourceType),
@@ -108,10 +122,21 @@ export const resourceInput = z.object({
   isSample: z.boolean().default(false),
 });
 
+export const advertisementInput = z.object({
+  title: text("Title"),
+  linkUrl: href,
+  opensOn: isoDate("the advert date"),
+  closesOn: isoDate("a closing date").nullable(),
+  published: z.boolean(),
+});
+/** ISO dates compare as strings; an advert can't close before it opens. */
+export const closesAfterOpening = (a: { opensOn: string; closesOn: string | null }) => !a.closesOn || a.closesOn >= a.opensOn;
+export const CLOSES_AFTER_OPENING_MESSAGE = "The closing date can’t be before the advert date.";
+
 export const faqInput = z.object({
   category: z.enum(FaqCategory),
   question: text("Question", 500),
-  answer: text("Answer", 5000),
+  answer: text("Answer", 10_000),
   order: z.number().int().default(0),
   published: z.boolean(),
 });

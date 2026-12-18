@@ -57,6 +57,7 @@ describe("cards", () => {
       type: "SAMPLE_PAPER",
       testCode: "LAT",
       fileUrl: "https://cdn/x.pdf",
+      fileKind: "PDF",
       sizeLabel: "760 KB",
       date: "2026-07-20",
       isSample: true,

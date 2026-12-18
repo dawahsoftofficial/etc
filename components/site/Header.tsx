@@ -19,17 +19,6 @@ function UtilityBar({ settings }: { settings: SiteSettings }) {
           <li className="hidden items-center gap-1.5 md:flex">
             <Icon name="phone" className="h-3.5 w-3.5" /> Helpline: <span className="text-white">{settings.helpline}</span>
           </li>
-          <li>
-            <Link className="inline-flex items-center gap-1.5 hover:text-white" href="/candidate-services#accessibility">
-              <Icon name="access" className="h-3.5 w-3.5" />
-              Accessibility
-            </Link>
-          </li>
-          <li>
-            <Link className="hover:text-white" href="/contact">
-              Contact
-            </Link>
-          </li>
         </ul>
       </div>
     </div>

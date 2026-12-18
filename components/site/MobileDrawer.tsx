@@ -125,15 +125,30 @@ export function MobileDrawer() {
                     {item.label}
                     <Icon name="chevron" className="h-4 w-4 transition group-open:rotate-180" />
                   </summary>
-                  <ul className="pb-3 pl-3">
-                    {item.links.map(([label, href]) => (
-                      <li key={label}>
-                        <Link href={href} onClick={() => close(false)} className="block py-1.5 text-sm text-muted hover:text-green-700">
-                          {label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="pb-3 pl-3">
+                    <Link
+                      href={item.href}
+                      onClick={() => close(false)}
+                      className="inline-flex items-center gap-2 rounded-md bg-green-700 px-3.5 py-2 text-sm font-semibold text-white hover:bg-green-800"
+                    >
+                      Go to {item.label}
+                      <Icon name="arrow" className="h-4 w-4" />
+                    </Link>
+                  </div>
+                  {(item.groups ?? [{ label: "", links: item.links }]).map((g) => (
+                    <div key={g.label} className="pb-3 pl-3">
+                      {g.label && <p className="pb-1 pt-1 text-[11px] font-semibold uppercase tracking-eyebrow text-gold-600">{g.label}</p>}
+                      <ul>
+                        {g.links.map(([label, href]) => (
+                          <li key={label}>
+                            <Link href={href} onClick={() => close(false)} className="block py-1.5 text-sm text-muted hover:text-green-700">
+                              {label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </details>
               )}
             </li>

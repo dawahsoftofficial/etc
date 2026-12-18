@@ -11,6 +11,8 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       { label: "Tests", href: "/admin/tests", icon: "register" },
       { label: "Notices", href: "/admin/notices", icon: "file" },
+      { label: "Answer keys", href: "/admin/answer-keys", icon: "check" },
+      { label: "Advertisements", href: "/admin/advertisements", icon: "megaphone" },
       { label: "Resources", href: "/admin/resources", icon: "download" },
       { label: "FAQs", href: "/admin/faqs", icon: "help" },
       { label: "Hero", href: "/admin/hero", icon: "star" },

@@ -88,7 +88,7 @@ export function NoticeForm({
         <TextArea name="summary" label="Summary" required rows={3} maxLength={1000} defaultValue={notice.summary} hint="One or two sentences shown in lists." />
         <RichTextField name="bodyHtml" label="Body" required defaultValue={notice.bodyHtml} />
       </Panel>
-      <Panel title="Attachments" description="Official PDFs for this notice.">
+      <Panel title="Attachments" description="Official documents for this notice: PDF, Word or Excel files, or an advert image.">
         <Repeater
           name="attachments"
           legend="Files"
@@ -98,7 +98,7 @@ export function NoticeForm({
           render={(a, prefix) => (
             <div className="grid gap-3">
               <TextField name={`${prefix}.label`} label="Label" required defaultValue={a.label} placeholder="e.g. USAT December 2026 — official notice" />
-              <MediaPicker name={`${prefix}.mediaId`} label="PDF" accept="pdf" required value={a.media} />
+              <MediaPicker name={`${prefix}.mediaId`} label="File" accept="any" required value={a.media} />
             </div>
           )}
         />

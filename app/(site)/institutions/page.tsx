@@ -45,7 +45,7 @@ export default async function Page() {
             </ol>
           </nav>
           <p className="eyebrow mt-8">Institutional Solutions</p>
-          <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-semibold leading-tight max-w-3xl">Assessment you can stand behind</h1>
+          <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-semibold leading-tight max-w-3xl">Assessment You Can Stand Behind</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/85">
             Standardized tests for universities, government departments, regulators and professional councils — with the same quality
             process behind every one.
@@ -82,7 +82,7 @@ export default async function Page() {
       >
         <p className="eyebrow">What we offer</p>
         <h2 id="services-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-          Services for institutions
+          Services for Institutions
         </h2>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <li className="rounded-2xl border border-line p-7">
@@ -124,7 +124,7 @@ export default async function Page() {
       {/* Types of tests */}
       <section id="types" aria-labelledby="types-title" className="scroll-mt-40 max-w-site mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
         <h2 id="types-title" className="font-serif text-2xl sm:text-3xl font-semibold text-green-700">
-          Types of tests and assessments
+          Types of Tests and Assessments
         </h2>
         <div className="table-wrap mt-6" tabIndex={0} role="region" aria-label="Types of tests and assessments">
           <table className="data-table">
@@ -170,7 +170,7 @@ export default async function Page() {
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <p className="eyebrow">How an engagement works</p>
           <h2 id="process-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-            Five steps from requirement to result
+            Five Steps from Requirement to Result
           </h2>
           <ol className="mt-12 grid gap-5 md:grid-cols-5">
             <li className="rounded-2xl bg-white p-6 ring-1 ring-line">
@@ -211,7 +211,7 @@ export default async function Page() {
           <div className="lg:col-span-4">
             <p className="eyebrow">What sets ETC apart</p>
             <h2 id="why-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-              One integrated, quality-controlled system
+              One Integrated, Quality-Controlled System
             </h2>
             <p className="mt-4 text-muted">From item development to result processing, every stage is connected and checked.</p>
           </div>
@@ -258,7 +258,7 @@ export default async function Page() {
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <p className="eyebrow">Track record</p>
           <h2 id="clients-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-            Clients and institutional partners
+            Clients and Institutional Partners
           </h2>
           <div id="client-groups" className="mt-10 grid gap-6 md:grid-cols-2">
             {CLIENT_GROUPS.map(([title, sector]) => (
@@ -282,7 +282,7 @@ export default async function Page() {
           <div className="lg:col-span-4">
             <p className="eyebrow">Get in touch</p>
             <h2 id="enquiry-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-              Institutional enquiry
+              Institutional Enquiry
             </h2>
             <p className="mt-4 text-muted">
               Tell us what you need to assess. The ETC business development team will contact you to arrange a requirement study.

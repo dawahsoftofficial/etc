@@ -1,8 +1,36 @@
 // Site navigation, ported from mockup/assets/js/partials.js (NAV) with routes mapped to the Next.js app.
 import { withoutSitePrefix } from "./site-path";
 
-export type NavId = "about" | "tests" | "candidate" | "institutions" | "quality" | "news" | "gallery" | "resources" | "contact";
-export type NavItem = { id: NavId; label: string; href: string; blurb: string; links: [label: string, href: string][] };
+export type NavId = "about" | "tests" | "candidate" | "institutions" | "quality" | "news" | "gallery" | "contact";
+export type NavLink = [label: string, href: string];
+/** A labelled column of links inside one menu panel. */
+export type NavGroup = { label: string; links: NavLink[] };
+/** `links` is every link in the section; sections with `groups` show them in labelled columns. */
+export type NavItem = { id: NavId; label: string; href: string; blurb: string; links: NavLink[]; groups?: NavGroup[] };
+
+const NEWS_AND_RESOURCES: NavGroup[] = [
+  {
+    label: "News & notices",
+    links: [
+      ["Admissions", "/news?type=admission"],
+      ["Schedules", "/news?type=schedule"],
+      ["Recruitment", "/news?type=recruitment"],
+      ["Advertisements", "/advertisements"],
+      ["Results", "/results"],
+      ["Answer keys", "/answer-keys"],
+    ],
+  },
+  {
+    label: "Resources",
+    links: [
+      ["Resource library", "/resources"],
+      ["Syllabi", "/resources?type=syllabus"],
+      ["Sample papers", "/resources?type=sample-paper"],
+      ["Guides", "/resources?type=guide"],
+      ["Notifications", "/resources?type=notification"],
+    ],
+  },
+];
 
 export const NAV: NavItem[] = [
   {
@@ -12,11 +40,12 @@ export const NAV: NavItem[] = [
     blurb: "Pakistan's national testing body under the Higher Education Commission.",
     links: [
       ["Overview", "/about#overview"],
+      ["Vision & mission", "/about#vision"],
+      ["ETC objectives", "/about#objectives"],
+      ["Leadership messages", "/about#leadership"],
       ["Our journey", "/about#history"],
       ["Legal mandate", "/about#mandate"],
-      ["Vision & mission", "/about#vision"],
       ["Governance", "/about#governance"],
-      ["Leadership messages", "/about#leadership"],
     ],
   },
   {
@@ -25,7 +54,6 @@ export const NAV: NavItem[] = [
     href: "/tests",
     blurb: "Six national standardized tests plus customized assessments.",
     links: [
-      ["Test directory", "/tests"],
       ["LAT — Law Admission Test", "/tests/lat"],
       ["LAW-GAT — Law Graduate Assessment", "/tests/law-gat"],
       ["HAT-General", "/tests/hat"],
@@ -45,6 +73,7 @@ export const NAV: NavItem[] = [
       ["Registration guidance", "/candidate-services#register"],
       ["Admit cards", "/candidate-services#admit-card"],
       ["Results", "/candidate-services#results"],
+      ["Answer keys", "/answer-keys"],
       ["Test-day guide", "/candidate-services#test-day"],
       ["Accessibility & accommodations", "/candidate-services#accessibility"],
       ["Help & FAQs", "/faqs"],
@@ -79,16 +108,11 @@ export const NAV: NavItem[] = [
   },
   {
     id: "news",
-    label: "News & Notices",
+    label: "News & Resources",
     href: "/news",
-    blurb: "Official announcements, schedules and result notices.",
-    links: [
-      ["All notices", "/news"],
-      ["Admissions", "/news?type=admission"],
-      ["Schedules", "/news?type=schedule"],
-      ["Results", "/results"],
-      ["Recruitment", "/news?type=recruitment"],
-    ],
+    blurb: "Official announcements, adverts and results, plus syllabi, sample papers and guides to download.",
+    links: NEWS_AND_RESOURCES.flatMap((g) => g.links),
+    groups: NEWS_AND_RESOURCES,
   },
   {
     id: "gallery",
@@ -98,27 +122,11 @@ export const NAV: NavItem[] = [
     links: [],
   },
   {
-    id: "resources",
-    label: "Resources",
-    href: "/resources",
-    blurb: "Syllabi, sample papers, guides and policies to download.",
-    links: [
-      ["Syllabi", "/resources?type=syllabus"],
-      ["Sample papers", "/resources?type=sample-paper"],
-      ["Guides", "/resources?type=guide"],
-      ["Policies", "/resources?type=policy"],
-    ],
-  },
-  {
     id: "contact",
-    label: "Contact",
+    label: "Get in Touch",
     href: "/contact",
     blurb: "Reach the ETC helpline, email support or our offices.",
-    links: [
-      ["Contact form", "/contact#form"],
-      ["Support routes", "/contact#support"],
-      ["Office information", "/contact#office"],
-    ],
+    links: [],
   },
 ];
 
@@ -142,8 +150,10 @@ export function activeSection(rawPath: string): NavId | undefined {
     quality: "quality",
     news: "news",
     results: "news",
+    "answer-keys": "news",
+    advertisements: "news",
     gallery: "gallery",
-    resources: "resources",
+    resources: "news",
     contact: "contact",
   };
   return map[seg];

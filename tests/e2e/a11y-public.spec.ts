@@ -13,7 +13,7 @@ const PATHS = [
   "/institutions",
   "/quality",
   "/news",
-  "/news/usat-reg-dec-2026",
+  "/news/public-notice-gre-hat-general-haat-subject-tests-fall-2027",
   "/results",
   "/gallery",
   "/resources",

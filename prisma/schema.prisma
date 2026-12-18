@@ -43,7 +43,7 @@ enum ResourceType {
   SYLLABUS
   SAMPLE_PAPER
   GUIDE
-  POLICY
+  NOTIFICATION
 }
 
 enum FaqCategory {
@@ -53,6 +53,8 @@ enum FaqCategory {
   FEES
   ACCESSIBILITY
   INSTITUTIONS
+  TESTS
+  SUPPORT
 }
 
 enum ClientSector {
@@ -115,6 +117,8 @@ model Media {
   tests        Test[]
   resources    Resource[]
   attachments  NoticeAttachment[]
+  answerKeys   AnswerKeyFile[]
+  adverts      Advertisement[]
   heroSlides   HeroSlide[]
   leaders      Leader[]
 }
@@ -154,6 +158,8 @@ model Test {
   notices        Notice[]
   resources      Resource[]
   schedule       ScheduleEntry[]
+  answerKeys     AnswerKey[]
+  advertisements Advertisement[]
 }
 
 model TestSection {
@@ -199,6 +205,54 @@ model NoticeAttachment {
   media    Media  @relation(fields: [mediaId], references: [id], onDelete: Restrict)
   label    String
   order    Int    @default(0)
+}
+
+/// Answer keys for one test sitting; each file is one paper (category/post) in one booklet colour.
+/// A recruitment or admission advert (poster image or PDF). The newest open one is shown on the homepage.
+model Advertisement {
+  id        Int       @id @default(autoincrement())
+  title     String
+  testId    Int?
+  test      Test?     @relation(fields: [testId], references: [id], onDelete: SetNull)
+  mediaId   Int
+  media     Media     @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  linkUrl   String?   @db.VarChar(500)
+  opensOn   DateTime  @db.Date
+  closesOn  DateTime? @db.Date
+  published Boolean   @default(false)
+  createdAt DateTime  @default(now()) @db.DateTime(3)
+  updatedAt DateTime  @updatedAt @db.DateTime(3)
+
+  @@index([published, opensOn])
+}
+
+model AnswerKey {
+  id        Int             @id @default(autoincrement())
+  slug      String          @unique
+  title     String
+  testId    Int?
+  test      Test?           @relation(fields: [testId], references: [id], onDelete: SetNull)
+  testDate  DateTime        @db.Date
+  intro     String          @default("") @db.VarChar(1000)
+  published Boolean         @default(false)
+  createdAt DateTime        @default(now()) @db.DateTime(3)
+  updatedAt DateTime        @updatedAt @db.DateTime(3)
+  files     AnswerKeyFile[]
+
+  @@index([published, testDate])
+}
+
+model AnswerKeyFile {
+  id          Int       @id @default(autoincrement())
+  answerKeyId Int
+  answerKey   AnswerKey @relation(fields: [answerKeyId], references: [id], onDelete: Cascade)
+  mediaId     Int
+  media       Media     @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  /// The paper: test category or post, e.g. "Category II" or "Manager Academics (BPS-19)". Empty for single-paper tests.
+  paper       String    @default("") @db.VarChar(191)
+  /// Booklet colour or other short label, e.g. "Blue".
+  label       String    @db.VarChar(191)
+  order       Int       @default(0)
 }
 
 model Resource {

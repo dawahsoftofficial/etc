@@ -1,7 +1,8 @@
 "use client";
 
 import { AdminForm, Panel, type FormAction } from "@/components/admin/AdminForm";
-import { Select, TextArea, TextField } from "@/components/admin/fields/TextField";
+import { RichTextField } from "@/components/admin/fields/RichTextField";
+import { Select, TextField } from "@/components/admin/fields/TextField";
 import { Toggle } from "@/components/admin/fields/Toggle";
 import { FAQ_CATEGORY } from "@/lib/labels";
 
@@ -30,7 +31,7 @@ export function FaqForm({ action, faq }: { action: FormAction; faq: FaqFormValue
           options={Object.entries(FAQ_CATEGORY).map(([value, c]) => ({ value, label: c.label }))}
         />
         <TextField name="question" label="Question" required maxLength={500} defaultValue={faq.question} />
-        <TextArea name="answer" label="Answer" required rows={6} maxLength={5000} defaultValue={faq.answer} hint="Plain text. Keep it short and practical." />
+        <RichTextField name="answer" label="Answer" required defaultValue={faq.answer} hint="Keep it short and practical. Use lists for steps and documents, and link to the portal where it helps." />
       </Panel>
     </AdminForm>
   );

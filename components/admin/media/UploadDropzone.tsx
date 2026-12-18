@@ -4,15 +4,30 @@ import { useId, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import type { MediaItem } from "@/lib/admin/media";
 import { uploadFile } from "@/lib/admin/upload-client";
-import { checkUpload } from "@/lib/upload-rules";
+import { checkUpload, declaredMime, DOCUMENT_MIMES, IMAGE_MIMES } from "@/lib/upload-rules";
 
-const ACCEPT = { image: "image/jpeg,image/png,image/webp", pdf: "application/pdf", any: "application/pdf,image/jpeg,image/png,image/webp" } as const;
+const DOC_ACCEPT = [...DOCUMENT_MIMES, ".pdf,.doc,.docx,.xls,.xlsx"].join(",");
+const ACCEPT = {
+  image: IMAGE_MIMES.join(","),
+  pdf: "application/pdf",
+  document: DOC_ACCEPT,
+  any: [DOC_ACCEPT, ...IMAGE_MIMES].join(","),
+} as const;
+
+const LIMITS = {
+  image: "JPG, PNG or WebP up to 5 MB",
+  pdf: "PDF up to 15 MB",
+  document: "PDF, Word or Excel up to 15 MB",
+  any: "PDF, Word or Excel up to 15 MB; JPG, PNG or WebP up to 5 MB",
+} as const;
+
+export type UploadAccept = keyof typeof ACCEPT;
 
 /**
  * Drag-and-drop (or browse) upload with progress. Images ask for alt text before uploading — it is required (spec §5).
  * Calls onUploaded with the new media item.
  */
-export function UploadDropzone({ accept = "any", onUploaded }: { accept?: keyof typeof ACCEPT; onUploaded: (m: MediaItem) => void }) {
+export function UploadDropzone({ accept = "any", onUploaded }: { accept?: UploadAccept; onUploaded: (m: MediaItem) => void }) {
   const inputId = useId();
   const altId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,13 +40,15 @@ export function UploadDropzone({ accept = "any", onUploaded }: { accept?: keyof 
   function pick(f: File | undefined) {
     setError("");
     if (!f) return;
-    const check = checkUpload({ mime: f.type, size: f.size, filename: f.name });
+    const mime = declaredMime(f);
+    const check = checkUpload({ mime, size: f.size, filename: f.name });
     if (!check.ok) return setError(check.error);
-    if (accept === "image" && !f.type.startsWith("image/")) return setError("Choose a JPG, PNG or WebP image.");
-    if (accept === "pdf" && f.type !== "application/pdf") return setError("Choose a PDF file.");
+    if (accept === "image" && !mime.startsWith("image/")) return setError("Choose a JPG, PNG or WebP image.");
+    if (accept === "pdf" && mime !== "application/pdf") return setError("Choose a PDF file.");
+    if (accept === "document" && mime.startsWith("image/")) return setError("Choose a PDF, Word or Excel file.");
     setFile(f);
     setAlt("");
-    if (!f.type.startsWith("image/")) void start(f, "");
+    if (!mime.startsWith("image/")) void start(f, "");
   }
 
   async function start(f: File, altText: string) {
@@ -71,7 +88,7 @@ export function UploadDropzone({ accept = "any", onUploaded }: { accept?: keyof 
           </label>
         </p>
         <p className="mt-1 text-xs text-muted">
-          {accept === "image" ? "JPG, PNG or WebP up to 5 MB" : accept === "pdf" ? "PDF up to 15 MB" : "PDF up to 15 MB; JPG, PNG or WebP up to 5 MB"}
+          {LIMITS[accept]}
         </p>
         <input
           ref={inputRef}
@@ -84,7 +101,7 @@ export function UploadDropzone({ accept = "any", onUploaded }: { accept?: keyof 
         />
       </div>
 
-      {file && file.type.startsWith("image/") && !busy && (
+      {file && declaredMime(file).startsWith("image/") && !busy && (
         <div className="mt-3 rounded-lg border border-line bg-mint-50/60 p-4">
           <p className="text-sm font-semibold text-ink">{file.name}</p>
           <label htmlFor={altId} className="mt-3 block text-sm font-semibold">

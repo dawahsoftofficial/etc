@@ -36,7 +36,7 @@ export default async function Page() {
             </nav>
             <p className="eyebrow mt-8">Quality & Methods</p>
             <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-semibold leading-tight">
-              A test score is only as good as the questions behind it
+              A Test Score Is Only as Good as the Questions Behind It
             </h1>
             <p className="mt-5 max-w-xl text-lg text-white/80">
               How ETC designs, reviews, pilots and analyses every question — in line with international good practice such as the ETS
@@ -108,7 +108,7 @@ export default async function Page() {
       <section id="workflow" aria-labelledby="wf-title" className="scroll-mt-48 max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <p className="eyebrow">Test development</p>
         <h2 id="wf-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-          The 13-step test development workflow
+          The 13-Step Test Development Workflow
         </h2>
         <p className="mt-4 max-w-3xl text-muted">
           Every question follows the same path before it can count towards a candidate’s score. Select a step or use the arrow keys to
@@ -122,7 +122,7 @@ export default async function Page() {
           <div className="lg:col-span-5 min-w-0">
             <p className="eyebrow">Blueprints</p>
             <h2 id="bp-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-              Every test starts with a plan
+              Every Test Starts with a Plan
             </h2>
             <p className="mt-4 text-ink/80">
               A blueprint (Table of Specifications) makes sure the paper covers the right topics in the right proportions, and asks
@@ -205,7 +205,7 @@ export default async function Page() {
           <div className="lg:col-span-4">
             <p className="eyebrow">The ETC item bank</p>
             <h2 id="ib-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-              A calibrated national resource
+              A Calibrated National Resource
             </h2>
             <p className="mt-6 font-serif text-6xl font-semibold text-green-700">
               <span data-counter="251685">251,685</span>
@@ -240,7 +240,7 @@ export default async function Page() {
         <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <p className="eyebrow">Psychometric analysis</p>
           <h2 id="ps-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold max-w-3xl">
-            Every item is checked twice — before it counts, and after every test
+            Every Item Is Checked Twice — Before It Counts, and After Every Test
           </h2>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <div className="rounded-2xl bg-white/5 p-7 ring-1 ring-white/10">
@@ -408,7 +408,7 @@ export default async function Page() {
       <section id="qa" aria-labelledby="qa-title" className="scroll-mt-48 max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <p className="eyebrow">Quality assurance</p>
         <h2 id="qa-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-          Multi-layer review of every question
+          Multi-Layer Review of Every Question
         </h2>
         <div className="mt-10 grid gap-10 lg:grid-cols-2">
           <div>
@@ -477,7 +477,7 @@ export default async function Page() {
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <p className="eyebrow">Fairness & security</p>
           <h2 id="sec-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-            Three-tier monitoring and secure handling
+            Three-Tier Monitoring and Secure Handling
           </h2>
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             <li className="rounded-2xl bg-white p-6 ring-1 ring-line">
@@ -560,7 +560,7 @@ export default async function Page() {
       <section id="glossary" aria-labelledby="gl-title" className="scroll-mt-48 max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <p className="eyebrow">Plain-language definitions</p>
         <h2 id="gl-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-          Assessment glossary
+          Assessment Glossary
         </h2>
         <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {GLOSSARY.map(([term, definition]) => (

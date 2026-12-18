@@ -30,17 +30,22 @@ export const RESOURCE_TYPE: LabelMap<ResourceType> = {
   SYLLABUS: { label: "Syllabus", param: "syllabus" },
   SAMPLE_PAPER: { label: "Sample paper", param: "sample-paper" },
   GUIDE: { label: "Guide", param: "guide" },
-  POLICY: { label: "Policy", param: "policy" },
+  NOTIFICATION: { label: "Notification", param: "notification" },
 };
 
 export const FAQ_CATEGORY: LabelMap<FaqCategory> = {
   REGISTRATION: { label: "Registration", param: "registration" },
   TEST_DAY: { label: "Test day", param: "test-day" },
   RESULTS: { label: "Results", param: "results" },
-  FEES: { label: "Fees", param: "fees" },
+  FEES: { label: "Applying & fees", param: "fees" },
   ACCESSIBILITY: { label: "Accessibility", param: "accessibility" },
   INSTITUTIONS: { label: "Institutions", param: "institutions" },
+  TESTS: { label: "Tests & calendar", param: "tests" },
+  SUPPORT: { label: "Help & complaints", param: "support" },
 };
+
+/** The order topics appear in on Help & FAQs. */
+export const FAQ_CATEGORY_ORDER: FaqCategory[] = ["REGISTRATION", "FEES", "TEST_DAY", "TESTS", "RESULTS", "ACCESSIBILITY", "INSTITUTIONS", "SUPPORT"];
 
 export const STATUS: LabelMap<Status> = {
   OPEN: { label: "Open", param: "open" },

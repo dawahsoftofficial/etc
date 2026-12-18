@@ -120,6 +120,6 @@ test.describe("mobile drawer", () => {
 test("unknown route shows the branded 404 with status 404", async ({ page }) => {
   const res = await page.goto("/nope");
   expect(res!.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We couldn’t find that page.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We Couldn’t Find That Page.");
   await expect(page.getByRole("banner")).toBeVisible();
 });

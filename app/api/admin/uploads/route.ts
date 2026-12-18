@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { can } from "@/lib/rbac";
 import { buildUploadKey, checkUpload, publicUrl, putObject, sniffMime, spacesConfigured } from "@/lib/spaces";
+import { ALLOWED_TYPES_TEXT, declaredMime } from "@/lib/upload-rules";
 
 const fail = (formError: string, status = 400) => NextResponse.json({ ok: false, formError }, { status });
 
@@ -26,12 +27,13 @@ export async function POST(req: Request) {
   if (!(file instanceof File)) return fail("Choose a file to upload.");
   const alt = String(fd?.get("alt") ?? "").trim().slice(0, 500);
 
-  const check = checkUpload({ mime: file.type, size: file.size, filename: file.name });
+  const mime = declaredMime(file);
+  const check = checkUpload({ mime, size: file.size, filename: file.name });
   if (!check.ok) return fail(check.error);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const real = sniffMime(bytes);
-  if (real !== file.type) {
-    return fail("This file’s contents don’t match its type. Only PDF, JPG, PNG or WebP files can be uploaded.");
+  if (real !== mime) {
+    return fail(`This file’s contents don’t match its type. Only ${ALLOWED_TYPES_TEXT} files can be uploaded.`);
   }
   if (real!.startsWith("image/") && !alt) return fail("Describe the image for people who can’t see it (alt text).");
 

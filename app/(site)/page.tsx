@@ -4,14 +4,15 @@ import {
   Announcements,
   CandidateLinks,
   ClientsMarquee,
-  FindYourTest,
   HomeResults,
   Numbers,
 } from "@/components/site/home/HomeSections";
+import { HomeAdverts } from "@/components/site/home/HomeAdverts";
 import { LatestAnnouncement } from "@/components/site/home/LatestAnnouncement";
+import { getAdvertisements } from "@/lib/content/advertisements";
 import { getClients, getSchedule, getStats } from "@/lib/content/home";
 import { getLatestNotices } from "@/lib/content/notices";
-import { getPublishedTests } from "@/lib/content/tests";
+import { todayInKarachi, toIsoDate } from "@/lib/format";
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: "Education Testing Council | Higher Education Commission, Pakistan" },
@@ -21,22 +22,22 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [notices, results, schedule, tests, stats, clients] = await Promise.all([
+  const [notices, results, schedule, stats, clients, adverts] = await Promise.all([
     getLatestNotices(5),
     getLatestNotices(3, "RESULT"),
     getSchedule(),
-    getPublishedTests(),
     getStats(),
     getClients(),
+    getAdvertisements(),
   ]);
+  const today = toIsoDate(todayInKarachi());
 
   return (
     <>
       {notices[0] && <LatestAnnouncement key={notices[0].slug} notice={notices[0]} />}
       <CandidateLinks />
-      <HomeResults notices={results} />
+      <HomeResults notices={results} aside={<HomeAdverts adverts={adverts} today={today} />} />
       <Announcements notices={notices} schedule={schedule} />
-      <FindYourTest tests={tests} />
       <Numbers stats={stats} />
       <ClientsMarquee clients={clients} />
     </>

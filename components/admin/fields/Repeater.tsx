@@ -18,6 +18,7 @@ export function Repeater<T>({
   min = 0,
   max = 100,
   hint,
+  tools,
 }: {
   name: string;
   legend: string;
@@ -28,6 +29,8 @@ export function Repeater<T>({
   min?: number;
   max?: number;
   hint?: string;
+  /** Extra controls beside "Add …" that can append several rows at once (e.g. a bulk upload). */
+  tools?: (append: (items: T[]) => void, room: number) => React.ReactNode;
 }) {
   const next = useRef(0);
   const keyed = (item: T) => ({ key: next.current++, item });
@@ -81,16 +84,19 @@ export function Repeater<T>({
           </li>
         ))}
       </ol>
-      {rows.length < max && (
-        <button
-          type="button"
-          onClick={() => setRows((r) => [...r, keyed(blank)])}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold text-green-700 ring-1 ring-green-700/30 hover:bg-mint-50"
-        >
-          <Icon name="plus" className="h-4 w-4" />
-          Add {itemLabel}
-        </button>
-      )}
+      <div className="mt-3 flex flex-wrap items-start gap-3">
+        {rows.length < max && (
+          <button
+            type="button"
+            onClick={() => setRows((r) => [...r, keyed(blank)])}
+            className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold text-green-700 ring-1 ring-green-700/30 hover:bg-mint-50"
+          >
+            <Icon name="plus" className="h-4 w-4" />
+            Add {itemLabel}
+          </button>
+        )}
+        {tools?.((items) => setRows((r) => [...r, ...items.slice(0, Math.max(0, max - r.length)).map(keyed)]), max - rows.length)}
+      </div>
     </fieldset>
   );
 }

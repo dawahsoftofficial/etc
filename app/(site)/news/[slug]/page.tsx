@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/icon";
+import Image from "@/components/ui/image";
 import { PortalLink } from "@/components/site/PortalLink";
 import { ShareButtons } from "@/components/site/ShareButtons";
 import { SampleChip, StatusChip } from "@/components/site/StatusChip";
@@ -91,6 +92,17 @@ export default async function NoticePage({ params }: Props) {
             </div>
           </dl>
           {/* bodyHtml is sanitised on save (lib/sanitize.ts allow-list) */}
+          {n.attachments.map(
+            (a) =>
+              a.image && (
+                <figure key={a.url} className="mt-8">
+                  <a href={a.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl ring-1 ring-line hover:ring-green-700">
+                    <Image src={a.url} alt={a.image.alt} width={a.image.width} height={a.image.height} sizes="(min-width: 1024px) 760px, 100vw" className="h-auto w-full" />
+                  </a>
+                  <figcaption className="mt-2 text-sm text-muted">Select the image to open it full size.</figcaption>
+                </figure>
+              ),
+          )}
           <div className="rich mt-8 text-lg leading-relaxed text-ink/90" dangerouslySetInnerHTML={{ __html: n.bodyHtml }} />
           {n.attachments.length > 0 && (
             <>
@@ -105,7 +117,7 @@ export default async function NoticePage({ params }: Props) {
                       <a href={a.url} download className="font-semibold leading-snug after:absolute after:inset-0 group-hover:text-green-700">
                         {a.label}
                       </a>
-                      <span className="block text-xs text-muted">PDF · {a.sizeLabel}</span>
+                      <span className="block text-xs text-muted">{a.fileKind} · {a.sizeLabel}</span>
                     </span>
                     <Icon name="download" className="h-5 w-5 text-gold-500" />
                   </li>
@@ -139,7 +151,7 @@ export default async function NoticePage({ params }: Props) {
             </div>
           )}
           <h2 id="related-h" className="font-serif text-xl font-semibold text-green-700">
-            Related notices
+            Related Notices
           </h2>
           {n.related.length ? (
             <ul className="mt-3 divide-y divide-line">

@@ -149,7 +149,7 @@ export function TestDetail({ test: t, settings }: { test: TestDetailData; settin
         </aside>
 
         <div className="min-w-0 lg:col-span-9">
-          <Section id="overview" eyebrow="Overview" title="Purpose of the test">
+          <Section id="overview" eyebrow="Overview" title="Purpose of the Test">
             <p className="mt-5 text-lg leading-relaxed text-ink/90">{t.purpose}</p>
             <div className="mt-6 rounded-xl border-l-4 border-gold-500 bg-mint-50 p-5">
               <p className="font-semibold text-green-700">How results are used</p>
@@ -157,7 +157,7 @@ export function TestDetail({ test: t, settings }: { test: TestDetailData; settin
             </div>
           </Section>
 
-          <Section id="eligibility" eyebrow="Eligibility" title="Who should take it">
+          <Section id="eligibility" eyebrow="Eligibility" title="Who Should Take It">
             <dl className="mt-6 grid gap-4 sm:grid-cols-2">
               {[
                 ["Eligibility", t.eligibility],
@@ -173,7 +173,7 @@ export function TestDetail({ test: t, settings }: { test: TestDetailData; settin
             </dl>
           </Section>
 
-          <Section id="pattern" eyebrow="Test pattern" title="Pattern and syllabus">
+          <Section id="pattern" eyebrow="Test pattern" title="Pattern and Syllabus">
             <div className="table-wrap mt-6" tabIndex={0} role="region" aria-label={`${t.code} test pattern`}>
               <table className="data-table">
                 <thead>
@@ -265,7 +265,7 @@ export function TestDetail({ test: t, settings }: { test: TestDetailData; settin
             </div>
           </Section>
 
-          <Section id="fees" eyebrow="Fees & notices" title="Fee and official notices">
+          <Section id="fees" eyebrow="Fees & notices" title="Fee and Official Notices">
             <div className="mt-6 flex flex-col gap-4 rounded-xl border border-gold-300 bg-cream-50 p-6 sm:flex-row sm:items-center">
               <p className="font-serif text-4xl font-semibold text-green-700">{formatFee(t.fee, t.category)}</p>
               <p className="text-sm text-ink/80 sm:border-l sm:border-gold-300 sm:pl-4">
@@ -287,7 +287,7 @@ export function TestDetail({ test: t, settings }: { test: TestDetailData; settin
             </Link>
           </Section>
 
-          <Section id="schedule" eyebrow="Schedule & preparation" title="Dates and preparation material">
+          <Section id="schedule" eyebrow="Schedule & preparation" title="Dates and Preparation Material">
             {t.schedule ? (
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 <div className="rounded-xl bg-mint-50 p-5">
@@ -315,7 +315,7 @@ export function TestDetail({ test: t, settings }: { test: TestDetailData; settin
             )}
           </Section>
 
-          <Section id="services" eyebrow={isCustom ? "Get started" : "Candidate services"} title={isCustom ? "Plan a customized assessment" : "Registration and results"}>
+          <Section id="services" eyebrow={isCustom ? "Get started" : "Candidate services"} title={isCustom ? "Plan a Customized Assessment" : "Registration and Results"}>
             {isCustom ? (
               <>
                 <p className="mt-5 text-ink/90">

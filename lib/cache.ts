@@ -4,6 +4,8 @@ import { unstable_cache } from "next/cache";
 export const TAGS = {
   tests: "tests",
   notices: "notices",
+  answerKeys: "answer-keys",
+  advertisements: "advertisements",
   resources: "resources",
   faqs: "faqs",
   hero: "hero",

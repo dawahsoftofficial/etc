@@ -4,9 +4,9 @@ import type { LeaderItem } from "@/lib/content/types";
 
 /** Section titles and anchors from the 2026 A4 Institutional Profile (pages 5–7), in the booklet's order. */
 export const LEADER_SECTIONS: Record<LeaderRole, { id: string; title: string; band: string }> = {
-  CHAIRMAN: { id: "chairman", title: "Chairman’s foreword", band: "bg-cream-50 border-y border-gold-300/50" },
-  EXECUTIVE_DIRECTOR: { id: "executive-director", title: "Strategic direction", band: "bg-white" },
-  CEO: { id: "ceo", title: "Leadership navigation", band: "bg-mint-50 border-y border-line" },
+  CHAIRMAN: { id: "chairman", title: "Chairman’s Foreword", band: "bg-cream-50 border-y border-gold-300/50" },
+  EXECUTIVE_DIRECTOR: { id: "executive-director", title: "Strategic Direction", band: "bg-white" },
+  CEO: { id: "ceo", title: "Leadership Navigation", band: "bg-mint-50 border-y border-line" },
 };
 
 /** About › one full-width section per leader (Chairman, Executive Director, CEO), fed by Leader rows. */

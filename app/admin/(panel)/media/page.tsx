@@ -6,7 +6,7 @@ import { Pagination } from "@/components/site/Pagination";
 import { Icon } from "@/components/ui/icon";
 import { LibraryUpload } from "@/components/admin/media/LibraryUpload";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { isImage, toMediaItem } from "@/lib/admin/media";
+import { isImage, isMediaKind, mediaKindWhere, toMediaItem } from "@/lib/admin/media";
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import { first, parsePage, type SP } from "@/lib/filters";
@@ -20,9 +20,10 @@ export default async function MediaLibraryPage({ searchParams }: { searchParams:
   await requireUser("media:upload");
   const sp = await searchParams;
   const q = first(sp.q)?.trim() || undefined;
-  const kind = first(sp.kind) === "image" || first(sp.kind) === "pdf" ? first(sp.kind) : undefined;
+  const k = first(sp.kind);
+  const kind = isMediaKind(k) && k !== "any" ? k : undefined;
   const where: Prisma.MediaWhereInput = {
-    ...(kind === "image" ? { mime: { startsWith: "image/" } } : kind === "pdf" ? { mime: "application/pdf" } : {}),
+    ...mediaKindWhere(kind),
     ...(q ? { OR: [{ key: { contains: q } }, { alt: { contains: q } }] } : {}),
   };
   const total = await prisma.media.count({ where });
@@ -39,7 +40,7 @@ export default async function MediaLibraryPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <PageHeader title="Media library" description="Images and PDFs used across the site. Files are stored on DigitalOcean Spaces under ETC/uploads." />
+      <PageHeader title="Media library" description="Images and documents (PDF, Word, Excel) used across the site. Files are stored on DigitalOcean Spaces under ETC/uploads." />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 rounded-xl border border-line bg-white shadow-sm">
           <FilterForm label="Filter media" className="flex flex-wrap items-end gap-3 border-b border-line p-4">
@@ -63,7 +64,8 @@ export default async function MediaLibraryPage({ searchParams }: { searchParams:
               <select id="media-kind" name="kind" defaultValue={kind ?? ""} className="mt-1 block rounded-md border border-line py-2 pl-3 pr-8 text-sm">
                 <option value="">All</option>
                 <option value="image">Images</option>
-                <option value="pdf">PDFs</option>
+                <option value="document">Documents (PDF, Word, Excel)</option>
+                <option value="pdf">PDFs only</option>
               </select>
             </div>
             <button type="submit" className="rounded-md bg-green-700 px-3 py-2 text-sm font-semibold text-white hover:bg-green-800">
@@ -94,7 +96,7 @@ export default async function MediaLibraryPage({ searchParams }: { searchParams:
           ) : (
             <div className="p-10 text-center">
               <p className="font-serif text-xl text-green-700">{q || kind ? "Nothing matches these filters." : "No files yet."}</p>
-              <p className="mt-1 text-sm text-muted">Upload images and PDFs with the panel on the right.</p>
+              <p className="mt-1 text-sm text-muted">Upload images and documents with the panel on the right.</p>
             </div>
           )}
           <div className="border-t border-line px-4 pb-4 text-sm text-muted">

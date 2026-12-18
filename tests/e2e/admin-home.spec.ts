@@ -22,7 +22,7 @@ test("changing a stat shows on the homepage", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
   await page.goto("/");
   await dismissLatestAnnouncement(page);
-  const numbers = page.locator("section", { has: page.getByRole("heading", { name: "Our record in numbers" }) });
+  const numbers = page.locator("section", { has: page.getByRole("heading", { name: "Our Record in Numbers" }) });
   await expect(numbers.getByText("41", { exact: true }).first()).toBeAttached();
 });
 

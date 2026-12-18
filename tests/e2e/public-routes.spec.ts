@@ -32,12 +32,13 @@ test.describe("home", () => {
     await page.goto("/");
     await dismissLatestAnnouncement(page);
     await expect(page.getByRole("heading", { level: 1, name: "Results" })).toBeVisible();
-    await expect(page.getByRole("region", { name: "Our record in numbers" }).getByText("Candidates tested", { exact: true })).toBeVisible();
-    await expect(page.locator("main :is(#quote-title, #services-title, #protect-title, #journeys-title)")).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Our Record in Numbers" }).getByText("Candidates tested", { exact: true })).toBeVisible();
+    await expect(page.locator("main :is(#quote-title, #services-title, #protect-title, #journeys-title, #tests-title, #home-tests)")).toHaveCount(0);
     await expect(page.locator("#home-notices li")).toHaveCount(5);
-    await expect(page.locator("#home-tests article")).toHaveCount(7);
     await expect(page.locator("#home-schedule li")).toHaveCount(4);
-    await expect(page.getByRole("link", { name: "Law Admission Test" }).first()).toHaveAttribute("href", "/tests/lat");
+    const adverts = page.getByRole("complementary", { name: "Advertisements" });
+    await expect(adverts.locator("#home-adverts li").first()).toBeVisible();
+    await expect(adverts.getByRole("link", { name: "All advertisements" })).toHaveAttribute("href", "/advertisements");
     const shortcuts = page.getByRole("navigation", { name: "Candidate shortcuts" });
     await expect(shortcuts.getByRole("link", { name: "Open Applications" })).toHaveAttribute("href", "/open-applications");
     await expect(shortcuts.getByRole("link", { name: "List of Candidates" })).toHaveAttribute("href", "/candidates");
@@ -71,7 +72,10 @@ test("application directory separates closed notices from open applications", as
   await status.getByRole("link", { name: "Closed applications" }).click();
   await expect(page).toHaveURL(/status=closed/);
   const closed = page.getByRole("list", { name: "Closed applications" });
-  await expect(closed.getByRole("link", { name: /View notice for USAT December 2026/ })).toHaveAttribute("href", "/news/usat-reg-dec-2026");
+  await expect(closed.getByRole("link", { name: /View notice for USAT – Undergraduate Studies Admission Test/ })).toHaveAttribute(
+    "href",
+    "/news/usat-registration-closed-24-november-2026",
+  );
 });
 
 test("candidate directory switches to past test sessions", async ({ page }) => {
@@ -91,13 +95,16 @@ test("results archive filters by test and search term", async ({ page }) => {
   await page.getByLabel("Related test").selectOption("usat");
   await expect(page).toHaveURL(/test=usat/);
   const notices = page.getByRole("list", { name: "Result notices" });
-  await expect(notices.getByRole("link", { name: "USAT September 2026 results announced" })).toHaveAttribute("href", "/news/usat-result-sep-2026");
-  await expect(notices.getByRole("link", { name: /LAW-GAT/ })).toHaveCount(0);
+  await expect(notices.getByRole("link", { name: "USAT result announced: test held on 25 October 2026" })).toHaveAttribute(
+    "href",
+    "/news/usat-result-test-held-25-october-2026",
+  );
+  await expect(notices.getByRole("link", { name: /LAT result/ })).toHaveCount(0);
   await page.getByLabel("Search result notices").fill("no-matching-result-for-e2e");
   await expect(page.getByText("No results match your filters.")).toBeVisible();
   await page.getByRole("link", { name: "Reset filters" }).click();
   await expect(page).toHaveURL(/\/results$/);
-  await expect(notices.getByRole("link", { name: /LAW-GAT/ })).toBeVisible();
+  await expect(notices.getByRole("link", { name: /LAT result/ })).toBeVisible();
 });
 
 const STATIC_PAGES: [string, string[]][] = [
@@ -187,7 +194,7 @@ test.describe("tests", () => {
   test("/tests/unknown is 404 with the test-not-found page", async ({ page }) => {
     const res = await page.goto("/tests/unknown");
     expect(res!.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1, name: "Test not found" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Test Not Found" })).toBeVisible();
   });
 });
 
@@ -230,27 +237,27 @@ test.describe("news", () => {
     await expect(page.getByRole("status").filter({ hasText: /Showing 9–/ })).toBeFocused();
   });
 
-  test("/news/usat-reg-dec-2026 renders body, attachments and related notices", async ({ page }) => {
-    await page.goto("/news/usat-reg-dec-2026");
-    await expect(page.getByRole("heading", { level: 1, name: "USAT December 2026 session: registration open" })).toBeVisible();
-    await expect(page.getByText(/Registration for the Undergraduate Studies Admission Test/)).toBeVisible();
-    await expect(page.getByRole("link", { name: /USAT December 2026 — official notice/ })).toHaveAttribute("href", /sample\.pdf$/);
-    await expect(page.getByRole("heading", { name: "Related notices" })).toBeVisible();
+  test("a notice page renders body, attachments and related notices", async ({ page }) => {
+    await page.goto("/news/public-notice-gre-hat-general-haat-subject-tests-fall-2027");
+    await expect(page.getByRole("heading", { level: 1, name: /Public notice: GRE\/HAT-General and HAAT-Subject tests/ })).toBeVisible();
+    await expect(page.getByText(/Under HEC notification No\. 15-54/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Annex-I:/ })).toHaveAttribute("href", /annex-i\.pdf$/);
+    await expect(page.getByRole("heading", { name: "Related Notices" })).toBeVisible();
   });
 
   test("/news/unknown is 404 with the notice-not-found page", async ({ page }) => {
     const res = await page.goto("/news/unknown");
     expect(res!.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1, name: "Notice not found" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Notice Not Found" })).toBeVisible();
   });
 });
 
 test.describe("resources, faqs, contact", () => {
-  test("/resources?type=policy shows 3 cards with PDF links", async ({ page }) => {
-    await page.goto("/resources?type=policy");
-    await expect(page.locator("#resource-list > li")).toHaveCount(3);
+  test("/resources?type=guide shows the HEC instructions and SOPs with PDF links", async ({ page }) => {
+    await page.goto("/resources?type=guide");
+    await expect(page.locator("#resource-list > li")).toHaveCount(5);
     await expect(page.locator("#resource-list a").first()).toHaveAttribute("href", /\.pdf$/);
-    await expect(page.getByLabel("Resource type")).toHaveValue("policy");
+    await expect(page.getByLabel("Resource type")).toHaveValue("guide");
   });
 
   test("resources search with no match shows the empty state", async ({ page }) => {

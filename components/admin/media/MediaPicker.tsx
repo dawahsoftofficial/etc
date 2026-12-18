@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { listMedia } from "@/app/admin/(panel)/media/actions";
 import { Icon } from "@/components/ui/icon";
 import { fieldId, useFieldError } from "@/components/admin/fields/Field";
-import { isImage, type MediaItem } from "@/lib/admin/media";
+import { isImage, MEDIA_KIND_NOUN, type MediaItem, type MediaKind } from "@/lib/admin/media";
+import { fileKind } from "@/lib/upload-rules";
 import { formatBytes } from "@/lib/format";
 import { UploadDropzone } from "./UploadDropzone";
 
@@ -33,7 +34,7 @@ export function MediaPicker({
 }: {
   name: string;
   label: string;
-  accept: "image" | "pdf";
+  accept: MediaKind;
   value?: MediaItem | null;
   required?: boolean;
   hint?: string;
@@ -81,14 +82,14 @@ export function MediaPicker({
             <div className="min-w-[8rem] flex-1 text-sm">
               <p className="truncate font-semibold text-ink">{selected.name}</p>
               <p className="text-xs text-muted">
-                {formatBytes(selected.size)}
+                {fileKind(selected.mime)} · {formatBytes(selected.size)}
                 {selected.width ? ` · ${selected.width}×${selected.height}` : ""}
               </p>
               {isImage(selected.mime) && <p className="truncate text-xs text-muted">Alt: {selected.alt || "—"}</p>}
             </div>
           </>
         ) : (
-          <p className="flex-1 text-sm text-muted">No {accept === "image" ? "image" : "file"} chosen.</p>
+          <p className="flex-1 text-sm text-muted">No {MEDIA_KIND_NOUN[accept].noun} chosen.</p>
         )}
         <div className="flex shrink-0 gap-2">
           <button
@@ -114,7 +115,7 @@ export function MediaPicker({
 
       <dialog ref={dialog} aria-label={`Choose ${label.toLowerCase()}`} className="m-auto w-[min(56rem,calc(100vw-2rem))] rounded-xl p-0 shadow-lift backdrop:bg-green-950/50">
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <h2 className="font-serif text-lg font-semibold text-ink">Choose {accept === "image" ? "an image" : "a PDF"}</h2>
+          <h2 className="font-serif text-lg font-semibold text-ink">Choose {MEDIA_KIND_NOUN[accept].a}</h2>
           <button type="button" onClick={() => dialog.current?.close()} className="grid h-8 w-8 place-items-center rounded-md hover:bg-mint-50" aria-label="Close">
             <Icon name="close" className="h-5 w-5" />
           </button>

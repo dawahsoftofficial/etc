@@ -43,7 +43,7 @@ export default async function ContactPage() {
             </ol>
           </nav>
           <p className="eyebrow mt-8">Contact &amp; Support</p>
-          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">We’re here to help</h1>
+          <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">We’re Here to Help</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/80">
             Choose the quickest route for your question. For registration, admit cards and results, the official ETC portal is the fastest
             place to start.
@@ -53,7 +53,7 @@ export default async function ContactPage() {
 
       <section id="support" aria-labelledby="routes-title" className="mx-auto max-w-site scroll-mt-40 px-4 py-14 sm:px-6 lg:px-8">
         <h2 id="routes-title" className="sr-only">
-          Support routes
+          Support Routes
         </h2>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <li className="rounded-2xl border border-line p-6">
@@ -94,12 +94,12 @@ export default async function ContactPage() {
         <div className="mx-auto grid max-w-site gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div id="form" className="scroll-mt-40 lg:col-span-7">
             <p className="eyebrow">Write to us</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-green-700">Contact form</h2>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-green-700">Contact Form</h2>
             <ContactForm action={submitContact} />
           </div>
           <div id="office" className="scroll-mt-40 lg:col-span-5">
             <p className="eyebrow">Office information</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-green-700">Visit or write</h2>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-green-700">Visit or Write</h2>
             <div className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-line">
               <div className="flex items-center gap-4">
                 <Image src="/brand/etc-crest.png" alt="" width={428} height={480} className="h-14 w-auto" />

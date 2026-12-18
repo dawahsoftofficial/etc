@@ -62,7 +62,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
             </ol>
           </nav>
           <p className="eyebrow mt-8">Tests &amp; Assessments</p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">A standardized national assessment portfolio</h1>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-5xl">A Standardized National Assessment Portfolio</h1>
           <p className="mt-4 max-w-2xl text-lg text-white/80">
             Six national tests and customized assessments. Every test follows the same quality process — blueprint, review, piloting
             and analysis — with content, format and scoring tailored to the decision it supports.
@@ -73,7 +73,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
       <section className="mx-auto max-w-site px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="dir-title">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="dir-title" className="font-serif text-3xl font-semibold text-green-700">
-            Test directory
+            Test Directory
           </h2>
           <ul aria-label="Filter tests by purpose" className="flex flex-wrap gap-2">
             {PURPOSES.map(([c, label]) => (
@@ -116,7 +116,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
         <div className="mx-auto max-w-site px-4 py-16 sm:px-6 lg:px-8">
           <p className="eyebrow">Portfolio overview</p>
           <h2 id="compare-title" className="mt-3 font-serif text-3xl font-semibold text-green-700">
-            Compare tests at a glance
+            Compare Tests at a Glance
           </h2>
           <div className="table-wrap mt-8" tabIndex={0} role="region" aria-label="Comparison of ETC tests">
             <table className="data-table">
@@ -156,7 +156,7 @@ export default async function TestsPage({ searchParams }: { searchParams: Promis
           <div className="lg:col-span-4">
             <p className="eyebrow">Formats</p>
             <h2 id="types-title" className="mt-3 font-serif text-3xl font-semibold text-green-700">
-              Types of tests we deliver
+              Types of Tests We Deliver
             </h2>
             <p className="mt-4 text-muted">From machine-scored MCQs to rubric-marked essays, skill tasks and psychological assessment.</p>
           </div>

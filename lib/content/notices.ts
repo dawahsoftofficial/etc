@@ -3,6 +3,7 @@ import type { NoticeType } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { cached, TAGS } from "@/lib/cache";
 import { formatBytes } from "@/lib/format";
+import { fileKind } from "@/lib/upload-rules";
 import { NEWS_PER_PAGE, noticeWhere, paginate, type NoticeFilters } from "@/lib/filters";
 import { noticeInclude, noticeRow } from "./shape";
 import type { NoticeDetail, NoticeRow, Paged } from "./types";
@@ -46,7 +47,16 @@ export async function _getNoticeBySlug(slug: string): Promise<NoticeDetail | nul
   return {
     ...noticeRow(n),
     bodyHtml: n.bodyHtml,
-    attachments: n.attachments.map((a) => ({ label: a.label, url: a.media.url, sizeLabel: formatBytes(a.media.size) })),
+    attachments: n.attachments.map((a) => ({
+      label: a.label,
+      url: a.media.url,
+      fileKind: fileKind(a.media.mime),
+      sizeLabel: formatBytes(a.media.size),
+      image:
+        a.media.mime.startsWith("image/") && a.media.width && a.media.height
+          ? { alt: a.media.alt || a.label, width: a.media.width, height: a.media.height }
+          : null,
+    })),
     related: related.map(noticeRow),
     seoTitle: n.seoTitle,
     seoDescription: n.seoDescription,

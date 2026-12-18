@@ -25,7 +25,7 @@ export default async function CandidatesPage({ searchParams }: { searchParams: P
       <DirectoryHeader title={title} description={description} />
       <section aria-labelledby="candidate-sessions-title" className="mx-auto max-w-site px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="candidate-sessions-title" className="font-serif text-2xl font-semibold text-green-700 sm:text-3xl">Test sessions</h2>
+          <h2 id="candidate-sessions-title" className="font-serif text-2xl font-semibold text-green-700 sm:text-3xl">Test Sessions</h2>
           {settings.portalAdmitCardUrl.startsWith("https://") && (
             <PortalLink which="admitCard" settings={settings} className="inline-flex items-center gap-2 rounded-md bg-green-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-800">
               Check status or get roll number slip
