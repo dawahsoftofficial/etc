@@ -94,6 +94,8 @@ export const noticeInput = z.object({
   summary: text("Summary", 1000),
   bodyHtml: text("Body", 100_000),
   published: z.boolean(),
+  /** Shows a flashing “New” badge in front of the item on the site. */
+  isNew: z.boolean().default(false),
   isSample: z.boolean().default(false),
   seoTitle: optionalText(70),
   seoDescription: optionalText(160),
@@ -111,6 +113,8 @@ export const answerKeyInput = z.object({
   testDate: isoDate("the test date"),
   intro: z.string().trim().max(1000, "The introduction must be 1,000 characters or fewer.").default(""),
   published: z.boolean(),
+  /** Shows a flashing “New” badge in front of the item on the site. */
+  isNew: z.boolean().default(false),
   files: z.array(answerKeyFileInput).default([]),
 });
 
@@ -119,6 +123,8 @@ export const resourceInput = z.object({
   type: z.enum(ResourceType),
   date: isoDate("the document date"),
   published: z.boolean(),
+  /** Shows a flashing “New” badge in front of the item on the site. */
+  isNew: z.boolean().default(false),
   isSample: z.boolean().default(false),
 });
 
@@ -128,7 +134,18 @@ export const advertisementInput = z.object({
   opensOn: isoDate("the advert date"),
   closesOn: isoDate("a closing date").nullable(),
   published: z.boolean(),
+  /** Shows a flashing “New” badge in front of the item on the site. */
+  isNew: z.boolean().default(false),
 });
+export const rollNoSlipInput = z.object({
+  title: text("Title"),
+  testDate: isoDate("the test date"),
+  linkUrl: href,
+  published: z.boolean(),
+  /** Shows a flashing “New” badge in front of the item on the site. */
+  isNew: z.boolean().default(false),
+});
+
 /** ISO dates compare as strings; an advert can't close before it opens. */
 export const closesAfterOpening = (a: { opensOn: string; closesOn: string | null }) => !a.closesOn || a.closesOn >= a.opensOn;
 export const CLOSES_AFTER_OPENING_MESSAGE = "The closing date can’t be before the advert date.";

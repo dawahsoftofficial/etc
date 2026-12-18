@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui/icon";
 import type { NoticeRow } from "@/lib/content/types";
 import { formatDate } from "@/lib/format";
 import { SampleChip } from "../StatusChip";
+import { NewBadge } from "@/components/site/StatusChip";
 
 export function LatestAnnouncement({ notice }: { notice: NoticeRow }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -47,6 +48,7 @@ export function LatestAnnouncement({ notice }: { notice: NoticeRow }) {
           </button>
         </div>
         <h2 id="latest-announcement-title" className="mt-2 wrap-break-word font-serif text-2xl font-semibold leading-snug text-green-800 sm:text-3xl">
+          {notice.isNew && <NewBadge />}
           {notice.title}
         </h2>
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">

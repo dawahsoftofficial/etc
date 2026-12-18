@@ -11,6 +11,7 @@ export type Advert = {
   opensOn: string;
   closesOn: string | null;
   linkUrl: string | null;
+  isNew: boolean;
   file: { url: string; isImage: boolean; kind: string; sizeLabel: string; width: number | null; height: number | null; alt: string };
 };
 
@@ -29,6 +30,7 @@ export async function _getAdvertisements(): Promise<Advert[]> {
     opensOn: toIsoDate(a.opensOn),
     closesOn: a.closesOn ? toIsoDate(a.closesOn) : null,
     linkUrl: a.linkUrl,
+    isNew: a.isNew,
     file: {
       url: a.media.url,
       isImage: a.media.mime.startsWith("image/"),
@@ -42,5 +44,3 @@ export async function _getAdvertisements(): Promise<Advert[]> {
 }
 
 export const getAdvertisements = cached(_getAdvertisements, "advertisements:all", [TAGS.advertisements, TAGS.tests, TAGS.media]);
-
-export { currentAdvert, isAdvertOpen } from "@/lib/advertisements";

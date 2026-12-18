@@ -31,47 +31,55 @@ test.describe("home", () => {
   test("renders DB content", async ({ page }) => {
     await page.goto("/");
     await dismissLatestAnnouncement(page);
-    await expect(page.getByRole("heading", { level: 1, name: "Results" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "News & Updates" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Our Record in Numbers" }).getByText("Candidates tested", { exact: true })).toBeVisible();
-    await expect(page.locator("main :is(#quote-title, #services-title, #protect-title, #journeys-title, #tests-title, #home-tests)")).toHaveCount(0);
-    await expect(page.locator("#home-notices li")).toHaveCount(5);
-    await expect(page.locator("#home-schedule li")).toHaveCount(4);
+    await expect(page.locator("main :is(#quote-title, #services-title, #protect-title, #journeys-title, #tests-title, #home-tests, #home-results, #home-notices)")).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Candidate shortcuts" })).toHaveCount(0);
     const adverts = page.getByRole("complementary", { name: "Advertisements" });
     await expect(adverts.locator("#home-adverts li").first()).toBeVisible();
     await expect(adverts.getByRole("link", { name: "All advertisements" })).toHaveAttribute("href", "/advertisements");
-    const shortcuts = page.getByRole("navigation", { name: "Candidate shortcuts" });
-    await expect(shortcuts.getByRole("link", { name: "Open Applications" })).toHaveAttribute("href", "/open-applications");
-    await expect(shortcuts.getByRole("link", { name: "List of Candidates" })).toHaveAttribute("href", "/candidates");
-    await expect(shortcuts.getByRole("link", { name: "All Results" })).toHaveAttribute("href", "/results");
   });
 
-  test("homepage shows results before announcements and links to the archive", async ({ page }) => {
+  test("News & Updates tabs switch between admissions and notifications", async ({ page }) => {
     await page.goto("/");
-    const sections = page.locator("main > section");
-    await expect(sections.nth(0)).toHaveAttribute("aria-labelledby", "home-results-title");
-    await expect(sections.nth(1)).toHaveAttribute("aria-labelledby", "news-title");
-    await expect(page.locator("main :is([data-carousel], #qa-title)")).toHaveCount(0);
     await dismissLatestAnnouncement(page);
-    const recent = sections.nth(0).getByRole("list", { name: "Result notices" }).getByRole("link");
-    await expect(recent).toHaveCount(3);
-    const recentLinks = await recent.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    const tabs = page.getByRole("tablist", { name: "News and updates" });
+    await expect(tabs.getByRole("tab", { name: "Admissions" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("heading", { level: 3, name: /^Open/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: /^Incoming/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "All admissions / projects" })).toHaveAttribute("href", "/open-applications");
+    await tabs.getByRole("tab", { name: "Notifications" }).click();
+    await expect(page.getByRole("list", { name: "Notifications" }).getByRole("link").first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "All notifications" })).toHaveAttribute("href", "/resources?type=notification");
+  });
 
-    await page.getByRole("link", { name: "View all results" }).click();
-    await expect(page).toHaveURL(/\/results$/);
-    const archive = page.getByRole("list", { name: "Result notices" }).getByRole("link");
-    const archiveLinks = await archive.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-    expect(archiveLinks.slice(0, 3)).toEqual(recentLinks);
+  test("Resources tabs show answer keys, syllabi and sample papers beside other resources", async ({ page }) => {
+    await page.goto("/");
+    await dismissLatestAnnouncement(page);
+    const tabs = page.getByRole("tablist", { name: "Resources" });
+    await expect(tabs.getByRole("tab", { name: "Answer Keys" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("link", { name: "Roll Number Slips" })).toHaveAttribute("href", "/roll-no-slip");
+    await tabs.getByRole("tab", { name: "Syllabus" }).click();
+    await expect(page.getByRole("list", { name: "Syllabi" }).getByRole("link").first()).toBeVisible();
+    await tabs.getByRole("tab", { name: "Sample Papers" }).click();
+    await expect(page.getByRole("list", { name: "Sample papers" }).getByRole("link").first()).toBeVisible();
+    const other = page.getByRole("complementary", { name: "Other Resources" });
+    await expect(other.getByRole("link", { name: /Test Calendar/ })).toHaveAttribute("href", "/test-calendar");
+    await expect(other.getByRole("link", { name: /Important Instructions/ })).toHaveAttribute("href", "/resources?type=guide");
+    await expect(other.getByRole("link", { name: /FAQs/ })).toHaveAttribute("href", "/faqs");
   });
 });
 
-test("application directory separates closed notices from open applications", async ({ page }) => {
+test("application directory separates new, incoming and past projects", async ({ page }) => {
   await page.goto("/open-applications");
   await expect(page.getByRole("heading", { level: 1, name: "Open Applications" })).toBeVisible();
   const status = page.getByRole("navigation", { name: "Application status" });
-  await expect(status.getByRole("link", { name: "Open applications" })).toHaveAttribute("aria-current", "page");
-  await status.getByRole("link", { name: "Closed applications" }).click();
+  await expect(status.getByRole("link", { name: "New projects" })).toHaveAttribute("aria-current", "page");
+  await status.getByRole("link", { name: "Incoming projects" }).click();
+  await expect(page).toHaveURL(/status=incoming/);
+  await status.getByRole("link", { name: "Past projects" }).click();
   await expect(page).toHaveURL(/status=closed/);
-  const closed = page.getByRole("list", { name: "Closed applications" });
+  const closed = page.getByRole("list", { name: "Past projects" });
   await expect(closed.getByRole("link", { name: /View notice for USAT – Undergraduate Studies Admission Test/ })).toHaveAttribute(
     "href",
     "/news/usat-registration-closed-24-november-2026",

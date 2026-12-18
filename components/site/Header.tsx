@@ -58,13 +58,20 @@ export function Header({ settings, notices }: { settings: SiteSettings; notices:
                 Find a Test
                 <Icon name="arrow" className="h-4 w-4" />
               </Link>
+              <Link
+                href="/results"
+                className="hidden items-center gap-2 rounded-md border border-green-700/30 bg-white px-4 py-2.5 text-sm font-semibold text-green-800 hover:border-green-700 hover:bg-mint-50 sm:inline-flex"
+              >
+                <Icon name="results" className="h-4 w-4" />
+                Results
+              </Link>
               <MobileDrawer />
             </div>
           </div>
           <MegaMenu />
         </div>
       </header>
-      <LatestNewsTicker notices={notices.map(({ slug, title, isSample }) => ({ slug, title, isSample }))} />
+      <LatestNewsTicker notices={notices.map(({ slug, title, isSample, isNew }) => ({ slug, title, isSample, isNew }))} />
     </>
   );
 }

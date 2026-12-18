@@ -24,7 +24,7 @@ export default async function NewResourcePage() {
       <ResourceForm
         action={save}
         tests={tests}
-        resource={{ title: "", type: "", testId: null, date: toIsoDate(todayInKarachi()), media: null, published: false, isSample: false }}
+        resource={{ title: "", type: "", testId: null, date: toIsoDate(todayInKarachi()), media: null, published: false, isNew: false, isSample: false }}
       />
     </>
   );

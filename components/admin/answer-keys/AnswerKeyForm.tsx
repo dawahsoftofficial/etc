@@ -23,6 +23,7 @@ export type AnswerKeyFormValues = {
   testDate: string;
   intro: string;
   published: boolean;
+  isNew: boolean;
   files: FileRow[];
   updatedAt?: string;
 };
@@ -110,6 +111,7 @@ export function AnswerKeyForm({ action, answerKey, tests }: { action: FormAction
       aside={
         <Panel title="Publishing">
           <Toggle name="published" label="Published" description="Shown on the Answer Keys page." defaultChecked={answerKey.published} />
+          <Toggle name="isNew" label="Mark as new" description="Shows a flashing “New” badge in front of it on the site." defaultChecked={answerKey.isNew} />
         </Panel>
       }
     >

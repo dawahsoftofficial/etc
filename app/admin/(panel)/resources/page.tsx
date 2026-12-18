@@ -13,6 +13,7 @@ import type { SP } from "@/lib/filters";
 import { formatBytes, formatDate, toIsoDate } from "@/lib/format";
 import { RESOURCE_TYPE } from "@/lib/labels";
 import { can } from "@/lib/rbac";
+import { fileKind } from "@/lib/upload-rules";
 import { deleteResource, setResourcePublished } from "./actions";
 
 export const metadata: Metadata = { title: "Resources" };
@@ -23,7 +24,7 @@ export default async function ResourcesAdminPage({ searchParams }: { searchParam
   const { type, test, state } = params.extra ?? {};
   const where: Prisma.ResourceWhereInput = {
     ...(params.q ? { title: { contains: params.q } } : {}),
-    ...(type && type in RESOURCE_TYPE ? { type: type as ResourceType } : {}),
+    ...(type && type in RESOURCE_TYPE && type !== "NOTIFICATION" ? { type: type as ResourceType } : { type: { not: "NOTIFICATION" } }),
     ...(test === "general" ? { testId: null } : test ? { testId: Number(test) || -1 } : {}),
     ...(state === "published" ? { published: true } : state === "draft" ? { published: false } : {}),
   };
@@ -35,7 +36,7 @@ export default async function ResourcesAdminPage({ searchParams }: { searchParam
       orderBy: [{ [params.sort!]: params.dir }, { id: "desc" }],
       skip: win.skip,
       take: win.take,
-      include: { test: { select: { code: true } }, media: { select: { size: true, url: true } } },
+      include: { test: { select: { code: true } }, media: { select: { size: true, url: true, mime: true } } },
     }),
     prisma.test.findMany({ orderBy: { sortOrder: "asc" }, select: { id: true, code: true } }),
   ]);
@@ -45,7 +46,7 @@ export default async function ResourcesAdminPage({ searchParams }: { searchParam
     <>
       <PageHeader
         title="Resources"
-        description="Syllabi, sample papers, guides and notifications in the public resource library."
+        description="Syllabi, sample papers and guides in the public resource library. Notifications have their own section."
         actions={<PrimaryLink href="/admin/resources/new" icon="upload">New resource</PrimaryLink>}
       />
       <DataTable
@@ -57,7 +58,14 @@ export default async function ResourcesAdminPage({ searchParams }: { searchParam
         searchLabel="Search titles"
         filters={
           <>
-            <TableFilter name="type" label="Type" value={type} options={Object.entries(RESOURCE_TYPE).map(([value, t]) => ({ value, label: t.label }))} />
+            <TableFilter
+              name="type"
+              label="Type"
+              value={type}
+              options={Object.entries(RESOURCE_TYPE)
+                .filter(([value]) => value !== "NOTIFICATION")
+                .map(([value, t]) => ({ value, label: t.label }))}
+            />
             <TableFilter name="test" label="Test" value={test} options={[...tests.map((t) => ({ value: String(t.id), label: t.code })), { value: "general", label: "General" }]} />
             <TableFilter name="state" label="State" value={state} options={[{ value: "published", label: "Published" }, { value: "draft", label: "Draft" }]} />
           </>
@@ -82,7 +90,7 @@ export default async function ResourcesAdminPage({ searchParams }: { searchParam
             test: r.test?.code ?? <span className="text-muted">General</span>,
             file: (
               <a href={r.media.url} target="_blank" rel="noopener" className="whitespace-nowrap text-green-700 hover:underline">
-                PDF · {formatBytes(r.media.size)}
+                {fileKind(r.media.mime)} · {formatBytes(r.media.size)}
               </a>
             ),
             date: formatDate(toIsoDate(r.date)),

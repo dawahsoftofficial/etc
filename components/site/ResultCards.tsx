@@ -3,6 +3,7 @@ import { Icon } from "@/components/ui/icon";
 import type { NoticeRow } from "@/lib/content/types";
 import { formatDate } from "@/lib/format";
 import { SampleChip } from "./StatusChip";
+import { NewBadge } from "@/components/site/StatusChip";
 
 export function ResultCards({ notices }: { notices: NoticeRow[] }) {
   return (
@@ -16,6 +17,7 @@ export function ResultCards({ notices }: { notices: NoticeRow[] }) {
           </div>
           <h2 className="mt-2 wrap-break-word font-serif text-xl font-semibold leading-snug text-ink group-hover:text-green-700">
             <Link href={`/news/${notice.slug}`} className="after:absolute after:inset-0 after:rounded-xl">
+              {notice.isNew && <NewBadge />}
               {notice.title}
             </Link>
           </h2>

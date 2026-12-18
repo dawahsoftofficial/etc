@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/format";
 import { RESOURCE_TYPE } from "@/lib/labels";
 import type { ResourceCard as ResourceCardData } from "@/lib/content/types";
 import { SampleChip } from "./StatusChip";
+import { NewBadge } from "@/components/site/StatusChip";
 
 const TYPE_ICON: Record<ResourceType, IconName> = { SYLLABUS: "file", SAMPLE_PAPER: "register", GUIDE: "help", NOTIFICATION: "shield" };
 
@@ -23,6 +24,7 @@ export function ResourceCard({ resource: r }: { resource: ResourceCardData }) {
         </p>
         <h3 className="mt-1 font-semibold leading-snug text-ink">
           <a href={r.fileUrl} download className="after:absolute after:inset-0 group-hover:text-green-700">
+            {r.isNew && <NewBadge />}
             {r.title}
           </a>
         </h3>

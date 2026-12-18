@@ -18,7 +18,6 @@ export default async function Page() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-green-900 text-white on-dark">
-        <div className="absolute inset-0 pattern-dots" aria-hidden="true"></div>
         <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <nav aria-label="Breadcrumb" className="text-sm text-white/70">
@@ -236,7 +235,6 @@ export default async function Page() {
         aria-labelledby="ps-title"
         className="scroll-mt-48 relative overflow-hidden bg-green-900 text-white on-dark"
       >
-        <div className="absolute inset-0 pattern-dots" aria-hidden="true"></div>
         <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <p className="eyebrow">Psychometric analysis</p>
           <h2 id="ps-title" className="mt-3 font-serif text-3xl sm:text-4xl font-semibold max-w-3xl">

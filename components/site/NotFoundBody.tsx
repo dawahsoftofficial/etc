@@ -12,7 +12,6 @@ export function NotFoundBody() {
   return (
     <>
       <section className="on-dark relative overflow-hidden bg-green-900 text-white">
-        <div className="pattern-dots absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-site px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-white/70">
             <ol className="flex flex-wrap items-center gap-2">

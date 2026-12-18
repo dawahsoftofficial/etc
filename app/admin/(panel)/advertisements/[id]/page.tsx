@@ -40,6 +40,7 @@ export default async function EditAdvertisementPage({ params }: { params: Promis
           linkUrl: a.linkUrl,
           media: toMediaItem(a.media),
           published: a.published,
+          isNew: a.isNew,
           updatedAt: a.updatedAt.toISOString(),
         }}
       />

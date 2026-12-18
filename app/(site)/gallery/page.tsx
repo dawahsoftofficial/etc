@@ -18,7 +18,6 @@ export default async function GalleryPage() {
   return (
     <>
       <section className="on-dark relative overflow-hidden bg-green-900 text-white">
-        <div className="pattern-dots absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-site gap-8 px-4 py-10 sm:px-6 sm:py-14 md:grid-cols-2 md:items-center lg:gap-14 lg:px-8">
           <div>
             <nav aria-label="Breadcrumb" className="text-sm text-white/75">

@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/icon";
 import Image from "@/components/ui/image";
 import { PortalLink } from "@/components/site/PortalLink";
 import { ShareButtons } from "@/components/site/ShareButtons";
-import { SampleChip, StatusChip } from "@/components/site/StatusChip";
+import { NewBadge, SampleChip, StatusChip } from "@/components/site/StatusChip";
 import { formatDate } from "@/lib/format";
 import { NOTICE_TYPE } from "@/lib/labels";
 import { getNoticeBySlug } from "@/lib/content/notices";
@@ -28,7 +28,6 @@ export default async function NoticePage({ params }: Props) {
   return (
     <>
       <section className="on-dark relative overflow-hidden bg-green-900 text-white">
-        <div className="pattern-dots absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-site px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-white/70">
             <ol className="flex flex-wrap items-center gap-2">
@@ -56,7 +55,10 @@ export default async function NoticePage({ params }: Props) {
             <StatusChip status={n.status} onDark />
             {n.isSample && <SampleChip />}
           </div>
-          <h1 className="mt-4 max-w-4xl font-serif text-3xl font-semibold leading-tight sm:text-5xl">{n.title}</h1>
+          <h1 className="mt-4 max-w-4xl font-serif text-3xl font-semibold leading-tight sm:text-5xl">
+            {n.isNew && <NewBadge className="align-middle text-xs" />}
+            {n.title}
+          </h1>
           <p className="mt-4 max-w-3xl text-lg text-white/80">{n.summary}</p>
         </div>
       </section>

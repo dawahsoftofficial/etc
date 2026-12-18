@@ -256,7 +256,6 @@ export default async function Page() {
       </section>
       {/* Vision, mission, objectives (HEC ETC Overview) */}
       <section id="vision" className="scroll-mt-48 relative overflow-hidden bg-green-900 text-white on-dark">
-        <div className="absolute inset-0 pattern-dots" aria-hidden="true"></div>
         <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid gap-10 lg:grid-cols-2">
             <div data-reveal>

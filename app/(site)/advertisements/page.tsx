@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdvertPoster } from "@/components/site/advertisements/AdvertPoster";
-import { StatusChip } from "@/components/site/StatusChip";
+import { AdvertDates } from "@/components/site/advertisements/AdvertDates";
 import { Icon } from "@/components/ui/icon";
-import { getAdvertisements, isAdvertOpen } from "@/lib/content/advertisements";
-import { formatDate, todayInKarachi, toIsoDate } from "@/lib/format";
+import { getAdvertisements } from "@/lib/content/advertisements";
+import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
+import { NewBadge } from "@/components/site/StatusChip";
 
 export const metadata: Metadata = pageMetadata({
   title: "Advertisements",
@@ -15,12 +16,10 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function AdvertisementsPage() {
   const adverts = await getAdvertisements();
-  const today = toIsoDate(todayInKarachi());
 
   return (
     <>
       <section className="on-dark relative bg-green-900 text-white">
-        <div className="pattern-dots absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-site px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-white/75">
             <ol className="flex flex-wrap items-center gap-2">
@@ -42,7 +41,6 @@ export default async function AdvertisementsPage() {
         {adverts.length ? (
           <ul id="advert-list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {adverts.map((a) => {
-              const open = isAdvertOpen(a, today);
               return (
                 <li key={a.id} className="flex flex-col rounded-2xl border border-line bg-white p-4 shadow-card">
                   <AdvertPoster advert={a} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw" />
@@ -50,14 +48,12 @@ export default async function AdvertisementsPage() {
                     <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-gold-600">
                       {a.testCode ?? "Recruitment"} · <time dateTime={a.opensOn}>{formatDate(a.opensOn)}</time>
                     </p>
-                    <h2 className="mt-2 font-serif text-lg font-semibold leading-snug text-green-800">{a.title}</h2>
-                    <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
-                      <StatusChip status={open ? "OPEN" : "CLOSED"} />
-                      {a.closesOn && (
-                        <span>
-                          {open ? "Apply by" : "Closed"} <time dateTime={a.closesOn}>{formatDate(a.closesOn)}</time>
-                        </span>
-                      )}
+                    <h2 className="mt-2 font-serif text-lg font-semibold leading-snug text-green-800">
+                      {a.isNew && <NewBadge />}
+                      {a.title}
+                    </h2>
+                    <p className="mt-3 text-sm font-medium text-ink/80">
+                      <AdvertDates advert={a} />
                     </p>
                     {a.linkUrl && (
                       <p className="mt-auto pt-4">

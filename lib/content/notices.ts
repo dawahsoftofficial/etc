@@ -17,7 +17,7 @@ export async function _getLatestNotices(n: number, type?: NoticeType): Promise<N
 
 async function _getApplicationNotices(): Promise<NoticeRow[]> {
   const rows = await prisma.notice.findMany({
-    where: { published: true, type: { in: ["ADMISSION", "RECRUITMENT"] }, deadline: { not: null } },
+    where: { published: true, type: { in: ["ADMISSION", "RECRUITMENT"] }, OR: [{ deadline: { not: null } }, { status: "UPCOMING" }] },
     orderBy: newestFirst,
     include: noticeInclude,
   });

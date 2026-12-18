@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/format";
 import { NOTICE_TYPE } from "@/lib/labels";
 import type { NoticeRow as NoticeRowData } from "@/lib/content/types";
 import { SampleChip, StatusChip } from "./StatusChip";
+import { NewBadge } from "@/components/site/StatusChip";
 
 /** One row in a notices list (mockup render.js R.noticeRow). */
 export function NoticeRow({ notice: n }: { notice: NoticeRowData }) {
@@ -25,6 +26,7 @@ export function NoticeRow({ notice: n }: { notice: NoticeRowData }) {
         </div>
         <h3 className="mt-1.5 font-semibold leading-snug text-ink group-hover:text-green-700">
           <Link href={`/news/${n.slug}`} className="after:absolute after:inset-0">
+            {n.isNew && <NewBadge />}
             {n.title}
           </Link>
         </h3>

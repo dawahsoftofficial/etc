@@ -48,6 +48,7 @@ export const FAQ_CATEGORY: LabelMap<FaqCategory> = {
 export const FAQ_CATEGORY_ORDER: FaqCategory[] = ["REGISTRATION", "FEES", "TEST_DAY", "TESTS", "RESULTS", "ACCESSIBILITY", "INSTITUTIONS", "SUPPORT"];
 
 export const STATUS: LabelMap<Status> = {
+  UPCOMING: { label: "Upcoming", param: "upcoming" },
   OPEN: { label: "Open", param: "open" },
   CLOSING: { label: "Closing soon", param: "closing" },
   RESULT: { label: "Result announced", param: "result" },

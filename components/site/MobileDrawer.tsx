@@ -125,7 +125,7 @@ export function MobileDrawer() {
                     {item.label}
                     <Icon name="chevron" className="h-4 w-4 transition group-open:rotate-180" />
                   </summary>
-                  <div className="pb-3 pl-3">
+                  <div className="flex flex-wrap gap-2 pb-3 pl-3">
                     <Link
                       href={item.href}
                       onClick={() => close(false)}
@@ -134,16 +134,37 @@ export function MobileDrawer() {
                       Go to {item.label}
                       <Icon name="arrow" className="h-4 w-4" />
                     </Link>
+                    {item.button && (
+                      <Link
+                        href={item.button[1]}
+                        onClick={() => close(false)}
+                        className="inline-flex items-center gap-2 rounded-md border border-green-700/30 px-3.5 py-2 text-sm font-semibold text-green-800 hover:bg-mint-50"
+                      >
+                        <Icon name="results" className="h-4 w-4" />
+                        {item.button[0]}
+                      </Link>
+                    )}
                   </div>
                   {(item.groups ?? [{ label: "", links: item.links }]).map((g) => (
                     <div key={g.label} className="pb-3 pl-3">
                       {g.label && <p className="pb-1 pt-1 text-[11px] font-semibold uppercase tracking-eyebrow text-gold-600">{g.label}</p>}
                       <ul>
-                        {g.links.map(([label, href]) => (
+                        {g.links.map(([label, href, children]) => (
                           <li key={label}>
                             <Link href={href} onClick={() => close(false)} className="block py-1.5 text-sm text-muted hover:text-green-700">
                               {label}
                             </Link>
+                            {children && (
+                              <ul aria-label={label} className="ml-1 border-l border-line pl-3">
+                                {children.map(([childLabel, childHref]) => (
+                                  <li key={childLabel}>
+                                    <Link href={childHref} onClick={() => close(false)} className="block py-1.5 text-sm text-muted hover:text-green-700">
+                                      {childLabel}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </li>
                         ))}
                       </ul>

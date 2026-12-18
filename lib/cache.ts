@@ -6,6 +6,7 @@ export const TAGS = {
   notices: "notices",
   answerKeys: "answer-keys",
   advertisements: "advertisements",
+  rollNoSlips: "roll-no-slips",
   resources: "resources",
   faqs: "faqs",
   hero: "hero",

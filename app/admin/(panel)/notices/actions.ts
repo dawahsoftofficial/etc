@@ -29,6 +29,7 @@ export const saveNotice = defineAction({
       summary: input.summary,
       bodyHtml,
       published: input.published,
+      isNew: input.isNew,
       isSample: input.isSample,
       seoTitle: input.seoTitle,
       seoDescription: input.seoDescription,

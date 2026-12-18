@@ -33,6 +33,7 @@ export const saveAdvertisement = defineAction({
       opensOn: date(input.opensOn),
       closesOn: input.closesOn ? date(input.closesOn) : null,
       published: input.published,
+      isNew: input.isNew,
     };
     const viewHref = input.published ? "/advertisements" : null;
     if (input.id) {

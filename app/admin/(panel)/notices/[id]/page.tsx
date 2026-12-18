@@ -43,6 +43,7 @@ export default async function EditNoticePage({ params }: { params: Promise<{ id:
           summary: n.summary,
           bodyHtml: n.bodyHtml,
           published: n.published,
+          isNew: n.isNew,
           isSample: n.isSample,
           seoTitle: n.seoTitle,
           seoDescription: n.seoDescription,

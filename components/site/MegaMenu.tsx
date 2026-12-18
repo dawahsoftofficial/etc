@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
-import { activeSection, HEADER_NAV } from "@/lib/nav";
+import { activeSection, HEADER_NAV, type NavLink } from "@/lib/nav";
 
 // Short delays so a pointer passing over the bar doesn't flash panels, and crossing the gap into a panel doesn't close it.
 const OPEN_DELAY = 80;
@@ -123,13 +123,24 @@ export function MegaMenu() {
                   <div className="col-span-4 border-r border-line pr-8">
                     <p className="eyebrow">{item.label}</p>
                     <p className="mt-3 font-serif text-2xl leading-snug text-green-700">{item.blurb}</p>
-                    <Link
-                      href={item.href}
-                      className="mt-6 inline-flex items-center gap-2 rounded-md bg-green-700 px-4 py-2.5 text-sm font-semibold text-white shadow-card hover:bg-green-800"
-                    >
-                      Go to {item.label}
-                      <Icon name="arrow" className="h-4 w-4" />
-                    </Link>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center gap-2 rounded-md bg-green-700 px-4 py-2.5 text-sm font-semibold text-white shadow-card hover:bg-green-800"
+                      >
+                        Go to {item.label}
+                        <Icon name="arrow" className="h-4 w-4" />
+                      </Link>
+                      {item.button && (
+                        <Link
+                          href={item.button[1]}
+                          className="inline-flex items-center gap-2 rounded-md border border-green-700/30 bg-white px-4 py-2.5 text-sm font-semibold text-green-800 hover:border-green-700 hover:bg-mint-50"
+                        >
+                          <Icon name="results" className="h-4 w-4" />
+                          {item.button[0]}
+                        </Link>
+                      )}
+                    </div>
                   </div>
                   {item.groups ? (
                     <div className="col-span-8 grid grid-cols-2 gap-x-6">
@@ -139,8 +150,8 @@ export function MegaMenu() {
                             {g.label}
                           </p>
                           <ul aria-labelledby={`${panelId}-group-${i}`} className="mt-2 grid gap-y-1">
-                            {g.links.map(([label, href]) => (
-                              <PanelLink key={label} label={label} href={href} />
+                            {g.links.map(([label, href, children]) => (
+                              <PanelLink key={label} label={label} href={href} links={children} />
                             ))}
                           </ul>
                         </div>
@@ -163,13 +174,24 @@ export function MegaMenu() {
   );
 }
 
-function PanelLink({ label, href }: { label: string; href: string }) {
+function PanelLink({ label, href, links }: { label: string; href: string; links?: NavLink[] }) {
   return (
     <li>
       <Link href={href} className="group flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm text-ink hover:bg-mint-50 hover:text-green-700">
         {label}
         <Icon name="arrow" className="h-4 w-4 -translate-x-1 text-gold-500 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
       </Link>
+      {links && (
+        <ul aria-label={label} className="mb-1 ml-3 grid gap-y-0.5 border-l border-line pl-2">
+          {links.map(([childLabel, childHref]) => (
+            <li key={childLabel}>
+              <Link href={childHref} className="block rounded-md px-3 py-1.5 text-sm text-muted hover:bg-mint-50 hover:text-green-700">
+                {childLabel}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </li>
   );
 }

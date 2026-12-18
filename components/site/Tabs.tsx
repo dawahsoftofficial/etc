@@ -12,6 +12,7 @@ export function Tabs({
   tabClassName = "whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-muted ring-1 ring-line hover:text-green-700 aria-selected:bg-green-700 aria-selected:text-white aria-selected:ring-green-700",
   listClassName = "no-scrollbar flex gap-2 overflow-x-auto pb-1",
   panelsClassName = "mt-4",
+  extra,
 }: {
   label: string;
   tabs: TabItem[];
@@ -19,6 +20,8 @@ export function Tabs({
   tabClassName?: string;
   listClassName?: string;
   panelsClassName?: string;
+  /** Shown at the end of the tab row, outside the tablist (e.g. a link to a related page). */
+  extra?: React.ReactNode;
 }) {
   const [selected, setSelected] = useState(tabs[0]?.id);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -46,29 +49,40 @@ export function Tabs({
     select(tabs[(next + tabs.length) % tabs.length].id, true);
   }
 
+  const tablist = (
+    <div role="tablist" aria-label={label} className={listClassName}>
+      {tabs.map((t, k) => (
+        <button
+          key={t.id}
+          ref={(el) => {
+            refs.current[t.id] = el;
+          }}
+          type="button"
+          role="tab"
+          id={`tab-${t.id}`}
+          aria-controls={`panel-${t.id}`}
+          aria-selected={t.id === selected}
+          tabIndex={t.id === selected ? 0 : -1}
+          onClick={() => select(t.id)}
+          onKeyDown={(e) => onKeyDown(e, k)}
+          className={tabClassName}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div>
-      <div role="tablist" aria-label={label} className={listClassName}>
-        {tabs.map((t, k) => (
-          <button
-            key={t.id}
-            ref={(el) => {
-              refs.current[t.id] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            aria-controls={`panel-${t.id}`}
-            aria-selected={t.id === selected}
-            tabIndex={t.id === selected ? 0 : -1}
-            onClick={() => select(t.id)}
-            onKeyDown={(e) => onKeyDown(e, k)}
-            className={tabClassName}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      {extra ? (
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          {tablist}
+          {extra}
+        </div>
+      ) : (
+        tablist
+      )}
       <div className={panelsClassName}>
         {tabs.map((t) => (
           <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabIndex={0} hidden={t.id !== selected}>

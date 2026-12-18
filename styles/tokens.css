@@ -23,10 +23,13 @@
   --color-muted: #56655E;
   --color-line: #D7E2DB;
 
+  --color-status-upcoming: #6B3FA0;
   --color-status-open: #1F7A4D;
   --color-status-closing: #955800;
   --color-status-result: #1D5C96;
   --color-status-closed: #5B6270;
+  /* "Mark as new" badge: white on this red is 5.9:1 */
+  --color-new: #C0262D;
 
   --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, serif;
   --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import type { NoticeRow } from "@/lib/content/types";
-import { SampleChip } from "./StatusChip";
+import { NewBadge, SampleChip } from "./StatusChip";
 
-type Headline = Pick<NoticeRow, "slug" | "title" | "isSample">;
+type Headline = Pick<NoticeRow, "slug" | "title" | "isSample" | "isNew">;
 
 const SAMPLE = {
   href: "/news",
   title: "Updates on upcoming test dates, registration, and results will appear here.",
   isSample: true,
+  isNew: false,
 };
 
 export function LatestNewsTicker({ notices }: { notices: Headline[] }) {
@@ -32,10 +33,11 @@ export function LatestNewsTicker({ notices }: { notices: Headline[] }) {
                 aria-hidden={copy || undefined}
                 className={`flex flex-1 items-center gap-6 whitespace-nowrap pr-6 ${copy ? "news-ticker-copy" : ""}`}
               >
-                {headlines.map(({ href, title, isSample }) => (
+                {headlines.map(({ href, title, isSample, isNew }) => (
                   <li key={href} className="flex items-center gap-6 py-1.5">
                     <Link prefetch={false} tabIndex={copy ? -1 : undefined} href={href} className="inline-flex items-center gap-2 text-[13px] font-medium text-green-800 hover:underline">
                       {isSample && <SampleChip />}
+                      {isNew && <NewBadge className="mr-0" />}
                       {title}
                     </Link>
                     <span aria-hidden="true" className="size-1 rounded-full bg-gold-500" />

@@ -35,6 +35,7 @@ export default async function NewNoticePage() {
           summary: "",
           bodyHtml: "",
           published: false,
+          isNew: false,
           isSample: false,
           seoTitle: null,
           seoDescription: null,

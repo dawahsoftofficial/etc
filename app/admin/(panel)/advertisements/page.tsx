@@ -10,7 +10,7 @@ import { pageWindow, tableParams } from "@/lib/admin/list";
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 import type { SP } from "@/lib/filters";
-import { formatBytes, formatDate, todayInKarachi, toIsoDate } from "@/lib/format";
+import { formatBytes, formatDate, toIsoDate } from "@/lib/format";
 import { can } from "@/lib/rbac";
 import { fileKind } from "@/lib/upload-rules";
 import { deleteAdvertisement, setAdvertisementPublished } from "./actions";
@@ -27,28 +27,20 @@ export default async function AdvertisementsAdminPage({ searchParams }: { search
   };
   const total = await prisma.advertisement.count({ where });
   const win = pageWindow(total, params.page);
-  const [rows, onHomepage] = await Promise.all([
-    prisma.advertisement.findMany({
-      where,
-      orderBy: [{ [params.sort!]: params.dir }, { id: "desc" }],
-      skip: win.skip,
-      take: win.take,
-      include: { test: { select: { code: true } }, media: { select: { size: true, url: true, mime: true } } },
-    }),
-    // the same pick the homepage makes
-    prisma.advertisement.findFirst({
-      where: { published: true, OR: [{ closesOn: null }, { closesOn: { gte: todayInKarachi() } }] },
-      orderBy: [{ opensOn: "desc" }, { id: "desc" }],
-      select: { id: true },
-    }),
-  ]);
+  const rows = await prisma.advertisement.findMany({
+    where,
+    orderBy: [{ [params.sort!]: params.dir }, { id: "desc" }],
+    skip: win.skip,
+    take: win.take,
+    include: { test: { select: { code: true } }, media: { select: { size: true, url: true, mime: true } } },
+  });
   const canDelete = can(user.role, "content:delete");
 
   return (
     <>
       <PageHeader
         title="Advertisements"
-        description="Admission and recruitment adverts. The newest published advert that hasn’t closed is shown on the homepage."
+        description="Admission and recruitment adverts. Every published advert is listed on the Advertisements page and in the homepage box, newest first."
         actions={<PrimaryLink href="/admin/advertisements/new" icon="upload">New advertisement</PrimaryLink>}
       />
       <DataTable
@@ -75,7 +67,6 @@ export default async function AdvertisementsAdminPage({ searchParams }: { search
                 <Link href={`/admin/advertisements/${a.id}`} className="font-semibold text-ink hover:text-green-700 hover:underline">
                   {a.title}
                 </Link>
-                {onHomepage?.id === a.id && <span className="ml-2 rounded-full bg-mint-50 px-2 py-0.5 text-xs font-semibold text-green-800">On homepage</span>}
               </>
             ),
             test: a.test?.code ?? <span className="text-muted">—</span>,

@@ -24,7 +24,7 @@ export default async function NewAdvertisementPage() {
       <AdvertisementForm
         action={save}
         tests={tests}
-        advert={{ title: "", testId: null, opensOn: toIsoDate(todayInKarachi()), closesOn: null, linkUrl: null, media: null, published: false }}
+        advert={{ title: "", testId: null, opensOn: toIsoDate(todayInKarachi()), closesOn: null, linkUrl: null, media: null, published: false, isNew: false }}
       />
     </>
   );

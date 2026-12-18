@@ -15,6 +15,7 @@ export type AdvertisementFormValues = {
   linkUrl: string | null;
   media: MediaItem | null;
   published: boolean;
+  isNew: boolean;
   updatedAt?: string;
 };
 
@@ -30,9 +31,10 @@ export function AdvertisementForm({ action, advert: a, tests }: { action: FormAc
           <Toggle
             name="published"
             label="Published"
-            description="Listed on the Advertisements page. The newest published advert that hasn’t closed is also shown on the homepage."
+            description="Listed on the Advertisements page and in the homepage box, with its portal dates."
             defaultChecked={a.published}
           />
+          <Toggle name="isNew" label="Mark as new" description="Shows a flashing “New” badge in front of it on the site." defaultChecked={a.isNew} />
         </Panel>
       }
     >
@@ -47,7 +49,7 @@ export function AdvertisementForm({ action, advert: a, tests }: { action: FormAc
             options={tests.map((t) => ({ value: String(t.id), label: t.code }))}
           />
           <DateField name="opensOn" label="Advert date" required defaultValue={a.opensOn} hint="Newest first." />
-          <DateField name="closesOn" label="Closing date" defaultValue={a.closesOn ?? ""} hint="Leaves the homepage after this day." />
+          <DateField name="closesOn" label="Closing date" defaultValue={a.closesOn ?? ""} hint="Last day the portal is open, shown as “Portal open … to …”." />
         </div>
         <MediaPicker name="mediaId" label="Advert" accept="any" required value={a.media} hint="The poster image (JPG, PNG or WebP) or a PDF." />
         <TextField

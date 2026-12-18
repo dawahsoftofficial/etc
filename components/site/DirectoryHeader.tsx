@@ -3,7 +3,6 @@ import Link from "next/link";
 export function DirectoryHeader({ title, description }: { title: string; description: string }) {
   return (
     <section className="on-dark relative bg-green-900 text-white">
-      <div className="pattern-dots absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-site px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <nav aria-label="Breadcrumb" className="text-sm text-white/75">
           <ol className="flex flex-wrap items-center gap-2">

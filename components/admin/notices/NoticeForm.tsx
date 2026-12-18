@@ -22,6 +22,7 @@ export type NoticeFormValues = {
   summary: string;
   bodyHtml: string;
   published: boolean;
+  isNew: boolean;
   isSample: boolean;
   seoTitle: string | null;
   seoDescription: string | null;
@@ -48,6 +49,7 @@ export function NoticeForm({
         <>
           <Panel title="Publishing">
             <Toggle name="published" label="Published" description="Visible on the public site." defaultChecked={notice.published} />
+            <Toggle name="isNew" label="Mark as new" description="Shows a flashing “New” badge in front of it on the site." defaultChecked={notice.isNew} />
             <Toggle name="isSample" label="Sample content" description="Shows a “Sample” label until ETC replaces it." defaultChecked={notice.isSample} />
             <Select
               name="status"

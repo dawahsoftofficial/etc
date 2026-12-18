@@ -23,7 +23,6 @@ function Col({ title, links }: { title: string; links: [string, string][] }) {
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
     <footer id="site-footer" className="on-dark relative overflow-hidden bg-green-900 text-white">
-      <div className="pattern-dots absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative mx-auto max-w-site px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">

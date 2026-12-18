@@ -22,6 +22,7 @@ export const saveAnswerKey = defineAction({
       testDate: date(input.testDate),
       intro: input.intro,
       published: input.published,
+      isNew: input.isNew,
     };
     const files = input.files.map((f, order) => ({ mediaId: f.mediaId, paper: f.paper, label: f.label, order }));
     const viewHref = input.published ? `/answer-keys#${input.slug}` : null;

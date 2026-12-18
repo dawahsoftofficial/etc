@@ -5,6 +5,7 @@ import { PASSWORD_MIN } from "@/lib/auth/password";
 import {
   answerKeyFileInput,
   advertisementInput,
+  rollNoSlipInput,
   closesAfterOpening,
   CLOSES_AFTER_OPENING_MESSAGE,
   answerKeyInput,
@@ -52,6 +53,7 @@ export const noticeForm = noticeInput.extend({
   testId: idOrNull.optional().default(null),
   deadline: optionalDate("a deadline"),
   published: checkbox,
+  isNew: checkbox,
   isSample: checkbox,
   attachments: z.array(noticeAttachmentInput.extend({ mediaId: requiredId("Choose a file for this attachment.") })).default([]),
 });
@@ -62,6 +64,7 @@ export const answerKeyForm = answerKeyInput.extend({
   updatedAt: version,
   testId: idOrNull.optional().default(null),
   published: checkbox,
+  isNew: checkbox,
   files: z
     .array(answerKeyFileInput.extend({ mediaId: requiredId("Choose the answer key file.") }))
     .min(1, "Add at least one answer key file.")
@@ -104,6 +107,7 @@ export const resourceForm = resourceInput.extend({
   testId: idOrNull.optional().default(null),
   mediaId: requiredId("Choose the file for this resource."),
   published: checkbox,
+  isNew: checkbox,
   isSample: checkbox,
 });
 
@@ -117,9 +121,20 @@ export const advertisementForm = advertisementInput
     linkUrl: z.preprocess((v) => (typeof v === "string" && !v.trim() ? null : v), advertisementInput.shape.linkUrl),
     closesOn: optionalDate("a closing date"),
     published: checkbox,
+    isNew: checkbox,
   })
   .refine(closesAfterOpening, { message: CLOSES_AFTER_OPENING_MESSAGE, path: ["closesOn"] });
 export type AdvertisementFormInput = z.infer<typeof advertisementForm>;
+
+export const rollNoSlipForm = rollNoSlipInput.extend({
+  id: idOrNull.optional().default(null),
+  updatedAt: version,
+  testId: idOrNull.optional().default(null),
+  // an empty "Link" box means the roll number slip portal from Settings
+  linkUrl: z.preprocess((v) => (typeof v === "string" && !v.trim() ? null : v), rollNoSlipInput.shape.linkUrl),
+  published: checkbox,
+  isNew: checkbox,
+});
 
 export const faqForm = faqInput.extend({
   id: idOrNull.optional().default(null),

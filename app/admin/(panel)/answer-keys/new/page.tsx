@@ -31,6 +31,7 @@ export default async function NewAnswerKeyPage() {
           testDate: toIsoDate(todayInKarachi()),
           intro: "Select your test category and booklet colour to view the answer key.",
           published: false,
+          isNew: false,
           files: [],
         }}
       />

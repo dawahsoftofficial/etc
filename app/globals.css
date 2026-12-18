@@ -31,6 +31,13 @@ body:has(#latest-announcement[open], #photo-viewer[open]) { overflow: hidden; }
   to { opacity: 1; }
 }
 
+/* "Mark as new" badge: flashes to catch the eye; the reduced-motion rule below stops it. */
+.new-flash { animation: new-flash 1.2s ease-in-out infinite; }
+@keyframes new-flash {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(192 38 45 / .45); }
+  50% { opacity: .55; box-shadow: 0 0 0 4px rgb(192 38 45 / 0); }
+}
+
 /* Eyebrow line, echoing the profile's "S E C T I O N" styling */
 .eyebrow { display: inline-flex; align-items: center; gap: .75rem; font-size: .75rem; font-weight: 600;
   letter-spacing: .22em; text-transform: uppercase; color: #7E6224; }
@@ -38,7 +45,6 @@ body:has(#latest-announcement[open], #photo-viewer[open]) { overflow: hidden; }
 .on-dark .eyebrow, .eyebrow.on-dark { color: #D9BE7C; }
 
 /* Subtle wreath-like dotted pattern for dark bands */
-.pattern-dots { background-image: radial-gradient(rgba(217,190,124,.14) 1px, transparent 1.2px); background-size: 22px 22px; }
 
 /* Data tables in the profile's style */
 .data-table { width: 100%; border-collapse: collapse; font-size: .875rem; }

@@ -26,6 +26,7 @@ const notice: NoticeRowData = {
   publishedAt: "2026-10-15",
   deadline: "2026-11-20",
   isSample: true,
+  isNew: false,
 };
 
 describe("cards", () => {
@@ -40,6 +41,16 @@ describe("cards", () => {
     const resultChip = screen.getByTestId("status-chip");
     expect(resultChip.textContent).toBe("Result announced");
     expect(resultChip.className).toContain("text-blue-200");
+  });
+
+  test("notice row shows the flashing New badge in front of the title only when ticked", () => {
+    render(<NoticeRow notice={notice} />);
+    expect(screen.queryByText("New")).toBeNull();
+    cleanup();
+    render(<NoticeRow notice={{ ...notice, isNew: true }} />);
+    const badge = screen.getByText("New");
+    expect(badge.className).toContain("new-flash");
+    expect(screen.getByRole("link").textContent).toBe(`New${notice.title}`);
   });
 
   test("notice row links to /news/<slug> and shows deadline and sample chip", () => {
@@ -61,6 +72,7 @@ describe("cards", () => {
       sizeLabel: "760 KB",
       date: "2026-07-20",
       isSample: true,
+      isNew: false,
     };
     render(<ResourceCard resource={r} />);
     expect(screen.getByText("Sample paper · LAT")).toBeTruthy();

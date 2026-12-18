@@ -14,6 +14,7 @@ export type AnswerKeySet = {
   testDate: string;
   intro: string;
   fileCount: number;
+  isNew: boolean;
   papers: { paper: string; files: AnswerKeyFileItem[] }[];
 };
 
@@ -33,6 +34,7 @@ export async function _getAnswerKeys(): Promise<AnswerKeySet[]> {
     testDate: toIsoDate(k.testDate),
     intro: k.intro,
     fileCount: k.files.length,
+    isNew: k.isNew,
     papers: groupByPaper(
       k.files.map((f) => ({ paper: f.paper, label: f.label, url: f.media.url, fileKind: fileKind(f.media.mime), sizeLabel: formatBytes(f.media.size) })),
     ).map((g) => ({ paper: g.paper, files: g.files.map(({ paper: _p, ...file }) => file) })),

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ResourceForm } from "@/components/admin/resources/ResourceForm";
 import { formDataToObject } from "@/lib/admin/form-data";
@@ -19,6 +19,7 @@ export default async function EditResourcePage({ params }: { params: Promise<{ i
     prisma.test.findMany({ orderBy: { sortOrder: "asc" }, select: { id: true, code: true } }),
   ]);
   if (!r) notFound();
+  if (r.type === "NOTIFICATION") redirect(`/admin/notifications/${r.id}`);
 
   async function save(_prev: unknown, fd: FormData) {
     "use server";
@@ -39,6 +40,7 @@ export default async function EditResourcePage({ params }: { params: Promise<{ i
           date: toIsoDate(r.date),
           media: toMediaItem(r.media),
           published: r.published,
+          isNew: r.isNew,
           isSample: r.isSample,
           updatedAt: r.updatedAt.toISOString(),
         }}

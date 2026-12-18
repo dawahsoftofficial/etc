@@ -7,7 +7,9 @@ import { prisma } from "@/lib/db";
 import { idInput, publishInput, resourceForm } from "@/lib/validation/admin";
 
 const date = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
-const PATHS = ["/resources", "/tests"];
+const PATHS = ["/", "/resources", "/tests"];
+/** Notifications are managed in their own admin section. */
+const adminBase = (type: string) => (type === "NOTIFICATION" ? "/admin/notifications" : "/admin/resources");
 
 export const saveResource = defineAction({
   permission: "content:write",
@@ -23,6 +25,7 @@ export const saveResource = defineAction({
       mediaId: input.mediaId,
       date: date(input.date),
       published: input.published,
+      isNew: input.isNew,
       isSample: input.isSample,
     };
     if (input.id) {
@@ -31,7 +34,7 @@ export const saveResource = defineAction({
       return { id: input.id, title: input.title, viewHref: input.published ? "/resources" : null, updatedAt: r.updatedAt.toISOString() };
     }
     const r = await prisma.resource.create({ data });
-    return { id: r.id, title: r.title, redirect: `/admin/resources/${r.id}?saved=1`, viewHref: r.published ? "/resources" : null, updatedAt: r.updatedAt.toISOString() };
+    return { id: r.id, title: r.title, redirect: `${adminBase(r.type)}/${r.id}?saved=1`, viewHref: r.published ? "/resources" : null, updatedAt: r.updatedAt.toISOString() };
   },
   entityId: (d) => String(d.id),
   summary: (d, i) => `${i.id ? "Updated" : "Created"} resource “${d.title}”`,

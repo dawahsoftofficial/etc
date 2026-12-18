@@ -33,6 +33,7 @@ export const noticeRow = (n: Notice & { test: { slug: string; code: string } | n
   publishedAt: toIsoDate(n.publishedAt),
   deadline: n.deadline ? toIsoDate(n.deadline) : null,
   isSample: n.isSample,
+  isNew: n.isNew,
 });
 
 export const resourceInclude = { test: { select: { code: true } }, media: true } as const;
@@ -47,6 +48,7 @@ export const resourceCard = (r: Resource & { test: { code: string } | null; medi
   sizeLabel: formatBytes(r.media.size),
   date: toIsoDate(r.date),
   isSample: r.isSample,
+  isNew: r.isNew,
 });
 
 export const scheduleItem = (s: ScheduleEntry & { test: { slug: string; code: string } }): ScheduleItem => ({

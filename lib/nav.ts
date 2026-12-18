@@ -2,32 +2,43 @@
 import { withoutSitePrefix } from "./site-path";
 
 export type NavId = "about" | "tests" | "candidate" | "institutions" | "quality" | "news" | "gallery" | "contact";
-export type NavLink = [label: string, href: string];
+/** A menu link; the optional third item lists links shown indented beneath it. */
+export type NavLink = [label: string, href: string, children?: NavLink[]];
 /** A labelled column of links inside one menu panel. */
 export type NavGroup = { label: string; links: NavLink[] };
-/** `links` is every link in the section; sections with `groups` show them in labelled columns. */
-export type NavItem = { id: NavId; label: string; href: string; blurb: string; links: NavLink[]; groups?: NavGroup[] };
+/**
+ * `links` is every link in the section; sections with `groups` show them in labelled columns. `button` is a second
+ * button shown beside "Go to …" in the menu panel.
+ */
+export type NavItem = { id: NavId; label: string; href: string; blurb: string; links: NavLink[]; groups?: NavGroup[]; button?: NavLink };
 
 const NEWS_AND_RESOURCES: NavGroup[] = [
   {
-    label: "News & notices",
+    label: "News & Updates",
     links: [
-      ["Admissions", "/news?type=admission"],
-      ["Schedules", "/news?type=schedule"],
-      ["Recruitment", "/news?type=recruitment"],
+      [
+        "Admissions / Projects",
+        "/open-applications",
+        [
+          ["New Projects", "/open-applications"],
+          ["Past Projects", "/open-applications?status=closed"],
+          ["Incoming Projects", "/open-applications?status=incoming"],
+        ],
+      ],
+      ["Notifications", "/resources?type=notification"],
       ["Advertisements", "/advertisements"],
-      ["Results", "/results"],
-      ["Answer keys", "/answer-keys"],
     ],
   },
   {
     label: "Resources",
     links: [
-      ["Resource library", "/resources"],
-      ["Syllabi", "/resources?type=syllabus"],
-      ["Sample papers", "/resources?type=sample-paper"],
-      ["Guides", "/resources?type=guide"],
-      ["Notifications", "/resources?type=notification"],
+      ["Answer Keys", "/answer-keys"],
+      ["Roll No Slip", "/roll-no-slip"],
+      ["Content Weightages / Syllabus", "/resources?type=syllabus"],
+      ["Sample Papers", "/resources?type=sample-paper"],
+      ["Test Calendar", "/test-calendar"],
+      ["Important Instructions & SOPs / Guidelines", "/resources?type=guide"],
+      ["FAQs", "/faqs"],
     ],
   },
 ];
@@ -110,9 +121,10 @@ export const NAV: NavItem[] = [
     id: "news",
     label: "News & Resources",
     href: "/news",
-    blurb: "Official announcements, adverts and results, plus syllabi, sample papers and guides to download.",
+    blurb: "Admissions and projects, notifications and adverts, plus answer keys, syllabi, sample papers and the test calendar.",
     links: NEWS_AND_RESOURCES.flatMap((g) => g.links),
     groups: NEWS_AND_RESOURCES,
+    button: ["Results", "/results"],
   },
   {
     id: "gallery",
@@ -137,10 +149,9 @@ const HIDDEN_FROM_HEADER: NavId[] = ["candidate", "institutions"];
 /** The header menu's sections. */
 export const HEADER_NAV: NavItem[] = NAV.filter((item) => !HIDDEN_FROM_HEADER.includes(item.id));
 
-/** The nav section a pathname belongs to (detail pages map to their parent; FAQs sit under Candidate Services). */
+/** The nav section a pathname belongs to (detail pages map to their parent). */
 export function activeSection(rawPath: string): NavId | undefined {
   const pathname = withoutSitePrefix(rawPath);
-  if (pathname === "/faqs") return "candidate";
   const seg = pathname.split("/")[1];
   const map: Record<string, NavId> = {
     about: "about",
@@ -152,6 +163,11 @@ export function activeSection(rawPath: string): NavId | undefined {
     results: "news",
     "answer-keys": "news",
     advertisements: "news",
+    "open-applications": "news",
+    candidates: "news",
+    "test-calendar": "news",
+    "roll-no-slip": "news",
+    faqs: "news",
     gallery: "gallery",
     resources: "news",
     contact: "contact",

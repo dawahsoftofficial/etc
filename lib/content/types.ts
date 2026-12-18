@@ -39,6 +39,8 @@ export type NoticeRow = {
   publishedAt: string;
   deadline: string | null;
   isSample: boolean;
+  /** Admin ticked “Mark as new”. */
+  isNew: boolean;
 };
 
 export type ResourceCard = {
@@ -52,6 +54,7 @@ export type ResourceCard = {
   sizeLabel: string;
   date: string;
   isSample: boolean;
+  isNew: boolean;
 };
 
 export type ScheduleItem = {

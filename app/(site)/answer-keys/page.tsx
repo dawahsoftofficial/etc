@@ -6,6 +6,7 @@ import { getAnswerKeys } from "@/lib/content/answer-keys";
 import { getSettings } from "@/lib/content/settings";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
+import { NewBadge } from "@/components/site/StatusChip";
 
 export const metadata: Metadata = pageMetadata({
   title: "Answer Keys",
@@ -19,7 +20,6 @@ export default async function AnswerKeysPage() {
   return (
     <>
       <section className="on-dark relative bg-green-900 text-white">
-        <div className="pattern-dots absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-site px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-white/75">
             <ol className="flex flex-wrap items-center gap-2">
@@ -60,6 +60,7 @@ export default async function AnswerKeysPage() {
                   {sets.map((s) => (
                     <li key={s.id}>
                       <a href={`#${s.slug}`} className="font-semibold text-green-800 hover:underline">
+                        {s.isNew && <NewBadge />}
                         {s.title}
                       </a>
                     </li>
@@ -74,6 +75,7 @@ export default async function AnswerKeysPage() {
                     {s.testCode ?? "Test"} · Held {formatDate(s.testDate)} · {s.fileCount} {s.fileCount === 1 ? "file" : "files"}
                   </p>
                   <h2 id={`${s.slug}-h`} className="mt-2 font-serif text-2xl font-semibold text-green-800 sm:text-3xl">
+                    {s.isNew && <NewBadge />}
                     {s.title}
                   </h2>
                   {s.intro && <p className="mt-3 max-w-3xl leading-relaxed text-ink/80">{s.intro}</p>}

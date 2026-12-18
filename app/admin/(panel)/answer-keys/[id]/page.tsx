@@ -39,6 +39,7 @@ export default async function EditAnswerKeyPage({ params }: { params: Promise<{ 
           testDate: toIsoDate(k.testDate),
           intro: k.intro,
           published: k.published,
+          isNew: k.isNew,
           files: k.files.map((f) => ({ paper: f.paper, label: f.label, media: toMediaItem(f.media) })),
           updatedAt: k.updatedAt.toISOString(),
         }}

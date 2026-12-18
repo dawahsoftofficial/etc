@@ -33,6 +33,7 @@ enum NoticeType {
 }
 
 enum Status {
+  UPCOMING
   OPEN
   CLOSING
   RESULT
@@ -160,6 +161,7 @@ model Test {
   schedule       ScheduleEntry[]
   answerKeys     AnswerKey[]
   advertisements Advertisement[]
+  rollNoSlips    RollNoSlip[]
 }
 
 model TestSection {
@@ -187,6 +189,7 @@ model Notice {
   summary        String             @db.VarChar(1000)
   bodyHtml       String             @db.Text
   published      Boolean            @default(false)
+  isNew          Boolean            @default(false)
   isSample       Boolean            @default(false)
   seoTitle       String?
   seoDescription String?            @db.VarChar(500)
@@ -220,10 +223,27 @@ model Advertisement {
   opensOn   DateTime  @db.Date
   closesOn  DateTime? @db.Date
   published Boolean   @default(false)
+  isNew     Boolean   @default(false)
   createdAt DateTime  @default(now()) @db.DateTime(3)
   updatedAt DateTime  @updatedAt @db.DateTime(3)
 
   @@index([published, opensOn])
+}
+
+/// A "roll number slips generated" line, as HEC lists them under ROLL NO SLIP on its announcements page.
+model RollNoSlip {
+  id        Int      @id @default(autoincrement())
+  title     String
+  testId    Int?
+  test      Test?    @relation(fields: [testId], references: [id], onDelete: SetNull)
+  testDate  DateTime @db.Date
+  linkUrl   String?  @db.VarChar(500)
+  published Boolean  @default(false)
+  isNew     Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.DateTime(3)
+  updatedAt DateTime @updatedAt @db.DateTime(3)
+
+  @@index([published, testDate])
 }
 
 model AnswerKey {
@@ -235,6 +255,7 @@ model AnswerKey {
   testDate  DateTime        @db.Date
   intro     String          @default("") @db.VarChar(1000)
   published Boolean         @default(false)
+  isNew     Boolean         @default(false)
   createdAt DateTime        @default(now()) @db.DateTime(3)
   updatedAt DateTime        @updatedAt @db.DateTime(3)
   files     AnswerKeyFile[]
@@ -265,6 +286,7 @@ model Resource {
   media     Media        @relation(fields: [mediaId], references: [id], onDelete: Restrict)
   date      DateTime     @db.Date
   published Boolean      @default(false)
+  isNew     Boolean      @default(false)
   isSample  Boolean      @default(false)
   createdAt DateTime     @default(now()) @db.DateTime(3)
   updatedAt DateTime     @updatedAt @db.DateTime(3)
