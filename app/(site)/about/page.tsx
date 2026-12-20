@@ -4,7 +4,6 @@ import Image from "@/components/ui/image";
 import Link from "next/link";
 import { LeadershipSections } from "@/components/site/LeadershipSections";
 import { getLeaders } from "@/lib/content/leaders";
-import { getMediaByKeys, SECTION_IMAGES } from "@/lib/content/media";
 
 export const metadata: Metadata = pageMetadata({
   title: "About ETC",
@@ -13,13 +12,25 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function Page() {
-  const [leaders, media] = await Promise.all([getLeaders(), getMediaByKeys([SECTION_IMAGES.aboutBuilding])]);
-  const img = (k: keyof typeof SECTION_IMAGES) => media[SECTION_IMAGES[k]] ?? { url: "/brand/etc-crest.png", alt: "" };
+  const leaders = await getLeaders();
   return (
     <>
       <section className="relative isolate overflow-hidden bg-green-900 text-white on-dark">
-        <Image src={img("aboutBuilding").url} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-green-950/95 via-green-950/80 to-green-950/30" aria-hidden="true"></div>
+        {/* ETC's new building. Full-bleed behind the text on small screens; on xl it fills the right 64% so the building sits clear of the text. */}
+        <div className="absolute inset-y-0 right-0 w-full xl:w-[64%]" aria-hidden="true">
+          <Image
+            src="/images/about/etc-building-hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1280px) 64vw, 100vw"
+            className="object-cover object-[52%_center] xl:object-[35%_center]"
+          />
+        </div>
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-green-950/95 via-green-950/80 to-green-950/55 xl:bg-gradient-to-r xl:from-green-950 xl:from-36% xl:via-green-950/70 xl:via-52% xl:to-green-950/10"
+          aria-hidden="true"
+        ></div>
         <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <nav aria-label="Breadcrumb" className="text-sm text-white/70">
             <ol className="flex flex-wrap items-center gap-2">
