@@ -8,6 +8,7 @@ import type { TestDetail as TestDetailData } from "@/lib/content/types";
 import type { SiteSettings } from "@/lib/validation/content";
 import { NoticeRow } from "../NoticeRow";
 import { PortalLink, type Portal } from "../PortalLink";
+import { ProseText } from "../ProseText";
 import { ResourceCard } from "../ResourceCard";
 import { ShareButtons } from "../ShareButtons";
 import { UsatCategories } from "./UsatCategories";
@@ -150,7 +151,7 @@ export function TestDetail({ test: t, settings }: { test: TestDetailData; settin
 
         <div className="min-w-0 lg:col-span-9">
           <Section id="overview" eyebrow="Overview" title="Purpose of the Test">
-            <p className="mt-5 text-lg leading-relaxed text-ink/90">{t.purpose}</p>
+            <ProseText text={t.purpose} className="mt-5 text-lg leading-relaxed text-ink/90" />
             <div className="mt-6 rounded-xl border-l-4 border-gold-500 bg-mint-50 p-5">
               <p className="font-semibold text-green-700">How results are used</p>
               <p className="mt-1 text-sm text-ink/80">{t.resultsUse}</p>

@@ -43,6 +43,31 @@ test("about: HEC's ETC overview (set-up notification, vision, mission, objective
   await expect(page.locator("#roadmap")).toHaveCount(0);
 });
 
+// Content from the client's "Website content update" document (Dec 2026).
+test("about: hero and overview wording from the Dec 2026 content update", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("An Autonomous Authority for Independent Testing");
+  const overview = page.locator("#overview");
+  await expect(overview.getByRole("heading", { name: "Independent, Transparent, Fair and Accountable Assessment" })).toBeVisible();
+  await expect(overview).toContainText("can test around 100,000 candidates in a single shift");
+});
+
+test("tests: purpose of the test as paragraphs and bullet lists", async ({ page }) => {
+  await page.goto("/tests/usat");
+  const usat = page.locator("#overview");
+  await expect(usat.locator("li")).toHaveText([
+    "Part I: 75 multiple-choice questions on verbal reasoning, quantitative reasoning and subject knowledge.",
+    "Part II: written expression, tested through one argumentative essay and one narrative essay.",
+  ]);
+  await expect(usat).toContainText("Scores stay valid for one year.");
+  await page.goto("/tests/customized");
+  const custom = page.locator("#overview");
+  await expect(custom.locator("li")).toHaveCount(5);
+  await expect(custom).toContainText("controlled thirteen-step process");
+  await page.goto("/tests/law-gat");
+  await expect(page.locator("#overview")).toContainText("a pass is valid for life");
+});
+
 test("quality: item bank size, expert reviews, item analysis rules, reliability and validity, and the glossary", async ({ page }) => {
   await page.goto("/quality");
   await expect(page.locator("#item-bank")).toContainText("251,685");

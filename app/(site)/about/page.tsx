@@ -35,10 +35,12 @@ export default async function Page() {
             </ol>
           </nav>
           <p className="eyebrow mt-8">About the Education Testing Council</p>
-          <h1 className="mt-3 font-serif text-4xl sm:text-6xl font-semibold leading-[1.08] max-w-3xl">HEC’s Own National Testing Arm</h1>
+          <h1 className="mt-3 font-serif text-4xl sm:text-6xl font-semibold leading-[1.08] max-w-3xl">
+            An Autonomous Authority for Independent Testing
+          </h1>
           <p className="mt-5 max-w-2xl text-lg text-white/85">
-            Publicly owned, run as an autonomous and self-financing body, and legally responsible for key national tests such as LAT and
-            LAW-GAT.
+            A publicly owned, autonomous and self-financing institution, ETC is legally mandated to conduct key national examinations,
+            including the LAT and LAW-GAT.
           </p>
         </div>
       </section>
@@ -99,25 +101,22 @@ export default async function Page() {
         <div className="lg:col-span-7" data-reveal>
           <p className="eyebrow">Overview</p>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-green-700">
-            HEC’s Independent, Transparent Testing Service
+            Independent, Transparent, Fair and Accountable Assessment
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-ink/90">
-            The Education Testing Council (ETC) was set up by the Higher Education Commission of Pakistan (HEC) vide notification
+            The Education Testing Council (ETC) was established by the Higher Education Commission of Pakistan (HEC) through Notification
             No. 19-54 HEC/HRM/14/584, dated 25 January 2017.
           </p>
           <p className="mt-4 leading-relaxed text-ink/80">
-            In August 2018, the Supreme Court of Pakistan directed HEC to conduct assessment tests for admission into LLB degree
-            programmes and for the enrolment of law graduates with the Pakistan Bar Council.
+            In August 2018, the Supreme Court of Pakistan tasked HEC with conducting assessment tests for admission to LLB programmes and
+            for the enrolment of law graduates with the Pakistan Bar Council. In response, the Commission approved a revamped ETC at its
+            34th meeting, held on 30–31 August 2018. The new ETC was set up as a modern testing body that is independent, financially
+            self-sustaining, transparent and accountable.
           </p>
           <p className="mt-4 leading-relaxed text-ink/80">
-            Recognizing the need for a state-of-the-art, independent, financially viable, transparent and accountable testing service
-            provider, the Commission approved the establishment of a revamped Education Testing Council in its 34th meeting, held on
-            30–31 August 2018.
-          </p>
-          <p className="mt-4 leading-relaxed text-ink/80">
-            ETC operates through 203 test centres in 40 cities, with capacity for about 100,000 candidates in a shift. It also conducts
-            tests abroad in cooperation with Pakistan’s embassies, with experience in the United Arab Emirates, Saudi Arabia, Afghanistan,
-            Bangladesh and Sri Lanka.
+            Today, ETC runs 203 test centres across 40 cities and can test around 100,000 candidates in a single shift. Working with
+            Pakistan’s embassies, it has also held tests abroad in the United Arab Emirates, Saudi Arabia, Afghanistan, Bangladesh and Sri
+            Lanka.
           </p>
         </div>
         <dl className="lg:col-span-5 grid grid-cols-2 gap-4 content-start" data-reveal>
@@ -260,7 +259,7 @@ export default async function Page() {
           <div className="grid gap-10 lg:grid-cols-2">
             <div data-reveal>
               <p className="eyebrow">Our vision</p>
-              <p className="mt-4 font-serif text-xl text-white/90 leading-relaxed">
+              <p className="mt-4 text-lg text-white/85 leading-relaxed">
                 “Be the enabler for coming generations of students to unlock their true potential in service of the nation, as well as
                 establish and help ensure merit at all levels of education, public service and professional endeavour through
                 uncompromising commitment to quality, equity and fairness in all our efforts.”
@@ -268,14 +267,14 @@ export default async function Page() {
             </div>
             <div data-reveal>
               <p className="eyebrow">Our mission</p>
-              <p className="mt-4 text-white/85 leading-relaxed">
+              <p className="mt-4 text-lg text-white/85 leading-relaxed">
                 To realize the vision of a merit-based induction system for higher education, novel methods involving stochastic modelling
                 and probability theory are essential. They help create testing systems that determine students’ merit, aptitude and
                 inclinations, and give feedback on their strengths and the areas that need reinforcement. The system aims to standardize
                 assessment across diverse educational backgrounds and align with international best practice, such as that of the SAT, GRE
                 and GMAT.
               </p>
-              <p className="mt-4 text-white/85 leading-relaxed">
+              <p className="mt-4 text-lg text-white/85 leading-relaxed">
                 Technology plays a crucial role by reducing human involvement in the testing process. The internet, cloud computing,
                 blockchain and AI can streamline registration, testing and the release of results, giving secure, efficient and timely
                 feedback. An interim plan is in place to improve current processes: automating and digitizing parts of them, and improving

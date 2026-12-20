@@ -88,7 +88,14 @@ export function TestForm({ action, test: t }: { action: FormAction; test: TestFo
           <TextField name="audience" label="Who takes it" required defaultValue={t.audience} />
         </div>
         <TextArea name="short" label="Short description" required rows={2} maxLength={500} defaultValue={t.short} hint="Shown on cards." />
-        <TextArea name="purpose" label="Purpose" required rows={4} defaultValue={t.purpose} />
+        <TextArea
+          name="purpose"
+          label="Purpose"
+          required
+          rows={8}
+          defaultValue={t.purpose}
+          hint="Leave a blank line between paragraphs. Start a line with “- ” to make a bullet point."
+        />
         <TextArea name="resultsUse" label="How results are used" required rows={3} defaultValue={t.resultsUse} />
       </Panel>
 
