@@ -3,10 +3,10 @@ import { AdvertDates } from "@/components/site/advertisements/AdvertDates";
 import { Tabs } from "@/components/site/Tabs";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Advert } from "@/lib/content/advertisements";
-import type { NoticeRow, ResourceCard } from "@/lib/content/types";
+import type { NoticeRow, ResourceCard, StatItem } from "@/lib/content/types";
+import { Counter } from "../Counter";
 import { advertStatus } from "@/lib/deadline-status";
 import { formatDate } from "@/lib/format";
-import type { SiteSettings } from "@/lib/validation/content";
 import { NewBadge } from "@/components/site/StatusChip";
 import { AdvertChip, DeadlineChip, TestChip, TypeChip, UpcomingChip } from "./Chips";
 
@@ -36,23 +36,20 @@ export function IconTile({ name, tone }: { name: IconName; tone: string }) {
   );
 }
 
-type Quick = { label: string; icon: IconName; href: string; external?: boolean };
+/** In-page jumps from the hero to each homepage section. */
+const JUMPS: { label: string; href: string }[] = [
+  { label: "Latest News & Updates", href: "#news" },
+  { label: "Resources", href: "#resources" },
+  { label: "Find your way", href: "#explore" },
+  { label: "Our stats", href: "#numbers" },
+  { label: "Partners", href: "#partners" },
+];
 
-function quickLinks(settings: SiteSettings): Quick[] {
-  return [
-    { label: "Find a test", icon: "search", href: "/tests" },
-    { label: "Register", icon: "register", href: settings.portalRegistrationUrl, external: true },
-    { label: "Roll number slips", icon: "card", href: "/roll-no-slip" },
-    { label: "Results", icon: "results", href: "/results" },
-    { label: "Test calendar", icon: "calendar", href: "/test-calendar" },
-  ];
-}
-
-const QUICK =
+const JUMP =
   "inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-gold-300 hover:text-green-950 hover:ring-gold-300 focus-visible:bg-gold-300 focus-visible:text-green-950";
 
 /** The short green band at the top of the homepage; the news cards below pull up over its lower edge. */
-function HomeHero({ settings }: { settings: SiteSettings }) {
+function HomeHero({ stats }: { stats: StatItem[] }) {
   return (
     <div className="on-dark relative isolate overflow-hidden bg-green-800 text-white">
       {/* eslint-disable-next-line @next/next/no-img-element -- decorative background, same image as the About hero */}
@@ -70,20 +67,25 @@ function HomeHero({ settings }: { settings: SiteSettings }) {
         <p className="mt-3 max-w-2xl text-white/85 sm:text-lg">
           Standardized, secure and merit-based tests for admissions, scholarships, licensing and careers across Pakistan.
         </p>
-        <nav aria-label="Quick links" className="mt-6">
+        {stats.length > 0 && (
+          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+            {stats.slice(0, 3).map((st) => (
+              <div key={st.label} className="flex flex-col">
+                <dt className="order-2 text-sm text-white/80">{st.label}</dt>
+                <dd className="order-1 font-serif text-3xl font-semibold text-gold-300">
+                  <Counter value={st.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <nav aria-label="On this page" className="mt-6">
           <ul className="flex flex-wrap gap-2">
-            {quickLinks(settings).map((q) => (
-              <li key={q.label}>
-                {q.external ? (
-                  <a href={q.href} target="_blank" rel="noopener" className={QUICK}>
-                    <Icon name={q.icon} className="size-4" /> {q.label}
-                    <span className="sr-only"> (official ETC portal, opens in new tab)</span>
-                  </a>
-                ) : (
-                  <Link href={q.href} className={QUICK}>
-                    <Icon name={q.icon} className="size-4" /> {q.label}
-                  </Link>
-                )}
+            {JUMPS.map((j) => (
+              <li key={j.href}>
+                <a href={j.href} className={JUMP}>
+                  {j.label} <Icon name="chevron" className="size-4" />
+                </a>
               </li>
             ))}
           </ul>
@@ -154,19 +156,19 @@ export function HomeNewsUpdates({
   incoming,
   notifications,
   adverts,
-  settings,
+  stats,
   today,
 }: {
   open: NoticeRow[];
   incoming: NoticeRow[];
   notifications: ResourceCard[];
   adverts: Advert[];
-  settings: SiteSettings;
+  stats: StatItem[];
   today: string;
 }) {
   return (
-    <section aria-labelledby="home-news-title" className="border-b border-line">
-      <HomeHero settings={settings} />
+    <section id="news" aria-labelledby="home-news-title" className="scroll-mt-24 border-b border-line">
+      <HomeHero stats={stats} />
       <div className="relative mx-auto -mt-16 max-w-site px-4 pb-14 sm:px-6 lg:-mt-32 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div id="home-news" className="min-w-0 lg:col-span-8">

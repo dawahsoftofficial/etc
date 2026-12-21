@@ -19,7 +19,7 @@ const EXPLORE: { label: string; href: string; icon: IconName; text: string; tone
 /** Eight boxes linking to the main sections of the site. */
 export function ExploreGrid() {
   return (
-    <section aria-labelledby="explore-title" className="py-14 sm:py-16">
+    <section id="explore" aria-labelledby="explore-title" className="scroll-mt-24 py-14 sm:py-16">
       <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
         <p className="eyebrow">Explore ETC</p>
         <h2 id="explore-title" className="mt-3 font-serif text-3xl font-semibold text-green-700 sm:text-4xl">
@@ -49,7 +49,7 @@ export function ExploreGrid() {
 
 export function Numbers({ stats }: { stats: StatItem[] }) {
   return (
-    <section aria-labelledby="numbers-title" className="border-y border-gold-300/50 bg-cream-50">
+    <section id="numbers" aria-labelledby="numbers-title" className="scroll-mt-24 border-y border-gold-300/50 bg-cream-50">
       <div className="mx-auto max-w-site px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4" data-reveal>
           <div>
@@ -86,7 +86,7 @@ export function ClientsMarquee({ clients }: { clients: Record<ClientSector, stri
     </li>
   );
   return (
-    <section aria-labelledby="clients-title" className="overflow-hidden py-16">
+    <section id="partners" aria-labelledby="clients-title" className="scroll-mt-24 overflow-hidden py-16">
       <div className="mx-auto max-w-site px-4 text-center sm:px-6 lg:px-8">
         <p className="eyebrow justify-center">Track record</p>
         <h2 id="clients-title" className="mt-3 font-serif text-2xl font-semibold text-green-700 sm:text-3xl">

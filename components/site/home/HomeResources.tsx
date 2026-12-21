@@ -67,7 +67,7 @@ function FileList({ label, items, empty }: { label: string; items: ResourceCard[
 /** Homepage "Resources": Answer Keys, Syllabus and Sample Papers tabs with a Roll Number Slips button, and other resources beside them. */
 export function HomeResources({ answerKeys, syllabi, samplePapers }: { answerKeys: AnswerKeySet[]; syllabi: ResourceCard[]; samplePapers: ResourceCard[] }) {
   return (
-    <section aria-labelledby="home-resources-title" className="border-b border-line bg-gradient-to-b from-mint-50 to-white">
+    <section id="resources" aria-labelledby="home-resources-title" className="scroll-mt-24 border-b border-line bg-gradient-to-b from-mint-50 to-white">
       <div className="mx-auto max-w-site px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <p className="eyebrow">Prepare for your test</p>
         <h2 id="home-resources-title" className="mt-3 font-serif text-3xl font-semibold text-green-700 sm:text-4xl">
