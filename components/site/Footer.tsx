@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import type { SiteSettings } from "@/lib/validation/content";
 import { Brand } from "./Brand";
+import { SocialLinks } from "./SocialLinks";
 
 function Col({ title, links }: { title: string; links: [string, string][] }) {
   return (
@@ -32,6 +33,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               education and professional opportunities.
             </p>
             <p className="mt-6 font-serif italic text-gold-300">Merit · Transparency · Fairness · Quality</p>
+            <SocialLinks settings={settings} />
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             <Col

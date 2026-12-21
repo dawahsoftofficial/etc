@@ -214,10 +214,16 @@ export const SETTINGS_KEYS = [
   "portalResultsUrl",
   "enquiryNotifyEmail",
   "contactNotifyEmail",
+  "socialFacebookUrl",
+  "socialInstagramUrl",
+  "socialTiktokUrl",
+  "socialYoutubeUrl",
+  "socialLinkedinUrl",
 ] as const;
 export type SettingKey = (typeof SETTINGS_KEYS)[number];
 
 const portalUrl = z.string().trim().regex(/^(https:\/\/|#)/, "Enter a link starting with https://.");
+const socialUrl = z.union([z.literal(""), z.string().trim().regex(/^https:\/\/\S+$/, "Enter a link starting with https://.")]);
 const notifyEmail = z.union([z.literal(""), z.email("Enter an email address like name@example.com.")]);
 
 export const settingsInput = z.object({
@@ -230,5 +236,10 @@ export const settingsInput = z.object({
   portalResultsUrl: portalUrl,
   enquiryNotifyEmail: notifyEmail,
   contactNotifyEmail: notifyEmail,
+  socialFacebookUrl: socialUrl,
+  socialInstagramUrl: socialUrl,
+  socialTiktokUrl: socialUrl,
+  socialYoutubeUrl: socialUrl,
+  socialLinkedinUrl: socialUrl,
 });
 export type SiteSettings = z.infer<typeof settingsInput>;

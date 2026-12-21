@@ -59,6 +59,15 @@ export function SettingsForm({ action, settings: s, version }: { action: FormAct
         <TextField name="portalAdmitCardUrl" label="Admit card (roll number slip) portal" required defaultValue={s.portalAdmitCardUrl} placeholder="https://" />
         <TextField name="portalResultsUrl" label="Results portal" required defaultValue={s.portalResultsUrl} placeholder="https://" />
       </Panel>
+      <Panel title="Social media" description="ETC’s official accounts, shown as icons in the footer. Leave a link empty to hide its icon.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField name="socialFacebookUrl" label="Facebook" type="url" defaultValue={s.socialFacebookUrl} placeholder="https://" />
+          <TextField name="socialInstagramUrl" label="Instagram" type="url" defaultValue={s.socialInstagramUrl} placeholder="https://" />
+          <TextField name="socialTiktokUrl" label="TikTok" type="url" defaultValue={s.socialTiktokUrl} placeholder="https://" />
+          <TextField name="socialYoutubeUrl" label="YouTube" type="url" defaultValue={s.socialYoutubeUrl} placeholder="https://" />
+          <TextField name="socialLinkedinUrl" label="LinkedIn" type="url" defaultValue={s.socialLinkedinUrl} placeholder="https://" />
+        </div>
+      </Panel>
       <Panel title="Notifications" description="Where new enquiries and contact messages are emailed. Leave empty to only keep them in the inbox.">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField name="enquiryNotifyEmail" label="Enquiry notifications" type="email" defaultValue={s.enquiryNotifyEmail} />

@@ -10,4 +10,10 @@ export const settingsDefaults = {
   portalResultsUrl: "#portal-results",
   enquiryNotifyEmail: "",
   contactNotifyEmail: "",
+  // ETC's official social media accounts, linked from the footer. Leave one empty to hide its icon.
+  socialFacebookUrl: "https://www.facebook.com/etcpakistanofficial",
+  socialInstagramUrl: "https://www.instagram.com/etcpakistan",
+  socialTiktokUrl: "https://www.tiktok.com/@etcpakistanofficial",
+  socialYoutubeUrl: "https://www.youtube.com/@etcpakistanofficial",
+  socialLinkedinUrl: "https://www.linkedin.com/company/etcpakistan",
 };
