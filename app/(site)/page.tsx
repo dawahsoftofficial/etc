@@ -8,6 +8,7 @@ import { applicationView } from "@/lib/applications";
 import { getAdvertisements } from "@/lib/content/advertisements";
 import { getAnswerKeys } from "@/lib/content/answer-keys";
 import { getClients, getStats } from "@/lib/content/home";
+import { getSettings } from "@/lib/content/settings";
 import { getApplicationNotices, getLatestNotices } from "@/lib/content/notices";
 import { searchResources } from "@/lib/content/resources";
 import { todayInKarachi, toIsoDate } from "@/lib/format";
@@ -20,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [latest, applications, notifications, answerKeys, syllabi, samplePapers, stats, clients, adverts] = await Promise.all([
+  const [latest, applications, notifications, answerKeys, syllabi, samplePapers, stats, clients, adverts, settings] = await Promise.all([
     getLatestNotices(1),
     getApplicationNotices(),
     searchResources({ type: "NOTIFICATION", page: 1 }),
@@ -30,6 +31,7 @@ export default async function HomePage() {
     getStats(),
     getClients(),
     getAdvertisements(),
+    getSettings(),
   ]);
   const today = toIsoDate(todayInKarachi());
   const open = applications.filter((n) => applicationView(n, today) === "new").sort((a, b) => (a.deadline ?? "").localeCompare(b.deadline ?? ""));
@@ -38,7 +40,7 @@ export default async function HomePage() {
   return (
     <>
       {latest[0] && <LatestAnnouncement key={latest[0].slug} notice={latest[0]} />}
-      <HomeNewsUpdates open={open} incoming={incoming} notifications={notifications.items} adverts={adverts} />
+      <HomeNewsUpdates open={open} incoming={incoming} notifications={notifications.items} adverts={adverts} settings={settings} today={today} />
       <HomeResources answerKeys={answerKeys} syllabi={syllabi.items} samplePapers={samplePapers.items} />
       <Numbers stats={stats} />
       <ClientsMarquee clients={clients} />

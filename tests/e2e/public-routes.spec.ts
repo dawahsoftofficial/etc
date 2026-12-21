@@ -31,7 +31,9 @@ test.describe("home", () => {
   test("renders DB content", async ({ page }) => {
     await page.goto("/");
     await dismissLatestAnnouncement(page);
-    await expect(page.getByRole("heading", { level: 1, name: "News & Updates" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Education Testing Council" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "News & Updates" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Quick links" }).getByRole("link")).toHaveCount(5);
     await expect(page.getByRole("region", { name: "Our Record in Numbers" }).getByText("Candidates tested", { exact: true })).toBeVisible();
     await expect(page.locator("main :is(#quote-title, #services-title, #protect-title, #journeys-title, #tests-title, #home-tests, #home-results, #home-notices)")).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Candidate shortcuts" })).toHaveCount(0);
