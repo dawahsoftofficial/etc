@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { ClientsMarquee, Numbers } from "@/components/site/home/HomeSections";
+import { ClientsMarquee, ExploreGrid, Numbers } from "@/components/site/home/HomeSections";
 import { HomeNewsUpdates } from "@/components/site/home/HomeNewsUpdates";
 import { HomeResources } from "@/components/site/home/HomeResources";
 import { LatestAnnouncement } from "@/components/site/home/LatestAnnouncement";
@@ -42,6 +42,7 @@ export default async function HomePage() {
       {latest[0] && <LatestAnnouncement key={latest[0].slug} notice={latest[0]} />}
       <HomeNewsUpdates open={open} incoming={incoming} notifications={notifications.items} adverts={adverts} settings={settings} today={today} />
       <HomeResources answerKeys={answerKeys} syllabi={syllabi.items} samplePapers={samplePapers.items} />
+      <ExploreGrid />
       <Numbers stats={stats} />
       <ClientsMarquee clients={clients} />
     </>

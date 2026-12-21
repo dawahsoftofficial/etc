@@ -5,6 +5,48 @@ import type { ClientSector } from "@prisma/client";
 import type { StatItem } from "@/lib/content/types";
 import { Counter } from "../Counter";
 
+const EXPLORE: { label: string; href: string; icon: IconName; text: string; tone: string }[] = [
+  { label: "About ETC", href: "/about", icon: "building", text: "Who we are and our mandate.", tone: "bg-green-100 text-green-800" },
+  { label: "Tests & Assessments", href: "/tests", icon: "check", text: "Every test ETC conducts.", tone: "bg-sky-50 text-sky-800" },
+  { label: "Candidate Services", href: "/candidate-services", icon: "users", text: "Register, slips and results.", tone: "bg-amber-50 text-amber-800" },
+  { label: "Institutional Solutions", href: "/institutions", icon: "grid", text: "Testing for your organisation.", tone: "bg-indigo-50 text-indigo-800" },
+  { label: "Quality & Methods", href: "/quality", icon: "shield", text: "How we keep tests fair.", tone: "bg-teal-50 text-teal-800" },
+  { label: "News & Resources", href: "/news", icon: "megaphone", text: "Notices, keys and papers.", tone: "bg-gold-100 text-gold-600" },
+  { label: "Gallery", href: "/gallery", icon: "image", text: "Photos from ETC events.", tone: "bg-violet-50 text-violet-800" },
+  { label: "Get in Touch", href: "/contact", icon: "phone", text: "Contact and support.", tone: "bg-red-50 text-red-800" },
+];
+
+/** Eight boxes linking to the main sections of the site. */
+export function ExploreGrid() {
+  return (
+    <section aria-labelledby="explore-title" className="py-14 sm:py-16">
+      <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <p className="eyebrow">Explore ETC</p>
+        <h2 id="explore-title" className="mt-3 font-serif text-3xl font-semibold text-green-700 sm:text-4xl">
+          Find your way
+        </h2>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {EXPLORE.map((e) => (
+            <li key={e.href}>
+              <Link
+                href={e.href}
+                className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-lift sm:p-5"
+              >
+                <span className={`grid size-10 place-items-center rounded-lg ${e.tone}`} aria-hidden="true">
+                  <Icon name={e.icon} className="size-5" />
+                </span>
+                <span className="mt-3 font-semibold leading-snug text-ink group-hover:text-green-700">{e.label}</span>
+                <span className="mt-1 text-sm text-muted">{e.text}</span>
+                <Icon name="arrow" className="mt-auto size-4 pt-0 text-gold-600 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Numbers({ stats }: { stats: StatItem[] }) {
   return (
     <section aria-labelledby="numbers-title" className="border-y border-gold-300/50 bg-cream-50">

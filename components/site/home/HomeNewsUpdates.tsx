@@ -55,6 +55,9 @@ const QUICK =
 function HomeHero({ settings }: { settings: SiteSettings }) {
   return (
     <div className="on-dark relative isolate overflow-hidden bg-green-800 text-white">
+      {/* eslint-disable-next-line @next/next/no-img-element -- decorative background, same image as the About hero */}
+      <img src="/images/about/etc-building-hero.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-20 size-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-green-900/95 via-green-800/85 to-green-800/60" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60rem_24rem_at_85%_-10%,rgba(217,190,124,.28),transparent_60%),radial-gradient(40rem_20rem_at_0%_110%,rgba(46,125,91,.55),transparent_65%)]"
         aria-hidden="true"
