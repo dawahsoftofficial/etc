@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PhotoGallery } from "@/components/site/gallery/PhotoGallery";
+import { AlbumGrid } from "@/components/site/gallery/AlbumGrid";
 import Image from "@/components/ui/image";
-import { getGalleryPhotos } from "@/lib/content/gallery";
+import { getGalleryAlbums } from "@/lib/content/gallery";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Photo Gallery",
-  description: "Browse the Education Testing Council’s photo collection, from candidate preparation and test centres to institutional settings.",
+  description: "Photo albums from the Education Testing Council: test days, MoU signings, committee meetings and other events.",
   path: "/gallery",
 });
 
 export default async function GalleryPage() {
-  const photos = await getGalleryPhotos();
-  const [cover, companion] = photos;
+  const albums = await getGalleryAlbums();
+  const [cover, companion] = albums.flatMap((a) => (a.cover ? [a.cover] : []));
 
   return (
     <>
@@ -29,7 +29,7 @@ export default async function GalleryPage() {
             </nav>
             <h1 className="mt-5 font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Photo Gallery</h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
-              Explore ETC’s photo collection, from test day and candidate preparation to campus and institutional settings.
+              Photo albums from ETC’s events: test days, MoU signings, committee meetings and visits.
             </p>
           </div>
           {cover && (
@@ -46,7 +46,7 @@ export default async function GalleryPage() {
           )}
         </div>
       </section>
-      <PhotoGallery photos={photos} />
+      <AlbumGrid albums={albums} />
     </>
   );
 }

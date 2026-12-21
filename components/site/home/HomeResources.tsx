@@ -83,7 +83,7 @@ export function HomeResources({ answerKeys, syllabi, samplePapers }: { answerKey
               extra={
                 <Link
                   href="/roll-no-slip"
-                  className="mb-2 inline-flex items-center gap-2 rounded-md bg-gold-500 px-4 py-2 text-sm font-semibold text-green-950 shadow-card transition-colors hover:bg-gold-300"
+                  className="mb-2 inline-flex items-center gap-2 rounded-md bg-gold-600 px-4 py-2 text-sm font-semibold text-cream-50 shadow-card transition-colors hover:bg-[#6A521E]"
                 >
                   <Icon name="card" className="size-4" /> Roll Number Slips
                 </Link>

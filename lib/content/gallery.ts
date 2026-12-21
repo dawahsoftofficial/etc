@@ -1,30 +1,47 @@
-import { getMediaByKeys, SECTION_IMAGES } from "./media";
-import type { GalleryPhoto } from "./types";
+import { prisma } from "@/lib/db";
+import { cached, TAGS } from "@/lib/cache";
+import { toIsoDate } from "@/lib/format";
+import type { GalleryAlbum, GalleryAlbumCard, MediaRef } from "./types";
 
-// The public site’s photo collection, including the original homepage imagery.
-const SUBJECTS: Pick<GalleryPhoto, "key" | "title" | "category">[] = [
-  { key: "mockup/site/hero/cover-assessment.jpg", title: "Candidates sitting an assessment", category: "operations" },
-  { key: "mockup/images/hero-campus.jpg", title: "Students on campus", category: "institutions" },
-  { key: "mockup/site/tests/nsct-cbt.jpg", title: "Computer-based testing", category: "operations" },
-  { key: "mockup/images/test-usat.jpg", title: "Preparing for university admissions", category: "preparation" },
-  { key: SECTION_IMAGES.candidateCentre, title: "Checking in at a test centre", category: "operations" },
-  { key: "mockup/images/hero-law.jpg", title: "A law graduate at the high court", category: "preparation" },
-  { key: SECTION_IMAGES.qualityOmr, title: "Scanning answer sheets", category: "operations" },
-  { key: "mockup/images/test-hat.jpg", title: "Studying in the university library", category: "preparation" },
-  { key: SECTION_IMAGES.institutions, title: "Institutional partners reviewing reports", category: "institutions" },
-  { key: "mockup/images/hero-exam-hall.jpg", title: "Inside an examination hall", category: "operations" },
-  { key: "mockup/images/test-lat.jpg", title: "Preparing for the Law Admission Test", category: "preparation" },
-  { key: "mockup/images/test-lawgat.jpg", title: "Law reports, gavel and scales", category: "preparation" },
-  { key: "mockup/images/test-haat.jpg", title: "Postgraduate research in the laboratory", category: "preparation" },
-  { key: SECTION_IMAGES.qualitySealed, title: "Secure storage of examination papers", category: "operations" },
-  { key: SECTION_IMAGES.aboutBuilding, title: "Institutional building in Islamabad", category: "institutions" },
-  { key: SECTION_IMAGES.noticeDefault, title: "A test notice board", category: "operations" },
-];
+const ref = (m: { url: string; alt: string; width: number | null; height: number | null }): MediaRef => ({ url: m.url, alt: m.alt, width: m.width, height: m.height });
 
-export async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
-  const media = await getMediaByKeys(SUBJECTS.map(({ key }) => key));
-  return SUBJECTS.flatMap((subject) => {
-    const photo = media[subject.key];
-    return photo ? [{ ...photo, ...subject }] : [];
+/** Published albums, newest event first, each with its cover (first photo) and photo count. */
+export async function _getGalleryAlbums(): Promise<GalleryAlbumCard[]> {
+  const rows = await prisma.galleryAlbum.findMany({
+    where: { published: true, photos: { some: {} } },
+    orderBy: [{ eventDate: "desc" }, { id: "desc" }],
+    include: { _count: { select: { photos: true } }, photos: { orderBy: { order: "asc" }, take: 1, include: { media: true } } },
   });
+  return rows.map((a) => ({
+    slug: a.slug,
+    title: a.title,
+    eventDate: toIsoDate(a.eventDate),
+    description: a.description,
+    isNew: a.isNew,
+    photoCount: a._count.photos,
+    cover: a.photos[0] ? ref(a.photos[0].media) : null,
+  }));
 }
+
+export const getGalleryAlbums = cached(_getGalleryAlbums, "gallery:albums", [TAGS.gallery, TAGS.media]);
+
+/** One published album with all its photos in order, or null. */
+export async function _getGalleryAlbum(slug: string): Promise<GalleryAlbum | null> {
+  const a = await prisma.galleryAlbum.findFirst({
+    where: { slug, published: true },
+    include: { photos: { orderBy: { order: "asc" }, include: { media: true } } },
+  });
+  if (!a || !a.photos.length) return null;
+  return {
+    slug: a.slug,
+    title: a.title,
+    eventDate: toIsoDate(a.eventDate),
+    description: a.description,
+    isNew: a.isNew,
+    photoCount: a.photos.length,
+    cover: ref(a.photos[0].media),
+    photos: a.photos.map((p) => ({ ...ref(p.media), key: String(p.id), title: p.caption || a.title })),
+  };
+}
+
+export const getGalleryAlbum = cached(_getGalleryAlbum, "gallery:album", [TAGS.gallery, TAGS.media]);

@@ -3,24 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/ui/image";
 import { Icon } from "@/components/ui/icon";
-import type { GalleryCategory, GalleryPhoto } from "@/lib/content/types";
-
-const CATEGORIES: Record<GalleryCategory, string> = {
-  preparation: "Tests & preparation",
-  operations: "Test operations",
-  institutions: "Institutions",
-};
+import type { GalleryPhoto } from "@/lib/content/types";
 
 const viewerControl = "grid size-11 shrink-0 place-items-center rounded-lg border border-white/25 text-white hover:bg-white/10";
 
-export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
-  const [category, setCategory] = useState<GalleryCategory | "all">("all");
+/** A grid of photos that open in a viewer with previous / next (arrow keys too). */
+export function PhotoGallery({ photos, label = "Photos" }: { photos: GalleryPhoto[]; label?: string }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const viewer = useRef<HTMLDialogElement>(null);
-  const visible = category === "all" ? photos : photos.filter((photo) => photo.category === category);
+  const visible = photos;
   const active = activeIndex === null ? undefined : visible[activeIndex];
-  const filters = (["all", ...Object.keys(CATEGORIES)] as (GalleryCategory | "all")[])
-    .filter((key) => key === "all" || photos.some((photo) => photo.category === key));
 
   useEffect(() => {
     const dialog = viewer.current;
@@ -33,29 +25,14 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
   }
 
   return (
-    <section aria-label="Browse photos" className="mx-auto max-w-site px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <section className="mx-auto max-w-site px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       {photos.length === 0 ? (
         <p className="rounded-xl border border-line bg-mint-50 p-6 text-muted">Photos will appear here when they are available.</p>
       ) : (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
-            <div role="group" aria-label="Filter photos" className="flex flex-wrap gap-2">
-              {filters.map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={category === key}
-                  onClick={() => setCategory(key)}
-                  className="min-h-11 rounded-full border border-line px-4 py-2 text-sm font-semibold text-green-800 hover:bg-mint-50 aria-pressed:border-green-700 aria-pressed:bg-green-700 aria-pressed:text-white"
-                >
-                  {key === "all" ? "All photos" : CATEGORIES[key]}
-                </button>
-              ))}
-            </div>
-            <p role="status" className="text-sm text-muted">{visible.length} {visible.length === 1 ? "photo" : "photos"}</p>
-          </div>
+          <p className="text-sm text-muted">{visible.length} {visible.length === 1 ? "photo" : "photos"}</p>
 
-          <ul aria-label="Photos" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul aria-label={label} className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((photo, index) => (
               <li key={photo.key}>
                 <button
@@ -116,8 +93,7 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
             </div>
             <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-5 sm:py-4">
               <div>
-                <p className="text-xs font-semibold text-gold-300">{CATEGORIES[active.category]}</p>
-                <h2 id="photo-viewer-title" className="mt-1 font-serif text-lg font-semibold leading-snug sm:text-xl">{active.title}</h2>
+                <h2 id="photo-viewer-title" className="font-serif text-lg font-semibold leading-snug sm:text-xl">{active.title}</h2>
               </div>
               {visible.length > 1 && (
                 <div className="flex shrink-0 gap-2">

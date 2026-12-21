@@ -54,6 +54,7 @@ export function NoticeForm({
             <Select
               name="status"
               label="Status"
+              hint="For admissions and recruitment: Upcoming lists it under Incoming. Open or Closing with a deadline lists it as open until the deadline, then under Past."
               defaultValue={notice.status}
               options={Object.entries(STATUS).map(([value, s]) => ({ value, label: s.label }))}
             />

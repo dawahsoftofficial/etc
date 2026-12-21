@@ -16,6 +16,7 @@ export const TAGS = {
   leaders: "leaders",
   settings: "settings",
   media: "media",
+  gallery: "gallery",
 } as const;
 
 export type Tag = (typeof TAGS)[keyof typeof TAGS];

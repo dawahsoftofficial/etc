@@ -5,7 +5,7 @@ const LEADER: Record<LeaderRole, string> = { CHAIRMAN: "Chairman", EXECUTIVE_DIR
 
 /** Human-readable list of every place a media item is used ("Test: USAT", "Resource: …"). */
 export async function findMediaUsage(mediaId: number): Promise<string[]> {
-  const [tests, resources, attachments, keyFiles, slides, leaders, adverts] = await Promise.all([
+  const [tests, resources, attachments, keyFiles, slides, leaders, adverts, photos] = await Promise.all([
     prisma.test.findMany({ where: { imageId: mediaId }, select: { code: true } }),
     prisma.resource.findMany({ where: { mediaId }, select: { title: true } }),
     prisma.noticeAttachment.findMany({ where: { mediaId }, select: { label: true, notice: { select: { title: true } } } }),
@@ -13,6 +13,7 @@ export async function findMediaUsage(mediaId: number): Promise<string[]> {
     prisma.heroSlide.findMany({ where: { imageId: mediaId }, select: { title: true } }),
     prisma.leader.findMany({ where: { photoId: mediaId }, select: { role: true } }),
     prisma.advertisement.findMany({ where: { mediaId }, select: { title: true } }),
+    prisma.galleryPhoto.findMany({ where: { mediaId }, select: { album: { select: { title: true } } } }),
   ]);
   return [
     ...tests.map((t) => `Test: ${t.code}`),
@@ -22,6 +23,7 @@ export async function findMediaUsage(mediaId: number): Promise<string[]> {
     ...slides.map((s) => `Hero slide: ${s.title}`),
     ...leaders.map((l) => `Leader: ${LEADER[l.role]}`),
     ...adverts.map((a) => `Advertisement: ${a.title}`),
+    ...photos.map((p) => `Gallery album: ${p.album.title}`),
   ];
 }
 

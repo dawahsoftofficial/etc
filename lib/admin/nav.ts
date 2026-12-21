@@ -11,6 +11,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       { label: "Tests", href: "/admin/tests", icon: "register" },
       { label: "Notices", href: "/admin/notices", icon: "file" },
+      { label: "Admissions / Projects", href: "/admin/projects", icon: "calendar" },
       { label: "Answer keys", href: "/admin/answer-keys", icon: "check" },
       { label: "Advertisements", href: "/admin/advertisements", icon: "megaphone" },
       { label: "Roll No Slips", href: "/admin/roll-no-slips", icon: "register" },
@@ -22,6 +23,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { label: "Stats", href: "/admin/stats", icon: "results" },
       { label: "Clients", href: "/admin/clients", icon: "building" },
       { label: "Leaders", href: "/admin/leaders", icon: "quote" },
+      { label: "Gallery", href: "/admin/gallery", icon: "image" },
     ],
   },
   {

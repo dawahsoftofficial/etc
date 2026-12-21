@@ -122,6 +122,7 @@ model Media {
   adverts      Advertisement[]
   heroSlides   HeroSlide[]
   leaders      Leader[]
+  galleryPhotos GalleryPhoto[]
 }
 
 model Test {
@@ -418,4 +419,32 @@ model AuditLog {
 
   @@index([createdAt])
   @@index([entity, entityId])
+}
+
+/// A gallery album: one event, e.g. an MoU signing or a test day. Its first photo is the cover.
+model GalleryAlbum {
+  id          Int            @id @default(autoincrement())
+  slug        String         @unique
+  title       String
+  eventDate   DateTime       @db.Date
+  description String         @default("") @db.VarChar(2000)
+  published   Boolean        @default(false)
+  isNew       Boolean        @default(false)
+  createdAt   DateTime       @default(now()) @db.DateTime(3)
+  updatedAt   DateTime       @updatedAt @db.DateTime(3)
+  photos      GalleryPhoto[]
+
+  @@index([published, eventDate])
+}
+
+model GalleryPhoto {
+  id      Int          @id @default(autoincrement())
+  albumId Int
+  album   GalleryAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  mediaId Int
+  media   Media        @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  caption String       @default("") @db.VarChar(500)
+  order   Int          @default(0)
+
+  @@index([albumId, order])
 }

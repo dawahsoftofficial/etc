@@ -1,9 +1,12 @@
 // Form-side schemas: the shared content schemas plus ids, the lock version and coercion from form strings.
+import { Status } from "@prisma/client";
 import { z } from "zod";
 import { normalizeTos } from "@/lib/admin/tos";
 import { PASSWORD_MIN } from "@/lib/auth/password";
 import {
   answerKeyFileInput,
+  galleryAlbumInput,
+  galleryPhotoInput,
   advertisementInput,
   rollNoSlipInput,
   closesAfterOpening,
@@ -72,8 +75,21 @@ export const answerKeyForm = answerKeyInput.extend({
 });
 export type AnswerKeyFormInput = z.infer<typeof answerKeyForm>;
 
+export const galleryAlbumForm = galleryAlbumInput.extend({
+  id: idOrNull.optional().default(null),
+  updatedAt: version,
+  published: checkbox,
+  isNew: checkbox,
+  photos: z
+    .array(galleryPhotoInput.extend({ mediaId: requiredId("Choose the photo.") }))
+    .max(300, "An album can have up to 300 photos."),
+});
+export type GalleryAlbumFormInput = z.infer<typeof galleryAlbumForm>;
+
 export const idInput = z.object({ id: z.number().int().positive() });
 export const publishInput = z.object({ id: z.number().int().positive(), published: z.boolean() });
+/** Moves an admission / project between Incoming (Upcoming), Open and Past (Closed) from the list. */
+export const noticeStatusInput = z.object({ id: z.number().int().positive(), status: z.enum(Status) });
 
 /** USAT-style streams: empty list → null; level counts come in as strings. */
 const categoriesForm = z.preprocess(

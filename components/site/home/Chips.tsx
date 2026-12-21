@@ -54,6 +54,10 @@ export function UpcomingChip() {
   return <StateChip state="upcoming">Upcoming</StateChip>;
 }
 
+export function ClosedChip() {
+  return <StateChip state="closed">Closed</StateChip>;
+}
+
 /** Portal window status for an advertisement; nothing when it has no closing date. */
 export function AdvertChip({ opensOn, closesOn, today }: { opensOn: string; closesOn: string | null; today: string }) {
   const s = advertStatus(opensOn, closesOn, today);

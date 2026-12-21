@@ -5,7 +5,8 @@ import { updateLocked } from "@/lib/admin/lock";
 import type { SaveData } from "@/lib/admin/result";
 import { prisma } from "@/lib/db";
 import { sanitizeRichText } from "@/lib/sanitize";
-import { idInput, noticeForm, publishInput } from "@/lib/validation/admin";
+import { STATUS } from "@/lib/labels";
+import { idInput, noticeForm, noticeStatusInput, publishInput } from "@/lib/validation/admin";
 
 const date = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
 
@@ -82,6 +83,21 @@ export const setNoticePublished = defineAction({
   entityId: (d) => String(d.id),
   summary: (d, i) => `${i.published ? "Published" : "Unpublished"} notice “${d.title}”`,
   paths: (d) => ["/news", `/news/${d.slug}`, "/"],
+});
+
+export const setNoticeStatus = defineAction({
+  permission: "content:write",
+  schema: noticeStatusInput,
+  entity: "Notice",
+  action: "STATUS",
+  tags: ["notices", "tests"],
+  async run({ id, status }) {
+    const n = await prisma.notice.update({ where: { id }, data: { status } });
+    return { id, slug: n.slug, title: n.title };
+  },
+  entityId: (d) => String(d.id),
+  summary: (d, i) => `Set notice “${d.title}” to ${STATUS[i.status].label}`,
+  paths: (d) => ["/", "/open-applications", "/news", `/news/${d.slug}`],
 });
 
 export const duplicateNotice = defineAction({

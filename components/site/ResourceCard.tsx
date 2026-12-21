@@ -6,7 +6,7 @@ import type { ResourceCard as ResourceCardData } from "@/lib/content/types";
 import { SampleChip } from "./StatusChip";
 import { NewBadge } from "@/components/site/StatusChip";
 
-const TYPE_ICON: Record<ResourceType, IconName> = { SYLLABUS: "file", SAMPLE_PAPER: "register", GUIDE: "help", NOTIFICATION: "shield" };
+const TYPE_ICON: Record<ResourceType, IconName> = { SYLLABUS: "file", SAMPLE_PAPER: "register", GUIDE: "help", NOTIFICATION: "file" };
 
 /** Downloadable document card (mockup R.resourceCard). */
 export function ResourceCard({ resource: r }: { resource: ResourceCardData }) {

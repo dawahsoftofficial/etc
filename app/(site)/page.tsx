@@ -34,11 +34,13 @@ export default async function HomePage() {
   const today = toIsoDate(todayInKarachi());
   const open = applications.filter((n) => applicationView(n, today) === "new").sort((a, b) => (a.deadline ?? "").localeCompare(b.deadline ?? ""));
   const incoming = applications.filter((n) => applicationView(n, today) === "incoming");
+  // most recently closed first
+  const past = applications.filter((n) => applicationView(n, today) === "past").sort((a, b) => (b.deadline ?? "").localeCompare(a.deadline ?? ""));
 
   return (
     <>
       {latest[0] && <LatestAnnouncement key={latest[0].slug} notice={latest[0]} />}
-      <HomeNewsUpdates open={open} incoming={incoming} notifications={notifications.items} adverts={adverts} stats={stats} today={today} />
+      <HomeNewsUpdates incoming={incoming} open={open} past={past} notifications={notifications.items} adverts={adverts} stats={stats} today={today} />
       <HomeResources answerKeys={answerKeys} syllabi={syllabi.items} samplePapers={samplePapers.items} />
       <ExploreGrid />
       <Numbers stats={stats} />

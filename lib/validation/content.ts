@@ -118,6 +118,21 @@ export const answerKeyInput = z.object({
   files: z.array(answerKeyFileInput).default([]),
 });
 
+export const galleryPhotoInput = z.object({
+  caption: z.string().trim().max(500, "Captions must be 500 characters or fewer.").default(""),
+});
+
+/** A gallery album: one event, shown as a card on /gallery and as its own page at /gallery/<slug>. */
+export const galleryAlbumInput = z.object({
+  slug,
+  title: text("Title", 191),
+  eventDate: isoDate("the event date"),
+  description: z.string().trim().max(2000, "The description must be 2,000 characters or fewer.").default(""),
+  published: z.boolean(),
+  isNew: z.boolean().default(false),
+  photos: z.array(galleryPhotoInput).default([]),
+});
+
 export const resourceInput = z.object({
   title: text("Title"),
   type: z.enum(ResourceType),

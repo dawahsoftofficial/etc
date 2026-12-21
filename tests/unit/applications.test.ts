@@ -12,6 +12,9 @@ describe("application directory", () => {
     expect(applicationView(n("UPCOMING", "2027-01-10"), today)).toBe("incoming");
     expect(applicationView(n("OPEN", "2026-12-17"), today)).toBe("past");
     expect(applicationView(n("CLOSED", "2026-12-28"), today)).toBe("past");
+    // an incoming project closed before it got a deadline still shows under Past
+    expect(applicationView(n("CLOSED", null), today)).toBe("past");
+    expect(applicationView(n("RESULT", null), today)).toBe("past");
   });
 
   test("leaves out unpublished notices and open ones without a deadline", () => {

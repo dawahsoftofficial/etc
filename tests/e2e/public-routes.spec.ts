@@ -47,8 +47,9 @@ test.describe("home", () => {
     await dismissLatestAnnouncement(page);
     const tabs = page.getByRole("tablist", { name: "News and updates" });
     await expect(tabs.getByRole("tab", { name: "Admissions" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("heading", { level: 3, name: /^Open/ })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 3, name: /^Incoming/ })).toBeVisible();
+    // Incoming first, then Open, then Past
+    const lists = page.getByRole("tabpanel").getByRole("heading", { level: 3 });
+    await expect(lists).toHaveText([/^Incoming/, /^Open/, /^Past/]);
     await expect(page.getByRole("link", { name: "All admissions / projects" })).toHaveAttribute("href", "/open-applications");
     await tabs.getByRole("tab", { name: "Notifications" }).click();
     await expect(page.getByRole("list", { name: "Notifications" }).getByRole("link").first()).toBeVisible();

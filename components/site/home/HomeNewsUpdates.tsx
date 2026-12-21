@@ -8,7 +8,8 @@ import { Counter } from "../Counter";
 import { advertStatus } from "@/lib/deadline-status";
 import { formatDate } from "@/lib/format";
 import { NewBadge } from "@/components/site/StatusChip";
-import { AdvertChip, DeadlineChip, TestChip, TypeChip, UpcomingChip } from "./Chips";
+import { AutoScroll } from "./AutoScroll";
+import { AdvertChip, ClosedChip, DeadlineChip, TestChip, TypeChip, UpcomingChip } from "./Chips";
 
 /** Folder-style tabs: the selected tab joins the white panel below it and gets a gold top edge. */
 export const FOLDER_TAB =
@@ -99,7 +100,34 @@ function HomeHero({ stats }: { stats: StatItem[] }) {
   );
 }
 
-function ProjectList({ title, notices, empty, today, incoming }: { title: string; notices: NoticeRow[]; empty: string; today: string; incoming?: boolean }) {
+type ProjectKind = "incoming" | "open" | "past";
+
+/** The chip and date line under a project's title: Upcoming with its summary, Open with days left, or Closed. */
+function ProjectMeta({ n, kind, today }: { n: NoticeRow; kind: ProjectKind; today: string }) {
+  return (
+    <>
+      <span className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-muted">
+        {kind === "incoming" ? <UpcomingChip /> : kind === "past" ? <ClosedChip /> : n.deadline && <DeadlineChip deadline={n.deadline} today={today} />}
+        <TypeChip type={n.type} />
+        {n.testCode !== "General" && <TestChip code={n.testCode} />}
+        {kind === "open" && n.deadline && (
+          <span className="ml-1">
+            Apply by <time dateTime={n.deadline}>{formatDate(n.deadline)}</time>
+          </span>
+        )}
+        {kind === "past" && n.deadline && (
+          <span className="ml-1">
+            Closed <time dateTime={n.deadline}>{formatDate(n.deadline)}</time>
+          </span>
+        )}
+        {kind === "incoming" && !n.summary && <span className="ml-1">Dates to be announced</span>}
+      </span>
+      {kind === "incoming" && n.summary && <span className="mt-1.5 line-clamp-2 block text-sm text-muted">{n.summary}</span>}
+    </>
+  );
+}
+
+function ProjectList({ title, kind, notices, empty, today }: { title: string; kind: ProjectKind; notices: NoticeRow[]; empty: string; today: string }) {
   return (
     <div>
       <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-gold-600">
@@ -111,24 +139,11 @@ function ProjectList({ title, notices, empty, today, incoming }: { title: string
             <li key={n.slug}>
               <Link href={`/news/${n.slug}`} className={`group ${ROW}`}>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold leading-snug text-ink group-hover:text-green-700 group-hover:underline">
+                  <span className={`block font-semibold leading-snug group-hover:text-green-700 group-hover:underline ${kind === "past" ? "text-ink/80" : "text-ink"}`}>
                     {n.isNew && <NewBadge />}
                     {n.title}
                   </span>
-                  <span className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-muted">
-                    {incoming ? <UpcomingChip /> : n.deadline && <DeadlineChip deadline={n.deadline} today={today} />}
-                    <TypeChip type={n.type} />
-                    {n.testCode !== "General" && <TestChip code={n.testCode} />}
-                    <span className="ml-1">
-                      {!incoming && n.deadline ? (
-                        <>
-                          Apply by <time dateTime={n.deadline}>{formatDate(n.deadline)}</time>
-                        </>
-                      ) : (
-                        "Dates to be announced"
-                      )}
-                    </span>
-                  </span>
+                  <ProjectMeta n={n} kind={kind} today={today} />
                 </span>
               </Link>
             </li>
@@ -152,15 +167,17 @@ function sortAdverts(adverts: Advert[], today: string): Advert[] {
  * The cards sit half on the hero. `today` is Pakistan's date (ISO), used for the status chips.
  */
 export function HomeNewsUpdates({
-  open,
   incoming,
+  open,
+  past,
   notifications,
   adverts,
   stats,
   today,
 }: {
-  open: NoticeRow[];
   incoming: NoticeRow[];
+  open: NoticeRow[];
+  past: NoticeRow[];
   notifications: ResourceCard[];
   adverts: Advert[];
   stats: StatItem[];
@@ -183,10 +200,11 @@ export function HomeNewsUpdates({
                   label: "Admissions",
                   panel: (
                     <>
-                      <div className="grid max-h-[26rem] gap-6 overflow-y-auto px-5 py-5 sm:px-6">
-                        <ProjectList title="Open" notices={open} today={today} empty="There are no open applications right now." />
-                        <ProjectList title="Incoming" notices={incoming} today={today} incoming empty="No incoming projects have been announced yet." />
-                      </div>
+                      <AutoScroll label="admissions and projects" className="grid max-h-[26rem] gap-6 overflow-y-auto px-5 py-5 sm:px-6">
+                        <ProjectList title="Incoming" kind="incoming" notices={incoming} today={today} empty="No incoming projects have been announced yet." />
+                        <ProjectList title="Open" kind="open" notices={open} today={today} empty="There are no open applications right now." />
+                        <ProjectList title="Past" kind="past" notices={past} today={today} empty="No past projects yet." />
+                      </AutoScroll>
                       <MoreLink href="/open-applications">All admissions / projects</MoreLink>
                     </>
                   ),
@@ -197,25 +215,27 @@ export function HomeNewsUpdates({
                   panel: (
                     <>
                       {notifications.length ? (
-                        <ul aria-label="Notifications" className="max-h-[26rem] divide-y divide-line overflow-y-auto px-5 py-2 sm:px-6">
-                          {notifications.map((r) => (
-                            <li key={r.id}>
-                              <a href={r.fileUrl} target="_blank" rel="noopener" className={`group ${ROW}`}>
-                                <IconTile name="megaphone" tone="bg-gold-100 text-gold-600" />
-                                <span className="min-w-0">
-                                  <span className="block font-semibold leading-snug text-ink group-hover:text-green-700 group-hover:underline">
-                                    {r.isNew && <NewBadge />}
-                                    {r.title}
-                                    <span className="sr-only"> ({r.fileKind}, opens in a new tab)</span>
+                        <AutoScroll label="notifications" className="max-h-[26rem] overflow-y-auto px-5 py-2 sm:px-6">
+                          <ul aria-label="Notifications" className="divide-y divide-line">
+                            {notifications.map((r) => (
+                              <li key={r.id}>
+                                <a href={r.fileUrl} target="_blank" rel="noopener" className={`group ${ROW}`}>
+                                  <IconTile name="megaphone" tone="bg-gold-100 text-gold-600" />
+                                  <span className="min-w-0">
+                                    <span className="block font-semibold leading-snug text-ink group-hover:text-green-700 group-hover:underline">
+                                      {r.isNew && <NewBadge />}
+                                      {r.title}
+                                      <span className="sr-only"> ({r.fileKind}, opens in a new tab)</span>
+                                    </span>
+                                    <span className="mt-1 block text-sm text-muted">
+                                      <time dateTime={r.date}>{formatDate(r.date)}</time> · {r.fileKind}, {r.sizeLabel}
+                                    </span>
                                   </span>
-                                  <span className="mt-1 block text-sm text-muted">
-                                    <time dateTime={r.date}>{formatDate(r.date)}</time> · {r.fileKind}, {r.sizeLabel}
-                                  </span>
-                                </span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </AutoScroll>
                       ) : (
                         <p className="px-5 py-5 text-sm text-muted sm:px-6">No notifications have been published yet.</p>
                       )}

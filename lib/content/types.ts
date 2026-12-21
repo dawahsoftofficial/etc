@@ -9,8 +9,18 @@ import type {
 } from "@prisma/client";
 
 export type MediaRef = { url: string; alt: string; width: number | null; height: number | null };
-export type GalleryCategory = "preparation" | "operations" | "institutions";
-export type GalleryPhoto = MediaRef & { key: string; title: string; category: GalleryCategory };
+/** One photo in an album; title is its caption, or the album title when it has none. */
+export type GalleryPhoto = MediaRef & { key: string; title: string };
+export type GalleryAlbumCard = {
+  slug: string;
+  title: string;
+  eventDate: string;
+  description: string;
+  isNew: boolean;
+  photoCount: number;
+  cover: MediaRef | null;
+};
+export type GalleryAlbum = GalleryAlbumCard & { photos: GalleryPhoto[] };
 
 export type TestCard = {
   slug: string;

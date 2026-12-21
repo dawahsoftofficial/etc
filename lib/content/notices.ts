@@ -7,6 +7,7 @@ import { fileKind } from "@/lib/upload-rules";
 import { NEWS_PER_PAGE, noticeWhere, paginate, type NoticeFilters } from "@/lib/filters";
 import { noticeInclude, noticeRow } from "./shape";
 import type { NoticeDetail, NoticeRow, Paged } from "./types";
+import { APPLICATION_WHERE } from "@/lib/applications";
 
 const newestFirst = [{ publishedAt: "desc" as const }, { id: "desc" as const }];
 
@@ -17,7 +18,7 @@ export async function _getLatestNotices(n: number, type?: NoticeType): Promise<N
 
 async function _getApplicationNotices(): Promise<NoticeRow[]> {
   const rows = await prisma.notice.findMany({
-    where: { published: true, type: { in: ["ADMISSION", "RECRUITMENT"] }, OR: [{ deadline: { not: null } }, { status: "UPCOMING" }] },
+    where: { published: true, ...APPLICATION_WHERE },
     orderBy: newestFirst,
     include: noticeInclude,
   });
