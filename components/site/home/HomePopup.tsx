@@ -10,7 +10,8 @@ import { TestChip, TypeChip } from "./Chips";
 import { FOLDER_TAB, ProjectMeta, ROW } from "./HomeNewsUpdates";
 import { PopupDialog } from "./PopupDialog";
 
-const LIST = "max-h-[min(22rem,50dvh)] divide-y divide-line overflow-y-auto px-5 py-2 sm:px-6";
+// One fixed height for every tab, so the centred popup doesn't move when switching tabs; longer lists scroll inside.
+const LIST = "h-[min(28rem,50dvh)] divide-y divide-line overflow-y-auto px-5 py-2 sm:px-6";
 const TITLE = "block font-semibold leading-snug text-ink group-hover:text-green-700 group-hover:underline";
 
 function Count({ n }: { n: number }) {
@@ -147,7 +148,7 @@ export function HomePopup({
 
   return (
     <PopupDialog signature={signature} labelledBy="home-popup-title">
-      <div className="px-4 pt-4 sm:px-6 sm:pt-5">
+      <div className="px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8 lg:pt-6">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="eyebrow">Highlights</p>
@@ -170,7 +171,7 @@ export function HomePopup({
         )}
       </div>
       {notice ? (
-        <div className="mt-4 border-t border-gold-300/60 bg-gold-100/60 px-4 py-4 sm:px-6">
+        <div className="mt-4 border-t border-gold-300/60 bg-gold-100/60 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
           <p className="whitespace-pre-line wrap-break-word text-sm leading-relaxed text-ink">
             <span className="font-bold uppercase tracking-eyebrow text-gold-600">Notice:</span> {notice}
           </p>
