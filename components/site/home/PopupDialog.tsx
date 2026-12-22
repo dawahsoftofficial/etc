@@ -32,7 +32,7 @@ export function PopupDialog({ signature, labelledBy, children }: { signature: st
         // a click on the dimmed backdrop (the dialog element itself, outside its content) closes it
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(var(--container-site),calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-mint-50 p-0 text-ink shadow-lift backdrop:bg-green-950/60"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(44rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-mint-50 p-0 text-ink shadow-lift backdrop:bg-green-950/60"
     >
       {children}
     </dialog>

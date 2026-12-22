@@ -148,7 +148,7 @@ export function HomePopup({
 
   return (
     <PopupDialog signature={signature} labelledBy="home-popup-title">
-      <div className="px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8 lg:pt-6">
+      <div className="px-4 pt-4 sm:px-6 sm:pt-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="eyebrow">Highlights</p>
@@ -171,7 +171,7 @@ export function HomePopup({
         )}
       </div>
       {notice ? (
-        <div className="mt-4 border-t border-gold-300/60 bg-gold-100/60 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
+        <div className="mt-4 border-t border-gold-300/60 bg-gold-100/60 px-4 py-4 sm:px-6">
           <p className="whitespace-pre-line wrap-break-word text-sm leading-relaxed text-ink">
             <span className="font-bold uppercase tracking-eyebrow text-gold-600">Notice:</span> {notice}
           </p>
