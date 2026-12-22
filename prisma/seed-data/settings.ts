@@ -16,4 +16,7 @@ export const settingsDefaults = {
   socialTiktokUrl: "https://www.tiktok.com/@etcpakistanofficial",
   socialYoutubeUrl: "https://www.youtube.com/@etcpakistanofficial",
   socialLinkedinUrl: "https://www.linkedin.com/company/etcpakistan",
+  // The homepage popup ("on" or "off"): items marked new in tabs, with the notice below at the bottom.
+  announcementPopup: "on" as "on" | "off",
+  popupNotice: "",
 };

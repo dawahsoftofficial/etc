@@ -100,10 +100,10 @@ function HomeHero({ stats }: { stats: StatItem[] }) {
   );
 }
 
-type ProjectKind = "incoming" | "open" | "past";
+export type ProjectKind = "incoming" | "open" | "past";
 
 /** The chip and date line under a project's title: Upcoming with its summary, Open with days left, or Closed. */
-function ProjectMeta({ n, kind, today }: { n: NoticeRow; kind: ProjectKind; today: string }) {
+export function ProjectMeta({ n, kind, today }: { n: NoticeRow; kind: ProjectKind; today: string }) {
   return (
     <>
       <span className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-muted">

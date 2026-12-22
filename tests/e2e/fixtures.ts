@@ -14,6 +14,8 @@ export async function login(page: Page, who: Account) {
   await expect(page).toHaveURL(/\/admin$/);
 }
 
+/** Closes the homepage popup when it opened. It only opens when something is marked new or a notice is set. */
 export async function dismissLatestAnnouncement(page: Page) {
-  await page.getByRole("button", { name: "Dismiss announcement" }).click();
+  const dialog = page.locator("dialog#home-popup[open]");
+  if (await dialog.isVisible().catch(() => false)) await dialog.getByRole("button", { name: "Close" }).click();
 }

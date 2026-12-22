@@ -16,6 +16,12 @@ export async function _getLatestNotices(n: number, type?: NoticeType): Promise<N
   return rows.map(noticeRow);
 }
 
+/** Published notices an admin ticked “Mark as new”, newest first. */
+async function _getNewNotices(): Promise<NoticeRow[]> {
+  const rows = await prisma.notice.findMany({ where: { published: true, isNew: true }, orderBy: newestFirst, take: 30, include: noticeInclude });
+  return rows.map(noticeRow);
+}
+
 async function _getApplicationNotices(): Promise<NoticeRow[]> {
   const rows = await prisma.notice.findMany({
     where: { published: true, ...APPLICATION_WHERE },
@@ -79,5 +85,6 @@ export async function _getClosingSoon(today: Date, days: number): Promise<Notice
 const tags = [TAGS.notices, TAGS.tests, TAGS.media];
 export const getLatestNotices = cache(cached(_getLatestNotices, "notices:latest", tags));
 export const getApplicationNotices = cached(_getApplicationNotices, "notices:applications", tags);
+export const getNewNotices = cached(_getNewNotices, "notices:new", tags);
 export const searchNotices = cached(_searchNotices, "notices:search", tags);
 export const getNoticeBySlug = cached(_getNoticeBySlug, "notices:detail", tags);

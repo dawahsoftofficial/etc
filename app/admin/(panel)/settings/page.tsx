@@ -21,7 +21,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" description="Contact details, official portal links and notification addresses used across the site." />
+      <PageHeader title="Settings" description="Homepage popup, contact details, official portal links and notification addresses used across the site." />
       <SettingsForm action={save} settings={settings} version={listVersion(rows)} />
     </>
   );

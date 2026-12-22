@@ -234,11 +234,15 @@ export const SETTINGS_KEYS = [
   "socialTiktokUrl",
   "socialYoutubeUrl",
   "socialLinkedinUrl",
+  "announcementPopup",
+  "popupNotice",
 ] as const;
 export type SettingKey = (typeof SETTINGS_KEYS)[number];
 
 const portalUrl = z.string().trim().regex(/^(https:\/\/|#)/, "Enter a link starting with https://.");
 const socialUrl = z.union([z.literal(""), z.string().trim().regex(/^https:\/\/\S+$/, "Enter a link starting with https://.")]);
+// The homepage "Latest announcement" popup. Stored as "on"/"off"; the admin switch submits "on" or nothing.
+const onOff = z.preprocess((v) => (v === "on" || v === "true" || v === true ? "on" : "off"), z.enum(["on", "off"]));
 const notifyEmail = z.union([z.literal(""), z.email("Enter an email address like name@example.com.")]);
 
 export const settingsInput = z.object({
@@ -256,5 +260,7 @@ export const settingsInput = z.object({
   socialTiktokUrl: socialUrl,
   socialYoutubeUrl: socialUrl,
   socialLinkedinUrl: socialUrl,
+  announcementPopup: onOff,
+  popupNotice: z.string().trim().max(500, "Keep the notice under 500 characters."),
 });
 export type SiteSettings = z.infer<typeof settingsInput>;

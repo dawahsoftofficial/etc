@@ -3,6 +3,7 @@
 import { AdminForm, Panel, type FormAction } from "@/components/admin/AdminForm";
 import { RichTextField } from "@/components/admin/fields/RichTextField";
 import { TextArea, TextField } from "@/components/admin/fields/TextField";
+import { Toggle } from "@/components/admin/fields/Toggle";
 import { MediaPicker } from "@/components/admin/media/MediaPicker";
 import type { MediaItem } from "@/lib/admin/media";
 import type { SiteSettings } from "@/lib/validation/content";
@@ -46,6 +47,25 @@ export function LeaderForm({ action, leader: l }: { action: FormAction; leader: 
 export function SettingsForm({ action, settings: s, version }: { action: FormAction; settings: SiteSettings; version: string }) {
   return (
     <AdminForm action={action} cancelHref="/admin" version={version} viewHref="/contact">
+      <Panel
+        title="Homepage popup"
+        description="Opens once per visit to the homepage. Its tabs list the admission projects, answer keys and announcements ticked “Mark as new”; the notice below shows at the bottom."
+      >
+        <Toggle
+          name="announcementPopup"
+          label="Show the homepage popup"
+          description="Turn off to stop the popup opening. It also stays closed when nothing is marked new and the notice is empty."
+          defaultChecked={s.announcementPopup === "on"}
+        />
+        <TextArea
+          name="popupNotice"
+          label="Notice"
+          hint="Any short message, shown after “Notice:” at the bottom of the popup. Leave empty to hide it."
+          rows={3}
+          maxLength={500}
+          defaultValue={s.popupNotice}
+        />
+      </Panel>
       <Panel title="Contact details" description="Shown in the header, footer and on the Contact page.">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField name="helpline" label="Helpline" required defaultValue={s.helpline} />
