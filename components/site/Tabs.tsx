@@ -13,6 +13,7 @@ export function Tabs({
   listClassName = "no-scrollbar flex gap-2 overflow-x-auto pb-1",
   panelsClassName = "mt-4",
   extra,
+  stackPanels = false,
 }: {
   label: string;
   tabs: TabItem[];
@@ -22,6 +23,8 @@ export function Tabs({
   panelsClassName?: string;
   /** Shown at the end of the tab row, outside the tablist (e.g. a link to a related page). */
   extra?: React.ReactNode;
+  /** Lay the panels on top of each other so the area is as tall as the fullest panel and does not change size between tabs. */
+  stackPanels?: boolean;
 }) {
   const [selected, setSelected] = useState(tabs[0]?.id);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -83,12 +86,27 @@ export function Tabs({
       ) : (
         tablist
       )}
-      <div className={panelsClassName}>
-        {tabs.map((t) => (
-          <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabIndex={0} hidden={t.id !== selected}>
-            {t.panel}
-          </div>
-        ))}
+      <div className={stackPanels ? `grid ${panelsClassName}` : panelsClassName}>
+        {tabs.map((t) =>
+          stackPanels ? (
+            // Inactive panels keep their space but are invisible and inert, so they can't be seen, focused or read out.
+            <div
+              key={t.id}
+              role="tabpanel"
+              id={`panel-${t.id}`}
+              aria-labelledby={`tab-${t.id}`}
+              tabIndex={t.id === selected ? 0 : -1}
+              inert={t.id !== selected}
+              className={`col-start-1 row-start-1 min-h-0 ${t.id === selected ? "" : "invisible"}`}
+            >
+              {t.panel}
+            </div>
+          ) : (
+            <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabIndex={0} hidden={t.id !== selected}>
+              {t.panel}
+            </div>
+          ),
+        )}
       </div>
     </div>
   );

@@ -10,8 +10,9 @@ import { TestChip, TypeChip } from "./Chips";
 import { FOLDER_TAB, ProjectMeta, ROW } from "./HomeNewsUpdates";
 import { PopupDialog } from "./PopupDialog";
 
-// One fixed height for every tab, so the centred popup doesn't move when switching tabs; longer lists scroll inside.
-const LIST = "h-[min(28rem,50dvh)] divide-y divide-line overflow-y-auto px-5 py-2 sm:px-6";
+// Grows with its items up to a limit, then scrolls. The panels are stacked (see Tabs stackPanels), so every tab
+// takes the height of the fullest one and the centred popup doesn't move when switching tabs.
+const LIST = "max-h-[min(28rem,55dvh)] divide-y divide-line overflow-y-auto px-5 py-2 sm:px-6";
 const TITLE = "block font-semibold leading-snug text-ink group-hover:text-green-700 group-hover:underline";
 
 function Count({ n }: { n: number }) {
@@ -166,6 +167,7 @@ export function HomePopup({
               listClassName="no-scrollbar flex gap-1 overflow-x-auto"
               tabClassName={FOLDER_TAB}
               panelsClassName="rounded-b-xl rounded-tr-xl border border-line bg-white"
+              stackPanels
             />
           </div>
         )}
