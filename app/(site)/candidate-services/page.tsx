@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/format";
 import { getSchedule } from "@/lib/content/home";
 import { getMediaByKeys, SECTION_IMAGES } from "@/lib/content/media";
 import { getSettings } from "@/lib/content/settings";
+import { HELP_DESK_URL } from "@/lib/nav";
 import { getPublishedTests } from "@/lib/content/tests";
 
 export const metadata: Metadata = pageMetadata({
@@ -458,7 +459,7 @@ export default async function Page() {
             <Link href="/faqs" className="rounded-md bg-green-700 px-5 py-3 font-semibold text-white hover:bg-green-800">
               Help & FAQs
             </Link>
-            <Link href="/contact" className="rounded-md border border-green-700/30 px-5 py-3 font-semibold text-green-700 hover:bg-white">
+            <Link href={HELP_DESK_URL} className="rounded-md border border-green-700/30 px-5 py-3 font-semibold text-green-700 hover:bg-white">
               Contact us
             </Link>
           </div>

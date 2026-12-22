@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import Image from "@/components/ui/image";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { Icon, type IconName } from "@/components/ui/icon";
 import { ContactForm } from "@/components/site/forms/ContactForm";
 import { PortalLink } from "@/components/site/PortalLink";
 import { getSettings } from "@/lib/content/settings";
+import { HELP_DESK_URL } from "@/lib/nav";
 import { submitContact } from "../actions";
 
 export const metadata: Metadata = pageMetadata({
@@ -22,7 +24,11 @@ function RouteIcon({ name, dark }: { name: IconName; dark?: boolean }) {
   );
 }
 
+/** The page is kept but not live: visitors go to HEC's online help desk instead. Set to true to bring it back. */
+const CONTACT_PAGE_LIVE = false;
+
 export default async function ContactPage() {
+  if (!CONTACT_PAGE_LIVE) redirect(HELP_DESK_URL);
   const settings = await getSettings();
   return (
     <>

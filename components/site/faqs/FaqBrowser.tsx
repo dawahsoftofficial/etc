@@ -6,6 +6,7 @@ import { useDeferredValue, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { searchFaqs } from "@/lib/filters";
 import { FAQ_CATEGORY, FAQ_CATEGORY_ORDER } from "@/lib/labels";
+import { HELP_DESK_URL } from "@/lib/nav";
 import type { FaqItem } from "@/lib/content/types";
 
 
@@ -132,7 +133,7 @@ export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
                 <p className="font-serif text-xl text-green-700">No questions match your search.</p>
                 <p className="mt-1 text-sm text-muted">
                   Try another word, or{" "}
-                  <Link className="font-semibold text-green-700 underline" href="/contact">
+                  <Link className="font-semibold text-green-700 underline" href={HELP_DESK_URL}>
                     contact us
                   </Link>
                   .
@@ -142,9 +143,9 @@ export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
           </div>
           <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-cream-50 p-6 ring-1 ring-gold-300/50 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              <span className="font-semibold">Didn’t find your answer?</span> <span className="text-muted">Our helpline and email support can help.</span>
+              <span className="font-semibold">Didn’t find your answer?</span> <span className="text-muted">The HEC online help desk can help.</span>
             </p>
-            <Link href="/contact" className="shrink-0 rounded-md bg-green-700 px-5 py-3 text-center font-semibold text-white hover:bg-green-800">
+            <Link href={HELP_DESK_URL} className="shrink-0 rounded-md bg-green-700 px-5 py-3 text-center font-semibold text-white hover:bg-green-800">
               Contact support
             </Link>
           </div>

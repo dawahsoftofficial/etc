@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/ui/icon";
 import type { ClientSector } from "@prisma/client";
 import type { StatItem } from "@/lib/content/types";
 import { Counter } from "../Counter";
+import { HELP_DESK_URL } from "@/lib/nav";
 
 const EXPLORE: { label: string; href: string; icon: IconName; text: string; tone: string }[] = [
   { label: "About ETC", href: "/about", icon: "building", text: "Who we are and our mandate.", tone: "bg-green-100 text-green-800" },
@@ -13,7 +14,7 @@ const EXPLORE: { label: string; href: string; icon: IconName; text: string; tone
   { label: "Quality & Methods", href: "/quality", icon: "shield", text: "How we keep tests fair.", tone: "bg-teal-50 text-teal-800" },
   { label: "News & Resources", href: "/news", icon: "megaphone", text: "Notices, keys and papers.", tone: "bg-gold-100 text-gold-600" },
   { label: "Gallery", href: "/gallery", icon: "image", text: "Photos from ETC events.", tone: "bg-violet-50 text-violet-800" },
-  { label: "Get in Touch", href: "/contact", icon: "phone", text: "Contact and support.", tone: "bg-red-50 text-red-800" },
+  { label: "Get in Touch", href: HELP_DESK_URL, icon: "phone", text: "HEC online help desk.", tone: "bg-red-50 text-red-800" },
 ];
 
 /** Eight boxes linking to the main sections of the site. */

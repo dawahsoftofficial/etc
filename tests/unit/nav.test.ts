@@ -1,7 +1,13 @@
 import { describe, expect, test } from "vitest";
-import { activeSection, HEADER_NAV } from "@/lib/nav";
+import { activeSection, HEADER_NAV, HELP_DESK_URL } from "@/lib/nav";
 
 describe("header menu", () => {
+  test("Get in Touch goes to HEC's online help desk", () => {
+    expect(HELP_DESK_URL).toBe("https://onlinehelp.hec.gov.pk");
+    expect(HEADER_NAV.find((i) => i.id === "contact")?.href).toBe(HELP_DESK_URL);
+  });
+
+
   test("news and resources share one menu", () => {
     expect(HEADER_NAV.map((i) => i.label)).toEqual(["About ETC", "Tests & Assessments", "Quality & Methods", "News & Resources", "Gallery", "Get in Touch"]);
     const news = HEADER_NAV.find((i) => i.id === "news")!;

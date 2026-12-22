@@ -46,7 +46,7 @@ export function LeaderForm({ action, leader: l }: { action: FormAction; leader: 
 
 export function SettingsForm({ action, settings: s, version }: { action: FormAction; settings: SiteSettings; version: string }) {
   return (
-    <AdminForm action={action} cancelHref="/admin" version={version} viewHref="/contact">
+    <AdminForm action={action} cancelHref="/admin" version={version} viewHref="/">
       <Panel
         title="Homepage popup"
         description="Opens once per visit to the homepage. Its tabs list the admission projects, answer keys and announcements ticked “Mark as new”; the notice below shows at the bottom."

@@ -22,7 +22,7 @@ export const saveSettings = defineAction({
       }
     });
     const rows = await prisma.setting.findMany({ select: { updatedAt: true } });
-    return { id: 0, viewHref: "/contact", updatedAt: listVersion(rows) };
+    return { id: 0, viewHref: "/", updatedAt: listVersion(rows) };
   },
   summary: () => "Updated site settings",
   paths: () => ["/", "/contact"],

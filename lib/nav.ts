@@ -12,6 +12,12 @@ export type NavGroup = { label: string; links: NavLink[] };
  */
 export type NavItem = { id: NavId; label: string; href: string; blurb: string; links: NavLink[]; groups?: NavGroup[]; button?: NavLink };
 
+/**
+ * "Get in Touch" goes to HEC's online help desk. The site's own /contact page is kept but not live: it redirects here
+ * (see CONTACT_PAGE_LIVE in app/(site)/contact/page.tsx).
+ */
+export const HELP_DESK_URL = "https://onlinehelp.hec.gov.pk";
+
 const NEWS_AND_RESOURCES: NavGroup[] = [
   {
     label: "News & Updates",
@@ -136,7 +142,7 @@ export const NAV: NavItem[] = [
   {
     id: "contact",
     label: "Get in Touch",
-    href: "/contact",
+    href: HELP_DESK_URL,
     blurb: "Reach the ETC helpline, email support or our offices.",
     links: [],
   },
