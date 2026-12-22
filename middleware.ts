@@ -59,7 +59,9 @@ function act(req: NextRequest, signedIn: boolean): NextResponse {
 // Auth.js still runs a custom handler when `authorized` says no, so the gate decides here itself.
 const guarded = auth((req) => act(req, !!req.auth?.user));
 
-const isStaticAsset = (path: string) => path.startsWith("/_next/static/") || path.startsWith("/_next/image") || path === "/favicon.ico";
+// The tab and home-screen icons (app/favicon.ico, app/icon.png, app/apple-icon.png) show on the sign-in page too.
+const ICONS = new Set(["/favicon.ico", "/icon.png", "/apple-icon.png"]);
+const isStaticAsset = (path: string) => path.startsWith("/_next/static/") || path.startsWith("/_next/image") || ICONS.has(path);
 
 export default function middleware(req: NextRequest, ev: NextFetchEvent) {
   const path = req.nextUrl.pathname;

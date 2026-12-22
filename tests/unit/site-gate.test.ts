@@ -44,7 +44,7 @@ describe("gate (admins-only)", () => {
   });
 
   test("the sign-in page, what it loads, and the health check stay open", () => {
-    for (const path of ["/admin/login", "/api/auth/session", "/api/auth/callback/credentials", "/brand/etc-crest.png", "/_next/static/a.js", "/favicon.ico", "/api/health"]) {
+    for (const path of ["/admin/login", "/api/auth/session", "/api/auth/callback/credentials", "/brand/etc-crest.png", "/_next/static/a.js", "/favicon.ico", "/icon.png", "/apple-icon.png", "/api/health"]) {
       expect(openWhilePrivate(path), path).toBe(true);
       expect(as(path, false), path).toEqual({ kind: "next" });
     }

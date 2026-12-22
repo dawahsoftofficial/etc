@@ -10,7 +10,7 @@ export function siteVisibility(raw: string | undefined): SiteVisibility {
   return raw?.trim().toLowerCase() === "public" ? "public" : "admins";
 }
 
-const OPEN_PATHS = new Set(["/admin/login", "/api/health", "/favicon.ico"]);
+const OPEN_PATHS = new Set(["/admin/login", "/api/health", "/favicon.ico", "/icon.png", "/apple-icon.png"]);
 const OPEN_PREFIXES = ["/api/auth/", "/brand/", "/_next/"];
 
 /** While private, only the sign-in page and what it needs (Auth.js endpoints, crest, scripts) and the uptime probe stay open. */
