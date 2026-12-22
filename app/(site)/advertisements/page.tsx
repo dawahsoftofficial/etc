@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdvertPoster } from "@/components/site/advertisements/AdvertPoster";
+import Image from "@/components/ui/image";
+import { ROW_BUTTON, ROW_BUTTON_PRIMARY, ROW_LIST } from "@/components/site/ResourceRow";
 import { AdvertDates } from "@/components/site/advertisements/AdvertDates";
 import { Icon } from "@/components/ui/icon";
 import { getAdvertisements } from "@/lib/content/advertisements";
-import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import { NewBadge } from "@/components/site/StatusChip";
 
@@ -39,39 +39,58 @@ export default async function AdvertisementsPage() {
 
       <div className="mx-auto max-w-site px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {adverts.length ? (
-          <ul id="advert-list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {adverts.map((a) => {
-              return (
-                <li key={a.id} className="flex flex-col rounded-2xl border border-line bg-white p-4 shadow-card">
-                  <AdvertPoster advert={a} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw" />
-                  <div className="mt-4 flex flex-1 flex-col">
-                    <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-gold-600">
-                      {a.testCode ?? "Recruitment"} · <time dateTime={a.opensOn}>{formatDate(a.opensOn)}</time>
-                    </p>
-                    <h2 className="mt-2 font-serif text-lg font-semibold leading-snug text-green-800">
-                      {a.isNew && <NewBadge />}
-                      {a.title}
-                    </h2>
-                    <p className="mt-3 text-sm font-medium text-ink/80">
-                      <AdvertDates advert={a} />
-                    </p>
-                    {a.linkUrl && (
-                      <p className="mt-auto pt-4">
-                        {a.linkUrl.startsWith("https://") ? (
-                          <a href={a.linkUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-sm font-semibold text-green-700 hover:underline">
-                            Details &amp; how to apply <Icon name="external" className="size-4" />
-                          </a>
-                        ) : (
-                          <Link href={a.linkUrl} className="inline-flex items-center gap-2 text-sm font-semibold text-green-700 hover:underline">
-                            Details &amp; how to apply <Icon name="arrow" className="size-4" />
-                          </Link>
-                        )}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
+          <ul id="advert-list" className={ROW_LIST}>
+            {adverts.map((a) => (
+              <li key={a.id} className="grid gap-4 p-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-6">
+                <a
+                  href={a.file.url}
+                  target="_blank"
+                  rel="noopener"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="relative hidden h-24 w-[4.5rem] shrink-0 overflow-hidden rounded-lg border border-line bg-cream-50 sm:block"
+                >
+                  {a.file.isImage ? (
+                    <Image src={a.file.url} alt="" fill sizes="72px" className="object-cover object-top" />
+                  ) : (
+                    <span className="grid h-full place-items-center text-green-800">
+                      <Icon name="file" className="size-7" />
+                    </span>
+                  )}
+                </a>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-green-800">{a.testCode ?? "Recruitment"}</p>
+                  <h2 className="mt-2 font-serif text-xl font-semibold text-ink sm:text-2xl">
+                    {a.isNew && <NewBadge />}
+                    {a.title}
+                  </h2>
+                  <p className="mt-2 font-semibold text-green-800">
+                    <AdvertDates advert={a} />
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+                  <a href={a.file.url} target="_blank" rel="noopener" className={ROW_BUTTON}>
+                    View advert <Icon name="external" className="size-4" />
+                    <span className="sr-only">
+                      {" "}
+                      {a.title} ({a.file.kind}, opens in a new tab)
+                    </span>
+                  </a>
+                  {a.linkUrl &&
+                    (a.linkUrl.startsWith("https://") ? (
+                      <a href={a.linkUrl} target="_blank" rel="noopener" className={ROW_BUTTON_PRIMARY}>
+                        How to apply <Icon name="external" className="size-4" />
+                        <span className="sr-only"> for {a.title} (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <Link href={a.linkUrl} className={ROW_BUTTON_PRIMARY}>
+                        How to apply <Icon name="arrow" className="size-4" />
+                        <span className="sr-only"> for {a.title}</span>
+                      </Link>
+                    ))}
+                </div>
+              </li>
+            ))}
           </ul>
         ) : (
           <p className="text-muted">No advertisements have been published yet. See <Link href="/news" className="font-semibold text-green-700 hover:underline">all notices</Link>.</p>

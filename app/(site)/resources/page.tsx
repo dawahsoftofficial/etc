@@ -4,7 +4,7 @@ import Link from "next/link";
 import { EmptyState } from "@/components/site/EmptyState";
 import { FilterForm } from "@/components/site/FilterForm";
 import { Pagination } from "@/components/site/Pagination";
-import { ResourceCard } from "@/components/site/ResourceCard";
+import { ResourceRow, ROW_LIST } from "@/components/site/ResourceRow";
 import { ResultCount } from "@/components/site/ResultCount";
 import { parseResourceFilters, RESOURCES_PER_PAGE, type SP } from "@/lib/filters";
 import { RESOURCE_TYPE } from "@/lib/labels";
@@ -113,9 +113,9 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
           <ResultCount text={count} />
         </div>
         {result.items.length ? (
-          <ul id="resource-list" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul id="resource-list" className={`mt-3 ${ROW_LIST}`}>
             {result.items.map((r) => (
-              <ResourceCard key={r.id} resource={r} />
+              <ResourceRow key={r.id} resource={r} />
             ))}
           </ul>
         ) : (
