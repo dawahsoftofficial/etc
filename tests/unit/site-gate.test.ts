@@ -50,6 +50,21 @@ describe("gate (admins-only)", () => {
     }
   });
 
+  test("the LAT form alone is open to everyone, to view and to submit", () => {
+    for (const signedIn of [true, false])
+      for (const method of ["GET", "HEAD", "POST"]) expect(as("/lat/register", signedIn, method), method).toEqual({ kind: "next" });
+    for (const method of ["PUT", "DELETE", "PATCH"]) expect(as("/lat/register", false, method), method).toEqual({ kind: "signin" });
+  });
+
+  test("nothing around the LAT form opens with it", () => {
+    for (const path of ["/lat", "/lat/registerx", "/lat/register/x", "/LAT/register", "/tests/lat", "/", "/contact", "/news"]) {
+      expect(as(path, false), path).toEqual({ kind: "redirect", path: path === "/" ? "/admin/etc" : "/admin/etc" + path });
+      expect(as(path, false, "POST"), path).toEqual({ kind: "signin" });
+    }
+    for (const path of ["/admin/lat-registrations", "/admin/lat-registrations/export", "/admin/etc/lat/register"])
+      expect(as(path, false), path).toEqual({ kind: "signin" });
+  });
+
   test("look-alike paths are not mistaken for open ones", () => {
     for (const path of ["/api/healthz", "/api/authx", "/brandx/a.png", "/api/health/x"]) expect(openWhilePrivate(path), path).toBe(false);
   });

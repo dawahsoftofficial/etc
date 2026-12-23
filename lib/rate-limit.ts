@@ -39,6 +39,8 @@ export function createRateLimiter(opts: { limit: number; windowMs: number; now?:
 }
 
 // Module-level singletons, shared by every request in this process.
-const globalLimiters = globalThis as unknown as { etcLoginLimiter?: RateLimiter; etcFormLimiter?: RateLimiter};
+const globalLimiters = globalThis as unknown as { etcLoginLimiter?: RateLimiter; etcFormLimiter?: RateLimiter; etcLatLimiter?: RateLimiter };
 export const loginLimiter = (globalLimiters.etcLoginLimiter ??= createRateLimiter({ limit: 5, windowMs: 15 * 60_000 }));
 export const formLimiter = (globalLimiters.etcFormLimiter ??= createRateLimiter({ limit: 5, windowMs: 60 * 60_000 }));
+// Pakistani mobile networks put many phones behind one IP, so the advertised LAT form allows far more per address.
+export const latLimiter = (globalLimiters.etcLatLimiter ??= createRateLimiter({ limit: 100, windowMs: 60 * 60_000 }));

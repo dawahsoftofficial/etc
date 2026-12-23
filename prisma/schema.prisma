@@ -393,6 +393,31 @@ model Enquiry {
   @@index([status, createdAt])
 }
 
+enum LatAttempt {
+  NEW
+  RETAKING
+}
+
+/// Step 1 of LAT registration (/lat/register), one row per person. The official application lives on etc.hec.gov.pk.
+model LatRegistration {
+  id          Int        @id @default(autoincrement())
+  fullName    String
+  mobile      String     @db.VarChar(20)
+  email       String
+  city        String
+  attempt     LatAttempt
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  utmContent  String?
+  ipHash      String     @db.Char(64)
+  createdAt   DateTime   @default(now()) @db.DateTime(3)
+  updatedAt   DateTime   @updatedAt @db.DateTime(3)
+
+  @@unique([mobile, email])
+  @@index([createdAt])
+}
+
 model ContactMessage {
   id        Int         @id @default(autoincrement())
   name      String

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { formLimiter, loginLimiter } from "@/lib/rate-limit";
+import { formLimiter, latLimiter, loginLimiter } from "@/lib/rate-limit";
 import { testRoutesEnabled } from "@/lib/test-routes";
 
 export const dynamic = "force-dynamic";
@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export async function POST() {
   if (!testRoutesEnabled()) return new NextResponse(null, { status: 404 });
   formLimiter.clear();
+  latLimiter.clear();
   loginLimiter.clear();
   return new NextResponse(null, { status: 204 });
 }

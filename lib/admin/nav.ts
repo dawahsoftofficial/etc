@@ -31,6 +31,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     items: [
       { label: "Enquiries", href: "/admin/enquiries", icon: "inbox", badge: "enquiries" },
       { label: "Messages", href: "/admin/messages", icon: "mail", badge: "messages" },
+      { label: "LAT form entries", href: "/admin/lat-registrations", icon: "register" },
     ],
   },
   { label: "Library", items: [{ label: "Media", href: "/admin/media", icon: "image" }] },

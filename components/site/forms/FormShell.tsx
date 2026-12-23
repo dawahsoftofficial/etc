@@ -37,6 +37,8 @@ export function FormShell({
   submitLabel,
   successTitle,
   successText,
+  successBody,
+  hidden,
   footnote,
   className,
 }: {
@@ -44,7 +46,11 @@ export function FormShell({
   fields: FieldSpec[];
   submitLabel: string;
   successTitle: string;
-  successText: string;
+  successText?: string;
+  /** Shown in the success panel instead of successText, for a next step with links. */
+  successBody?: React.ReactNode;
+  /** Extra values sent with the form but not shown. */
+  hidden?: Record<string, string>;
   footnote?: React.ReactNode;
   className?: string;
 }) {
@@ -66,7 +72,7 @@ export function FormShell({
           <Icon name="check" className="h-6 w-6" />
         </span>
         <h3 className="mt-4 font-serif text-2xl font-semibold text-green-700">{successTitle}</h3>
-        <p className="mt-2 text-ink/80">{successText}</p>
+        {successBody ?? <p className="mt-2 text-ink/80">{successText}</p>}
       </div>
     );
   }
@@ -97,6 +103,9 @@ export function FormShell({
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
+      {Object.entries(hidden ?? {}).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
       <div className="grid gap-5 sm:grid-cols-2">
         {fields.map((f) => {
           const id = `${f.idPrefix ?? ""}${f.name}`;
@@ -136,6 +145,7 @@ export function FormShell({
                   {...common}
                   type={f.type ?? "text"}
                   autoComplete={f.autoComplete}
+                  placeholder={f.placeholder}
                   {...(f.type === "number" ? { min: 1, inputMode: "numeric" as const } : {})}
                 />
               )}

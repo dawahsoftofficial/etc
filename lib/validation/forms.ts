@@ -5,14 +5,14 @@ import { hashIp } from "@/lib/ip";
 import type { RateLimiter } from "@/lib/rate-limit";
 import { CONTACT_SUBJECTS, ENQUIRY_SERVICES, ENQUIRY_TIMELINES } from "./form-options";
 
-const text = (label: string, max = 200) =>
+export const text = (label: string, max = 200) =>
   z
     .string(`${label} is required.`)
     .trim()
     .min(1, `${label} is required.`)
     .max(max, `${label} must be ${max} characters or fewer.`);
-const email = (label: string) =>
-  text(label).pipe(z.email("Enter an email address like name@example.com."));
+export const email = (label: string, max?: number) =>
+  text(label, max).pipe(z.email("Enter an email address like name@example.com."));
 const choice = (options: readonly string[], message: string) =>
   z.string(message).refine((v) => options.includes(v), message);
 
@@ -54,6 +54,8 @@ export type SubmissionDeps<T> = {
   store(data: T, ipHash: string): Promise<void>;
   notify(data: T): Promise<unknown>;
   salt?: string;
+  /** Replaces the default wording of the two errors that are not the person's mistake. */
+  messages?: { rateLimited: string; storeFailed: string };
 };
 
 /**
@@ -67,7 +69,7 @@ export async function processSubmission<T>(fd: FormData, schema: z.ZodType<T>, d
   for (const [k, v] of fd.entries()) if (k !== "website" && !k.startsWith("$ACTION") && typeof v === "string") values[k] = v;
 
   const key = `form|${deps.ip}`;
-  if (deps.limiter.blocked(key)) return { status: "error", formError: RATE_LIMITED, values };
+  if (deps.limiter.blocked(key)) return { status: "error", formError: deps.messages?.rateLimited ?? RATE_LIMITED, values };
 
   const parsed = schema.safeParse(values);
   if (!parsed.success) {
@@ -80,7 +82,7 @@ export async function processSubmission<T>(fd: FormData, schema: z.ZodType<T>, d
     await deps.store(parsed.data, hashIp(deps.ip, deps.salt ?? process.env.IP_HASH_SALT ?? ""));
   } catch {
     console.error("Form submission could not be stored.");
-    return { status: "error", formError: STORE_FAILED, values };
+    return { status: "error", formError: deps.messages?.storeFailed ?? STORE_FAILED, values };
   }
   deps.limiter.hit(key);
   try {

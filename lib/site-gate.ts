@@ -1,6 +1,7 @@
 // Temporary admins-only preview (edge-safe: imported by middleware.ts). Until SITE_VISIBILITY is "public", the website is
 // served inside the admin panel at /admin/etc, only to people signed in there; the old root URLs forward to it.
 import { needsSignIn } from "@/auth.config";
+import { LAT_FORM_PATH } from "./lat";
 import { inSitePrefix, SITE_PREFIX, withoutSitePrefix } from "./site-path";
 
 export type SiteVisibility = "admins" | "public";
@@ -16,6 +17,11 @@ const OPEN_PREFIXES = ["/api/auth/", "/brand/", "/_next/"];
 /** While private, only the sign-in page and what it needs (Auth.js endpoints, crest, scripts) and the uptime probe stay open. */
 export function openWhilePrivate(path: string): boolean {
   return OPEN_PATHS.has(path) || OPEN_PREFIXES.some((p) => path.startsWith(p));
+}
+
+/** The advertised LAT form is public even while the site is private: this one address, to view (GET) and to submit (POST). */
+function isLatForm(path: string, method: string): boolean {
+  return path === LAT_FORM_PATH && ["GET", "HEAD", "POST"].includes(method);
 }
 
 /** A page address rather than a file or an API: forwarding it is safe. Uploads, images and form posts are not forwarded. */
@@ -41,7 +47,7 @@ export function gate(path: string, method: string, signedIn: boolean, visibility
     return signedIn ? { kind: "rewrite", path: inner } : { kind: "signin" };
   }
   if (needsSignIn(path)) return signedIn ? { kind: "next" } : { kind: "signin" };
-  if (visibility === "public" || openWhilePrivate(path)) return { kind: "next" };
+  if (visibility === "public" || openWhilePrivate(path) || isLatForm(path, method)) return { kind: "next" };
   if (isPageRequest(path, method)) return { kind: "redirect", path: path === "/" ? SITE_PREFIX : SITE_PREFIX + path };
   return signedIn ? { kind: "next" } : { kind: "signin" };
 }
