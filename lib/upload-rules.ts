@@ -28,7 +28,7 @@ export const IMAGE_MIMES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const ALLOWED_TYPES_TEXT = "PDF, Word, Excel, JPG, PNG or WebP";
 const ONLY = `Only ${ALLOWED_TYPES_TEXT} files can be uploaded.`;
 
-const KEY_RE = /^ETC\/uploads\/\d{4}\/\d{2}\/[a-z0-9-]+\.(pdf|docx?|xlsx?|jpg|png|webp)$/;
+const KEY_RE = /^uploads\/\d{4}\/\d{2}\/[a-z0-9-]+\.(pdf|docx?|xlsx?|jpg|png|webp)$/;
 
 export function isUploadMime(mime: string): mime is UploadMime {
   return mime in UPLOAD_RULES;
@@ -63,18 +63,18 @@ export function checkUpload({ mime, size, filename }: { mime: string; size: numb
   return { ok: true };
 }
 
-/** ETC/uploads/<yyyy>/<mm>/<id>-<slug>.<ext>; the extension always comes from the checked MIME type. */
+/** uploads/<yyyy>/<mm>/<id>-<slug>.<ext>; the extension always comes from the checked MIME type. */
 export function buildUploadKey(filename: string, mime: string, now: Date, id: string): string {
   if (!isUploadMime(mime)) throw new Error("Unsupported upload type");
   const base = filename.replace(/\.[^.]*$/, "");
   const slug = slugify(base).slice(0, 60).replace(/-+$/, "") || "file";
   const yyyy = now.getUTCFullYear();
   const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
-  return `ETC/uploads/${yyyy}/${mm}/${id}-${slug}.${UPLOAD_RULES[mime].ext}`;
+  return `uploads/${yyyy}/${mm}/${id}-${slug}.${UPLOAD_RULES[mime].ext}`;
 }
 
-export function assertEtcUploadKey(key: string): void {
-  if (!KEY_RE.test(key) || key.includes("..")) throw new Error("Refusing key outside ETC/uploads/");
+export function assertUploadKey(key: string): void {
+  if (!KEY_RE.test(key) || key.includes("..")) throw new Error("Refusing key outside uploads/");
 }
 
 const startsWith = (b: Uint8Array, sig: number[], at = 0) => sig.every((x, i) => b[at + i] === x);

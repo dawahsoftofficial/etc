@@ -16,12 +16,11 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
+    "media:copy": "tsx scripts/copy-media.ts",
     "test:mockup": "node --test \"tests/mockup/**/*.test.mjs\"",
-    "mockup:serve": "node scripts/serve.mjs 5173",
-    "mockup:upload": "node --env-file=.env.cluster.local scripts/upload-to-spaces.mjs"
+    "mockup:serve": "node scripts/serve.mjs 5173"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1155.0",
     "@prisma/client": "^6.19.3",
     "@tiptap/pm": "^3.32.0",
     "@tiptap/react": "^3.32.0",

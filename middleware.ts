@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { authConfig } from "./auth.config";
 import { buildCsp, securityHeaders } from "@/lib/csp";
+import { MEDIA_PREFIX } from "@/lib/media-path";
 import { gate, siteVisibility } from "@/lib/site-gate";
 
 const { auth } = NextAuth(authConfig);
@@ -66,6 +67,9 @@ const isStaticAsset = (path: string) => path.startsWith("/_next/static/") || pat
 export default function middleware(req: NextRequest, ev: NextFetchEvent) {
   const path = req.nextUrl.pathname;
   if (isStaticAsset(path)) return NextResponse.next();
+  // Media is open to everyone and cached for a year, so no session lookup: its cookies must never land in a shared cache.
+  // The route sets its own security headers.
+  if (path.startsWith(MEDIA_PREFIX)) return NextResponse.next();
   // Once the site is public, only the admin panel needs the session lookup.
   if (siteVisibility(process.env.SITE_VISIBILITY) === "public" && !path.startsWith("/admin")) return next(req);
   return guarded(req, ev as never);

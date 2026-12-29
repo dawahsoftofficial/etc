@@ -5,12 +5,14 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   images: {
-    // ETC media lives on DigitalOcean Spaces under ETC/ only (the bucket is shared)
-    remotePatterns: [{ protocol: "https", hostname: "sbsi-cdn.sgp1.digitaloceanspaces.com", pathname: "/ETC/**" }],
+    // Only the site's own media is optimized (served by app/media from UPLOADS_DIR); no other hosts.
+    localPatterns: [{ pathname: "/media/**", search: "" }],
   },
   experimental: {
     // enables forbidden() for role-gated admin pages
     authInterrupts: true,
+    // uploads pass through middleware, which by default cuts request bodies at 10 MB; documents may be 15 MB
+    middlewareClientMaxBodySize: "16mb",
   },
 };
 

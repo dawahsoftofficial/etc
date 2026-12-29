@@ -52,6 +52,7 @@ jobs:
       IP_HASH_SALT: ci
       NEXT_PUBLIC_SITE_URL: http://localhost:3100
       NEXT_PUBLIC_SITE_ENV: staging
+      UPLOADS_DIR: /tmp/etc-uploads
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -61,6 +62,7 @@ jobs:
       - run: npm ci
       - run: npx prisma migrate deploy
       - run: npx prisma db seed
+      - run: mkdir -p "$UPLOADS_DIR" && npm run media:copy -- --apply
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

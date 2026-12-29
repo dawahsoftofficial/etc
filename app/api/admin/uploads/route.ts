@@ -6,21 +6,28 @@ import { writeAudit } from "@/lib/admin/audit";
 import { toMediaItem } from "@/lib/admin/media";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
+import { mediaUrl } from "@/lib/media-path";
+import { assertStorageReady, putUpload } from "@/lib/media-storage";
 import { can } from "@/lib/rbac";
-import { buildUploadKey, checkUpload, publicUrl, putObject, sniffMime, spacesConfigured } from "@/lib/spaces";
-import { ALLOWED_TYPES_TEXT, declaredMime } from "@/lib/upload-rules";
+import { ALLOWED_TYPES_TEXT, buildUploadKey, checkUpload, declaredMime, sniffMime } from "@/lib/upload-rules";
 
 const fail = (formError: string, status = 400) => NextResponse.json({ ok: false, formError }, { status });
 
 /**
  * Receives one file (multipart: file, alt), checks role, type/size allow-list and the file's real content type,
- * stores it under ETC/uploads/ on Spaces and records it in the media library (spec §5–6).
+ * stores it on this server’s disk (UPLOADS_DIR) and records it in the media library (spec §5–6).
  */
 export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) return fail("Your session has expired. Sign in again.", 401);
   if (!can(user.role, "media:upload")) return fail("You don't have permission to upload files.", 403);
-  if (!spacesConfigured()) return fail("File storage is not configured on this server.", 503);
+  try {
+    await assertStorageReady();
+  } catch (e) {
+    const reason = e instanceof Error ? e.message : "unknown";
+    console.error("[admin] uploads are off:", reason);
+    return fail(`File storage is not set up on this server: ${reason}.`, 503);
+  }
 
   const fd = await req.formData().catch(() => null);
   const file = fd?.get("file");
@@ -48,14 +55,14 @@ export async function POST(req: Request) {
 
   const key = buildUploadKey(file.name, real!, new Date(), randomUUID().slice(0, 8));
   try {
-    await putObject(key, bytes, real!);
+    await putUpload(key, bytes);
   } catch (e) {
-    console.error("[admin] upload to Spaces failed:", e instanceof Error ? e.name : "unknown");
+    console.error("[admin] saving the upload failed:", e instanceof Error ? e.message : "unknown");
     return fail("The file couldn’t be stored. Please try again.", 502);
   }
 
   const m = await prisma.media.create({
-    data: { key, url: publicUrl(key), mime: real!, size: file.size, width, height, alt, uploadedById: user.id },
+    data: { key, url: mediaUrl(key), mime: real!, size: file.size, width, height, alt, uploadedById: user.id },
   });
   const item = toMediaItem(m);
   await writeAudit({ userId: user.id, action: "UPLOAD", entity: "Media", entityId: String(m.id), summary: `Uploaded ${item.name}` });

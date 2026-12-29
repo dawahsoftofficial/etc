@@ -2,6 +2,7 @@
 // served inside the admin panel at /admin/etc, only to people signed in there; the old root URLs forward to it.
 import { needsSignIn } from "@/auth.config";
 import { LAT_FORM_PATH } from "./lat";
+import { MEDIA_PREFIX } from "./media-path";
 import { inSitePrefix, SITE_PREFIX, withoutSitePrefix } from "./site-path";
 
 export type SiteVisibility = "admins" | "public";
@@ -12,9 +13,13 @@ export function siteVisibility(raw: string | undefined): SiteVisibility {
 }
 
 const OPEN_PATHS = new Set(["/admin/login", "/api/health", "/favicon.ico", "/icon.png", "/apple-icon.png"]);
-const OPEN_PREFIXES = ["/api/auth/", "/brand/", "/_next/"];
+const OPEN_PREFIXES = ["/api/auth/", "/brand/", "/_next/", MEDIA_PREFIX];
 
-/** While private, only the sign-in page and what it needs (Auth.js endpoints, crest, scripts) and the uptime probe stay open. */
+/**
+ * While private, only the sign-in page and what it needs (Auth.js endpoints, crest, scripts), the uptime probe and media
+ * files stay open. Media was always reachable by direct address (it used to be on a public CDN): the image optimizer and
+ * link previews of the public LAT form fetch it without a session, and nginx may serve it without asking the app.
+ */
 export function openWhilePrivate(path: string): boolean {
   return OPEN_PATHS.has(path) || OPEN_PREFIXES.some((p) => path.startsWith(p));
 }

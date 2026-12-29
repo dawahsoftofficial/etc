@@ -3,7 +3,7 @@
     {
       "ref": "heroExam",
       "key": "mockup/images/hero-exam-hall.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/hero-exam-hall.jpg",
+      "url": "/media/mockup/images/hero-exam-hall.jpg",
       "mime": "image/jpeg",
       "size": 256029,
       "width": 2000,
@@ -13,7 +13,7 @@
     {
       "ref": "heroCampus",
       "key": "mockup/images/hero-campus.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/hero-campus.jpg",
+      "url": "/media/mockup/images/hero-campus.jpg",
       "mime": "image/jpeg",
       "size": 411808,
       "width": 2000,
@@ -23,7 +23,7 @@
     {
       "ref": "heroLaw",
       "key": "mockup/images/hero-law.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/hero-law.jpg",
+      "url": "/media/mockup/images/hero-law.jpg",
       "mime": "image/jpeg",
       "size": 183113,
       "width": 2000,
@@ -33,7 +33,7 @@
     {
       "ref": "testLat",
       "key": "mockup/images/test-lat.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/test-lat.jpg",
+      "url": "/media/mockup/images/test-lat.jpg",
       "mime": "image/jpeg",
       "size": 237213,
       "width": 2000,
@@ -43,7 +43,7 @@
     {
       "ref": "testLawgat",
       "key": "mockup/images/test-lawgat.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/test-lawgat.jpg",
+      "url": "/media/mockup/images/test-lawgat.jpg",
       "mime": "image/jpeg",
       "size": 296816,
       "width": 2000,
@@ -53,7 +53,7 @@
     {
       "ref": "testHat",
       "key": "mockup/images/test-hat.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/test-hat.jpg",
+      "url": "/media/mockup/images/test-hat.jpg",
       "mime": "image/jpeg",
       "size": 329988,
       "width": 2000,
@@ -63,7 +63,7 @@
     {
       "ref": "testHaat",
       "key": "mockup/images/test-haat.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/test-haat.jpg",
+      "url": "/media/mockup/images/test-haat.jpg",
       "mime": "image/jpeg",
       "size": 306990,
       "width": 2000,
@@ -73,7 +73,7 @@
     {
       "ref": "testUsat",
       "key": "mockup/images/test-usat.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/test-usat.jpg",
+      "url": "/media/mockup/images/test-usat.jpg",
       "mime": "image/jpeg",
       "size": 340225,
       "width": 2000,
@@ -83,7 +83,7 @@
     {
       "ref": "institutions",
       "key": "mockup/images/institutions.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/institutions.jpg",
+      "url": "/media/mockup/images/institutions.jpg",
       "mime": "image/jpeg",
       "size": 268741,
       "width": 2000,
@@ -93,7 +93,7 @@
     {
       "ref": "qualityOmr",
       "key": "mockup/images/quality-omr.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/quality-omr.jpg",
+      "url": "/media/mockup/images/quality-omr.jpg",
       "mime": "image/jpeg",
       "size": 332209,
       "width": 2000,
@@ -103,7 +103,7 @@
     {
       "ref": "qualitySealed",
       "key": "mockup/images/quality-sealed.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/quality-sealed.jpg",
+      "url": "/media/mockup/images/quality-sealed.jpg",
       "mime": "image/jpeg",
       "size": 312827,
       "width": 2000,
@@ -113,7 +113,7 @@
     {
       "ref": "candidateCentre",
       "key": "mockup/images/candidate-centre.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/candidate-centre.jpg",
+      "url": "/media/mockup/images/candidate-centre.jpg",
       "mime": "image/jpeg",
       "size": 354584,
       "width": 2000,
@@ -123,7 +123,7 @@
     {
       "ref": "aboutBuilding",
       "key": "mockup/images/about-building.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/about-building.jpg",
+      "url": "/media/mockup/images/about-building.jpg",
       "mime": "image/jpeg",
       "size": 551895,
       "width": 2000,
@@ -133,7 +133,7 @@
     {
       "ref": "noticeDefault",
       "key": "mockup/images/notice-default.jpg",
-      "url": "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/notice-default.jpg",
+      "url": "/media/mockup/images/notice-default.jpg",
       "mime": "image/jpeg",
       "size": 158235,
       "width": 2000,

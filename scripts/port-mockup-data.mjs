@@ -10,7 +10,7 @@ import sharp from "sharp";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MOCKUP = path.resolve(HERE, "../mockup");
 const OUT = path.resolve(HERE, "../prisma/seed-data/mockup.json");
-const CDN = "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/";
+const MEDIA = "/media/mockup/";
 
 function loadMockup() {
   const noop = () => {};
@@ -41,7 +41,7 @@ async function main() {
     media.push({
       ref: name,
       key: `mockup/images/${m.file}`,
-      url: `${CDN}images/${m.file}`,
+      url: `${MEDIA}images/${m.file}`,
       mime: "image/jpeg",
       size: statSync(local).size,
       width: meta.width,

@@ -5,7 +5,7 @@ import { ADMIN, EDITOR, login } from "./fixtures";
 const FIXTURES = path.join(__dirname, "fixtures");
 
 test.describe("media library", () => {
-  test.skip(!process.env.SPACES_KEY, "Spaces credentials are not available");
+  test.skip(!process.env.UPLOADS_DIR, "UPLOADS_DIR is not set");
 
   test("admin uploads a PDF, sees it in the library and deletes it", async ({ page }) => {
     await login(page, ADMIN);

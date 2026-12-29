@@ -29,7 +29,6 @@ const eslintConfig = [
       "tmp/**",
       "tests/mockup/**",
       "scripts/serve.mjs",
-      "scripts/upload-to-spaces.mjs",
     ],
   },
   {

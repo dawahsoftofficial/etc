@@ -30,7 +30,7 @@ export type SeedReport = Record<
 
 export type SeedEnv = { ADMIN_EMAIL: string; ADMIN_PASSWORD?: string; ADMIN_NAME?: string };
 
-const CDN = "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/";
+const MEDIA = "/media/mockup/";
 const SAMPLE_PDF_KEY = "mockup/files/sample.pdf";
 const date = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
 
@@ -49,13 +49,13 @@ function seedMedia(): Prisma.MediaCreateManyInput[] {
     ...data.media.map(({ ref: _ref, ...m }) => m),
     crest("etc-crest.png", "Education Testing Council crest", 428, 480),
     crest("hec-crest.png", "Higher Education Commission crest", 422, 480),
-    // site photos on Spaces (ETC/mockup/site/)
+    // site photos (mockup/site/)
     ...Object.values(leaderPhotos),
     heroCoverPhoto,
     nsctPhoto,
     {
       key: SAMPLE_PDF_KEY,
-      url: `${CDN}files/sample.pdf`,
+      url: `${MEDIA}files/sample.pdf`,
       mime: "application/pdf",
       size: statSync(path.join(here, "seed-data/files/sample.pdf")).size,
       alt: "",

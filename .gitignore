@@ -1,4 +1,4 @@
-# Secrets: .env (app), .env.cluster.local (cluster admin + Spaces keys for scripts). Never commit them.
+# Secrets: .env (app), .env.cluster.local (cluster admin for scripts). Never commit them.
 .env*
 !.env.example
 

@@ -1,5 +1,4 @@
 // Edge-safe: imported by middleware.ts. Spec §8 security headers.
-const SPACES = "https://sbsi-cdn.sgp1.digitaloceanspaces.com";
 
 /** Per-request Content-Security-Policy. Next adds the nonce to its own scripts; 'strict-dynamic' trusts what they load. */
 export function buildCsp(nonce: string, opts: { dev: boolean }): string {
@@ -7,9 +6,9 @@ export function buildCsp(nonce: string, opts: { dev: boolean }): string {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${opts.dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: ${SPACES}`,
+    "img-src 'self' data: blob:",
     "font-src 'self'",
-    `connect-src 'self' ${SPACES}`,
+    "connect-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

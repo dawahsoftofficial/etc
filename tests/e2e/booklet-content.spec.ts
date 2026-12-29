@@ -116,9 +116,9 @@ test("updated A4 profile: NSCT, result validity, 48 clients and vision", async (
   await expect(page.locator("#client-groups li")).toHaveCount(48);
   await page.goto("/about");
   await expect(page.locator("#vision")).toContainText("Be the enabler for coming generations of students");
-  // site photos come from DigitalOcean Spaces, not the app server
+  // site photos come from media storage, through the image optimizer
   await page.goto("/about#leadership");
   for (const id of ["chairman", "executive-director", "ceo"]) {
-    await expect(page.locator(`#${id} img`)).toHaveAttribute("src", /sbsi-cdn\.sgp1\.digitaloceanspaces\.com%2FETC%2Fmockup%2Fsite%2Fleaders/);
+    await expect(page.locator(`#${id} img`)).toHaveAttribute("src", /%2Fmedia%2Fmockup%2Fsite%2Fleaders/);
   }
 });

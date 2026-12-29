@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "Education Testing Council";
-/** Default share image: the homepage hero photograph on Spaces. */
-export const DEFAULT_OG_IMAGE = "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/images/hero-exam-hall.jpg";
+/** Default share image: the homepage hero photograph (made absolute by metadataBase in app/layout.tsx). */
+export const DEFAULT_OG_IMAGE = "/media/mockup/images/hero-exam-hall.jpg";
 
 export function siteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";

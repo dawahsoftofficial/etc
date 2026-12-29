@@ -40,7 +40,7 @@ export default async function MediaLibraryPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <PageHeader title="Media library" description="Images and documents (PDF, Word, Excel) used across the site. Files are stored on DigitalOcean Spaces under ETC/uploads." />
+      <PageHeader title="Media library" description="Images and documents (PDF, Word, Excel) used across the site. Files are stored on this website’s own server." />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 rounded-xl border border-line bg-white shadow-sm">
           <FilterForm label="Filter media" className="flex flex-wrap items-end gap-3 border-b border-line p-4">

@@ -4,7 +4,7 @@
 export const leaderPhotos = {
   chairman: {
     key: "mockup/site/leaders/niaz-ahmed-akhtar.webp",
-    url: "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/site/leaders/niaz-ahmed-akhtar.webp",
+    url: "/media/mockup/site/leaders/niaz-ahmed-akhtar.webp",
     size: 84500,
     mime: "image/webp",
     width: 640,
@@ -13,7 +13,7 @@ export const leaderPhotos = {
   },
   executiveDirector: {
     key: "mockup/site/leaders/zia-ul-haq.webp",
-    url: "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/site/leaders/zia-ul-haq.webp",
+    url: "/media/mockup/site/leaders/zia-ul-haq.webp",
     size: 57350,
     mime: "image/webp",
     width: 640,
@@ -22,7 +22,7 @@ export const leaderPhotos = {
   },
   ceo: {
     key: "mockup/site/leaders/imtiaz-haider.webp",
-    url: "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/site/leaders/imtiaz-haider.webp",
+    url: "/media/mockup/site/leaders/imtiaz-haider.webp",
     size: 59512,
     mime: "image/webp",
     width: 640,

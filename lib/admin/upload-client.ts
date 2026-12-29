@@ -3,7 +3,7 @@
 import type { MediaItem } from "./media";
 import type { ActionResult } from "./result";
 
-/** Sends one file to /api/admin/uploads with upload progress; the server checks it and stores it on Spaces. */
+/** Sends one file to /api/admin/uploads with upload progress; the server checks it and stores it on this server. */
 export function uploadFile(file: File, alt: string, onProgress: (pct: number) => void): Promise<ActionResult<MediaItem>> {
   return new Promise((resolve) => {
     const fd = new FormData();

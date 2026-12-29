@@ -66,11 +66,11 @@ export function RichTextField({ name, label, defaultValue, hint, required }: { n
   function setLink() {
     if (!editor) return;
     const prev = editor.getAttributes("link").href as string | undefined;
-    const url = window.prompt("Link address (https://… or mailto:…). Leave empty to remove the link.", prev ?? "https://");
+    const url = window.prompt("Link address (https://…, mailto:… or /media/… for a file in the media library). Leave empty to remove the link.", prev ?? "https://");
     if (url === null) return;
     if (!url.trim()) editor.chain().focus().extendMarkRange("link").unsetLink().run();
-    else if (/^(https?:\/\/|mailto:)/i.test(url.trim())) editor.chain().focus().extendMarkRange("link").setLink({ href: url.trim() }).run();
-    else window.alert("Links must start with https://, http:// or mailto:.");
+    else if (/^(https?:\/\/|mailto:|\/media\/)/i.test(url.trim())) editor.chain().focus().extendMarkRange("link").setLink({ href: url.trim() }).run();
+    else window.alert("Links must start with https://, http://, mailto: or /media/.");
   }
 
   const tool = (label: string, pressed: boolean | undefined, run: () => void) => (

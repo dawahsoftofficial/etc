@@ -1,26 +1,26 @@
 import { describe, expect, test } from "vitest";
-import { assertEtcUploadKey, buildUploadKey, checkUpload, declaredMime, EXCEL_XLS, EXCEL_XLSX, fileKind, sniffMime, UPLOAD_RULES, WORD_DOC, WORD_DOCX } from "@/lib/upload-rules";
+import { assertUploadKey, buildUploadKey, checkUpload, declaredMime, EXCEL_XLS, EXCEL_XLSX, fileKind, sniffMime, UPLOAD_RULES, WORD_DOC, WORD_DOCX } from "@/lib/upload-rules";
 
 const d = new Date("2026-10-22T10:00:00Z");
 
 describe("upload keys", () => {
-  test("keys live under ETC/uploads/yyyy/mm with a uuid and a slug of the file name", () => {
-    expect(buildUploadKey("USAT Syllabus (E).PDF", "application/pdf", d, "3f2a")).toBe("ETC/uploads/2026/10/3f2a-usat-syllabus-e.pdf");
-    expect(buildUploadKey("Hero photo.jpeg", "image/jpeg", d, "ab12")).toBe("ETC/uploads/2026/10/ab12-hero-photo.jpg");
-    expect(buildUploadKey("Answer Key.DOCX", WORD_DOCX, d, "ab12")).toBe("ETC/uploads/2026/10/ab12-answer-key.docx");
-    expect(buildUploadKey("Merit list.xls", EXCEL_XLS, d, "ab12")).toBe("ETC/uploads/2026/10/ab12-merit-list.xls");
+  test("keys live under uploads/yyyy/mm with a uuid and a slug of the file name", () => {
+    expect(buildUploadKey("USAT Syllabus (E).PDF", "application/pdf", d, "3f2a")).toBe("uploads/2026/10/3f2a-usat-syllabus-e.pdf");
+    expect(buildUploadKey("Hero photo.jpeg", "image/jpeg", d, "ab12")).toBe("uploads/2026/10/ab12-hero-photo.jpg");
+    expect(buildUploadKey("Answer Key.DOCX", WORD_DOCX, d, "ab12")).toBe("uploads/2026/10/ab12-answer-key.docx");
+    expect(buildUploadKey("Merit list.xls", EXCEL_XLS, d, "ab12")).toBe("uploads/2026/10/ab12-merit-list.xls");
   });
   test("names with nothing usable fall back to 'file'", () => {
-    expect(buildUploadKey("داخلہ.pdf", "application/pdf", d, "ab")).toBe("ETC/uploads/2026/10/ab-file.pdf");
+    expect(buildUploadKey("داخلہ.pdf", "application/pdf", d, "ab")).toBe("uploads/2026/10/ab-file.pdf");
   });
   test("the extension comes from the checked MIME type, not the file name", () => {
-    expect(buildUploadKey("x.php.png", "image/png", d, "c1")).toBe("ETC/uploads/2026/10/c1-x-php.png");
+    expect(buildUploadKey("x.php.png", "image/png", d, "c1")).toBe("uploads/2026/10/c1-x-php.png");
   });
-  test("assertEtcUploadKey refuses anything outside ETC/uploads", () => {
-    expect(() => assertEtcUploadKey("ETC/uploads/2026/10/ab-file.pdf")).not.toThrow();
-    for (const ok of ["doc", "docx", "xls", "xlsx"]) expect(() => assertEtcUploadKey(`ETC/uploads/2026/10/ab-file.${ok}`)).not.toThrow();
-    for (const bad of ["ETC/mockup/x.jpg", "ETC/uploads/2026/10/../../x.pdf", "other/ETC/uploads/2026/10/a.pdf", "ETC/uploads/2026/10/a.exe", "/ETC/uploads/2026/10/a.pdf"]) {
-      expect(() => assertEtcUploadKey(bad), bad).toThrow("Refusing key outside ETC/uploads/");
+  test("assertUploadKey refuses anything outside uploads", () => {
+    expect(() => assertUploadKey("uploads/2026/10/ab-file.pdf")).not.toThrow();
+    for (const ok of ["doc", "docx", "xls", "xlsx"]) expect(() => assertUploadKey(`uploads/2026/10/ab-file.${ok}`)).not.toThrow();
+    for (const bad of ["mockup/x.jpg", "uploads/2026/10/../../x.pdf", "other/uploads/2026/10/a.pdf", "uploads/2026/10/a.exe", "/uploads/2026/10/a.pdf"]) {
+      expect(() => assertUploadKey(bad), bad).toThrow("Refusing key outside uploads/");
     }
   });
 });

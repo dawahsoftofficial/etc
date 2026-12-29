@@ -2,7 +2,7 @@ import sanitizeHtml from "sanitize-html";
 
 /**
  * Allow-list for notice bodies and leadership messages (spec §6): h2–h4, paragraphs, line breaks, lists, bold/italic,
- * links (http, https, mailto — always rel="noopener noreferrer") and blockquotes. Everything else is removed;
+ * links (http, https, mailto or a media file on this site — always rel="noopener noreferrer") and blockquotes. Everything else is removed;
  * disallowed wrappers such as h1 keep their text.
  */
 export function sanitizeRichText(html: string): string {
@@ -19,7 +19,7 @@ export function sanitizeRichText(html: string): string {
       a: (tagName, attribs) => {
         // checked here because transformTags runs before sanitize-html's own scheme filter
         const href = attribs.href?.trim() ?? "";
-        const safe: Record<string, string> = /^(https?:|mailto:)/i.test(href) ? { href, rel: "noopener noreferrer" } : {};
+        const safe: Record<string, string> = /^(https?:|mailto:|\/media\/)/i.test(href) ? { href, rel: "noopener noreferrer" } : {};
         return { tagName, attribs: safe };
       },
     },

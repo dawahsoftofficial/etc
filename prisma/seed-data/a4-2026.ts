@@ -4,7 +4,7 @@ import type { ClientSector } from "@prisma/client";
 
 export const nsctPhoto = {
   key: "mockup/site/tests/nsct-cbt.jpg",
-  url: "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/site/tests/nsct-cbt.jpg",
+  url: "/media/mockup/site/tests/nsct-cbt.jpg",
   size: 131323,
   mime: "image/jpeg",
   width: 1600,

@@ -44,7 +44,7 @@ describe("gate (admins-only)", () => {
   });
 
   test("the sign-in page, what it loads, and the health check stay open", () => {
-    for (const path of ["/admin/login", "/api/auth/session", "/api/auth/callback/credentials", "/brand/etc-crest.png", "/_next/static/a.js", "/favicon.ico", "/icon.png", "/apple-icon.png", "/api/health"]) {
+    for (const path of ["/admin/login", "/api/auth/session", "/api/auth/callback/credentials", "/brand/etc-crest.png", "/_next/static/a.js", "/favicon.ico", "/icon.png", "/apple-icon.png", "/api/health", "/media/uploads/2026/12/ab-form.pdf"]) {
       expect(openWhilePrivate(path), path).toBe(true);
       expect(as(path, false), path).toEqual({ kind: "next" });
     }
@@ -66,7 +66,7 @@ describe("gate (admins-only)", () => {
   });
 
   test("look-alike paths are not mistaken for open ones", () => {
-    for (const path of ["/api/healthz", "/api/authx", "/brandx/a.png", "/api/health/x"]) expect(openWhilePrivate(path), path).toBe(false);
+    for (const path of ["/api/healthz", "/api/authx", "/brandx/a.png", "/media", "/mediax/a.png", "/api/health/x"]) expect(openWhilePrivate(path), path).toBe(false);
   });
 });
 

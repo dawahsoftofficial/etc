@@ -2,7 +2,7 @@
 // mockup/index.html. *Asterisks* in a title show those words in gold.
 export const heroCoverPhoto = {
   key: "mockup/site/hero/cover-assessment.jpg",
-  url: "https://sbsi-cdn.sgp1.digitaloceanspaces.com/ETC/mockup/site/hero/cover-assessment.jpg",
+  url: "/media/mockup/site/hero/cover-assessment.jpg",
   size: 186421,
   mime: "image/jpeg",
   width: 1713,

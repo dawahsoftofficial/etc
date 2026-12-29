@@ -185,8 +185,8 @@ async function main() {
     console.log("  skip clients: the list was edited in the admin panel");
   }
 
-  // ---- Site photos now served from Spaces (ETC/mockup/site/) instead of the app's public/ folder ----
-  const LOCAL_TO_SPACES: [local: string, spaces: string][] = [
+  // ---- Site photos now served from media storage (mockup/site/) instead of the app's public/ folder ----
+  const LOCAL_TO_MEDIA: [local: string, media: string][] = [
     ["local/img/leaders/niaz-ahmed-akhtar.webp", leaderPhotos.chairman.key],
     ["local/img/leaders/zia-ul-haq.webp", leaderPhotos.executiveDirector.key],
     ["local/img/leaders/imtiaz-haider.webp", leaderPhotos.ceo.key],
@@ -194,11 +194,11 @@ async function main() {
     ["local/img/hero/cover-assessment.jpg", heroCoverPhoto.key],
     ["local/img/tests/nsct-cbt.jpg", nsctPhoto.key],
   ];
-  for (const [localKey, spacesKey] of LOCAL_TO_SPACES) {
+  for (const [localKey, mediaKey] of LOCAL_TO_MEDIA) {
     const local = await prisma.media.findUnique({ where: { key: localKey } });
     if (!local) continue;
     if (apply) {
-      const target = await prisma.media.findUniqueOrThrow({ where: { key: spacesKey } });
+      const target = await prisma.media.findUniqueOrThrow({ where: { key: mediaKey } });
       await prisma.$transaction([
         prisma.leader.updateMany({ where: { photoId: local.id }, data: { photoId: target.id } }),
         prisma.heroSlide.updateMany({ where: { imageId: local.id }, data: { imageId: target.id } }),
@@ -208,7 +208,7 @@ async function main() {
         prisma.media.delete({ where: { id: local.id } }),
       ]);
     }
-    await audit("Media", localKey, `Now served from Spaces: ${spacesKey}`);
+    await audit("Media", localKey, `Now served from media storage: ${mediaKey}`);
   }
 
   console.log(changes.length ? changes.map((c) => `  ${apply ? "changed" : "would change"} ${c}`).join("\n") : "  nothing to change");

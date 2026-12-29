@@ -20,6 +20,6 @@ test("pages carry a canonical URL, a description and noindex outside production"
   await expect(page).toHaveTitle("USAT — Undergraduate Studies Admission Test | Education Testing Council");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/tests\/usat$/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /test-usat\.jpg|_next\/image|digitaloceanspaces/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https?:\/\/.+\/media\/mockup\/images\/test-usat\.jpg$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });

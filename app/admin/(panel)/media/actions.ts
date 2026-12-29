@@ -7,8 +7,8 @@ import { mediaKindWhere, toMediaItem, type MediaItem, type MediaKind } from "@/l
 import { findMediaUsage, mediaInUseMessage } from "@/lib/admin/media-usage";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
+import { deleteUpload } from "@/lib/media-storage";
 import { can } from "@/lib/rbac";
-import { deleteObject } from "@/lib/spaces";
 
 export const updateMediaAlt = defineAction({
   permission: "media:upload",
@@ -28,7 +28,7 @@ export const updateMediaAlt = defineAction({
   message: "Alt text saved",
 });
 
-/** Admin only. Refused while the file is used anywhere (Review Focus 2); only ETC/uploads objects leave storage. */
+/** Admin only. Refused while the file is used anywhere (Review Focus 2); only files under uploads/ are removed from disk. */
 export const deleteMedia = defineAction({
   permission: "media:delete",
   schema: z.object({ id: z.number().int() }),
@@ -40,7 +40,7 @@ export const deleteMedia = defineAction({
     const usage = await findMediaUsage(id);
     if (usage.length) throw new UserFacingError(mediaInUseMessage(usage));
     await prisma.media.delete({ where: { id } });
-    if (m.key.startsWith("ETC/uploads/")) await deleteObject(m.key);
+    if (m.key.startsWith("uploads/")) await deleteUpload(m.key);
     return { id, name: toMediaItem(m).name };
   },
   entityId: (d) => String(d.id),
