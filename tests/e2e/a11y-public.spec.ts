@@ -13,12 +13,11 @@ const PATHS = [
   "/institutions",
   "/quality",
   "/news",
-  "/news/public-notice-gre-hat-general-haat-subject-tests-fall-2027",
+  "/news/usat-reg-dec-2026",
   "/results",
   "/gallery",
   "/resources",
   "/faqs",
-  "/contact",
   "/nope",
 ];
 

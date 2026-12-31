@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { PrismaClient } from "@prisma/client";
-import { ADMIN, EDITOR, login } from "./fixtures";
+import { ADMIN, deleteInAdmin, EDITOR, login } from "./fixtures";
 
 const prisma = new PrismaClient();
 
@@ -28,9 +28,10 @@ test("admin creates and publishes a notice and it appears on /news", async ({ pa
   await expect(page).toHaveURL(/\/admin\/notices\/\d+$/);
   await expect(page.getByRole("link", { name: /View on site/ })).toHaveAttribute("href", "/news/e2e-test-notice");
   await page.goto("/news?q=E2E");
-  await expect(page.getByText("E2E Test notice")).toBeVisible();
+  await expect(page.locator("#notice-list").getByRole("link", { name: "E2E Test notice" })).toBeVisible();
   await page.goto("/news/e2e-test-notice");
   await expect(page.getByText("E2E body paragraph.")).toBeVisible();
+  await deleteInAdmin(page, "notices", "E2E Test notice");
 });
 
 test("missing fields show inline errors and a focused summary", async ({ page }) => {

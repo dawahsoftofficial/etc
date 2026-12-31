@@ -12,7 +12,6 @@ test.beforeEach(async ({ request }) => {
 test.afterAll(async ({ request }) => {
   await request.post("/api/test/reset-limits");
   await prisma.enquiry.deleteMany({ where: { email: EMAIL } });
-  await prisma.contactMessage.deleteMany({ where: { email: EMAIL } });
   await prisma.$disconnect();
 });
 
@@ -20,7 +19,7 @@ const form = (page: Page) => page.locator("main form");
 const summary = (page: Page) => page.locator("main").getByRole("alert");
 
 async function fillEnquiry(page: Page, organization: string) {
-  await page.goto("/institutions#enquiry");
+  await page.goto("/institutions"); // no #enquiry: going to the same address with a hash would not reload the form
   await form(page).getByLabel(/^Organization/).fill(organization);
   await form(page).getByLabel(/^Contact person/).fill("E2E Officer");
   await form(page).getByLabel(/^Official email/).fill(EMAIL);
@@ -28,15 +27,6 @@ async function fillEnquiry(page: Page, organization: string) {
   await form(page).getByLabel(/^Estimated candidates/).fill("1200");
   await form(page).getByLabel(/^Timeline/).selectOption("1–3 months");
   await form(page).getByLabel(/^Message/).fill("Screening test for 40 posts.");
-}
-
-async function sendContact(page: Page, n: number) {
-  await page.goto("/contact");
-  await form(page).getByLabel(/^Full name/).fill(`E2E Contact ${n}`);
-  await form(page).getByLabel(/^Email/).fill(EMAIL);
-  await form(page).getByLabel(/^Subject/).selectOption("Results");
-  await form(page).getByLabel(/^Message/).fill(`Message number ${n}.`);
-  await page.getByRole("button", { name: "Send message" }).click();
 }
 
 test("an empty enquiry shows seven errors, focuses the summary and keeps what was typed", async ({ page }) => {
@@ -74,14 +64,17 @@ test("a filled honeypot looks successful but stores nothing", async ({ page }) =
   expect(await prisma.enquiry.count({ where: { organization: "E2E Honeypot Org" } })).toBe(0);
 });
 
-test("the sixth contact message in an hour is refused with the rate-limit message", async ({ page }) => {
+// The contact form shares this limiter, but its page isn't live (/contact redirects to HEC's help desk).
+test("the sixth enquiry in an hour is refused with the rate-limit message", async ({ page }) => {
   for (let n = 1; n <= 5; n++) {
-    await sendContact(page, n);
-    await expect(page.getByRole("status").filter({ hasText: "Thank you — your message has been received" })).toBeVisible();
+    await fillEnquiry(page, `E2E Limit Org ${n}`);
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Thank you — your enquiry has been received" })).toBeVisible();
   }
-  await sendContact(page, 6);
+  await fillEnquiry(page, "E2E Limit Org 6");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(summary(page)).toContainText("You've sent several messages in the last hour. Please try again later or call the helpline.");
-  await expect(form(page).getByLabel(/^Full name/)).toHaveValue("E2E Contact 6");
-  expect(await prisma.contactMessage.count({ where: { email: EMAIL } })).toBe(5);
+  await expect(form(page).getByLabel(/^Organization/)).toHaveValue("E2E Limit Org 6");
+  expect(await prisma.enquiry.count({ where: { organization: { startsWith: "E2E Limit Org" } } })).toBe(5);
   await expect(form(page)).toBeVisible();
 });

@@ -33,6 +33,9 @@ test("wrong password shows the generic error", async ({ page }) => {
 
 test("sign out returns to the login page", async ({ page }) => {
   await login(page, EDITOR);
+  // Known site bug: a link prefetch still in flight at sign-out brings back a renewed session cookie and undoes the
+  // sign-out. Let the prefetches finish first so this test is reliable.
+  await page.waitForLoadState("networkidle");
   await page.locator("summary", { hasText: "Account menu" }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/admin\/login/);

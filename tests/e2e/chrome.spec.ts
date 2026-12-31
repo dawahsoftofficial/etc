@@ -68,8 +68,10 @@ test.describe("desktop chrome", () => {
     await expect(page.getByRole("contentinfo")).toContainText("Merit · Transparency · Fairness · Quality");
     const ticker = page.getByRole("region", { name: "Latest News" });
     await expect(ticker.getByRole("link", { name: "Latest News", exact: true })).toHaveAttribute("href", "/news");
-    const latest = page.locator("#home-notices h3 a").first();
-    await expect(ticker.getByRole("list").getByRole("link").first()).toHaveAttribute("href", (await latest.getAttribute("href"))!);
+    // the ticker leads with the notice at the top of the news page
+    const newest = (await ticker.getByRole("list").getByRole("link").first().getAttribute("href"))!;
+    await page.goto("/news");
+    await expect(page.locator("#notice-list").getByRole("link").first()).toHaveAttribute("href", newest);
 
     const track = ticker.locator(".news-ticker-track");
     await ticker.getByRole("button", { name: "Pause news ticker" }).click();

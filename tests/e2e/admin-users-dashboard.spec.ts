@@ -36,7 +36,7 @@ test("a deactivated user's next action is refused", async ({ page, browser }) =>
   await tmp.goto("/admin/faqs/new");
   await tmp.getByLabel(/^Topic/).selectOption("FEES");
   await tmp.getByLabel(/^Question/).fill("E2E Deactivated user question");
-  await tmp.getByLabel(/^Answer/).fill("Should not be saved.");
+  await tmp.getByRole("textbox", { name: "Answer" }).fill("Should not be saved.");
 
   await page.getByRole("switch", { name: "Active" }).uncheck();
   await page.getByRole("button", { name: "Save" }).click();

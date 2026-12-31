@@ -19,22 +19,21 @@ test.afterAll(async () => {
   await prisma.$disconnect();
 });
 
-test("an admin changes the helpline and the footer and contact page show it", async ({ page }) => {
+test("an admin changes the helpline and the site footer shows it", async ({ page }) => {
   await login(page, ADMIN);
   await page.goto("/admin/settings");
   await page.getByLabel(/^Helpline/).fill("E2E 051-0000000");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
-  await page.goto("/contact");
-  await expect(page.locator("#support")).toContainText("E2E 051-0000000");
+  await page.goto("/about");
   await expect(page.getByRole("contentinfo")).toContainText("E2E 051-0000000");
 
   await page.goto("/admin/settings");
   await page.getByLabel(/^Helpline/).fill(helpline);
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("status").filter({ hasText: /^Saved$/ })).toBeVisible();
-  await page.goto("/contact");
-  await expect(page.locator("#support")).toContainText(helpline);
+  await page.goto("/about");
+  await expect(page.getByRole("contentinfo")).toContainText(helpline);
 });
 
 test("an invalid notification email is refused", async ({ page }) => {

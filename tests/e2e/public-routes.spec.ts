@@ -1,5 +1,15 @@
 import { test, expect } from "@playwright/test";
-import { dismissLatestAnnouncement } from "./fixtures";
+import { PrismaClient } from "@prisma/client";
+import { ADMIN, chooseSamplePdf, deleteInAdmin, dismissLatestAnnouncement, login, publish } from "./fixtures";
+
+const prisma = new PrismaClient();
+
+test.afterAll(async () => {
+  // safety net: the tests delete these through the admin panel themselves
+  await prisma.advertisement.deleteMany({ where: { title: { startsWith: "E2E " } } });
+  await prisma.resource.deleteMany({ where: { title: { startsWith: "E2E " } } });
+  await prisma.$disconnect();
+});
 
 test.describe("home", () => {
   test("the homepage popup, when it opens, closes with Escape and stays closed for the rest of the visit", async ({ page }) => {
@@ -26,11 +36,32 @@ test.describe("home", () => {
     await expect(page.locator("main :is(#quote-title, #services-title, #protect-title, #journeys-title, #tests-title, #home-tests, #home-results, #home-notices)")).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Candidate shortcuts" })).toHaveCount(0);
     const adverts = page.getByRole("complementary", { name: "Advertisements" });
-    await expect(adverts.locator("#home-adverts li").first()).toBeVisible();
     await expect(adverts.getByRole("link", { name: "All advertisements" })).toHaveAttribute("href", "/advertisements");
   });
 
+  // The seed has no adverts, so this test publishes its own.
+  test("a published advert is listed on the homepage and opens its file", async ({ page }) => {
+    const title = "E2E Admission advert";
+    await login(page, ADMIN);
+    await page.goto("/admin/advertisements/new");
+    await page.getByLabel(/^Title/).fill(title);
+    await chooseSamplePdf(page);
+    await publish(page);
+    await page.goto("/");
+    await dismissLatestAnnouncement(page);
+    await expect(page.locator("#home-adverts").getByRole("link", { name: title })).toHaveAttribute("href", /\.pdf$/);
+    await deleteInAdmin(page, "advertisements", title);
+  });
+
   test("News & Updates tabs switch between admissions and notifications", async ({ page }) => {
+    // the seed has no notifications, so publish one
+    const title = "E2E Notification";
+    await login(page, ADMIN);
+    await page.goto("/admin/notifications/new");
+    await page.getByLabel(/^Title/).fill(title);
+    await chooseSamplePdf(page);
+    await publish(page);
+
     await page.goto("/");
     await dismissLatestAnnouncement(page);
     const tabs = page.getByRole("tablist", { name: "News and updates" });
@@ -40,8 +71,9 @@ test.describe("home", () => {
     await expect(lists).toHaveText([/^Incoming/, /^Open/, /^Past/]);
     await expect(page.getByRole("link", { name: "All admissions / projects" })).toHaveAttribute("href", "/open-applications");
     await tabs.getByRole("tab", { name: "Notifications" }).click();
-    await expect(page.getByRole("list", { name: "Notifications" }).getByRole("link").first()).toBeVisible();
+    await expect(page.getByRole("list", { name: "Notifications" }).getByRole("link", { name: title })).toBeVisible();
     await expect(page.getByRole("link", { name: "All notifications" })).toHaveAttribute("href", "/resources?type=notification");
+    await deleteInAdmin(page, "notifications", title);
   });
 
   test("Resources tabs show answer keys, syllabi and sample papers beside other resources", async ({ page }) => {
@@ -71,9 +103,9 @@ test("application directory separates new, incoming and past projects", async ({
   await status.getByRole("link", { name: "Past projects" }).click();
   await expect(page).toHaveURL(/status=closed/);
   const closed = page.getByRole("list", { name: "Past projects" });
-  await expect(closed.getByRole("link", { name: /View notice for USAT – Undergraduate Studies Admission Test/ })).toHaveAttribute(
+  await expect(closed.getByRole("link", { name: /View notice for Recruitment test for Federal Directorate of Education posts/ })).toHaveAttribute(
     "href",
-    "/news/usat-registration-closed-24-november-2026",
+    "/news/recruit-fde-2026",
   );
 });
 
@@ -94,16 +126,16 @@ test("results archive filters by test and search term", async ({ page }) => {
   await page.getByLabel("Related test").selectOption("usat");
   await expect(page).toHaveURL(/test=usat/);
   const notices = page.getByRole("list", { name: "Result notices" });
-  await expect(notices.getByRole("link", { name: "USAT result announced: test held on 25 October 2026" })).toHaveAttribute(
+  await expect(notices.getByRole("link", { name: "USAT September 2026 results announced" })).toHaveAttribute(
     "href",
-    "/news/usat-result-test-held-25-october-2026",
+    "/news/usat-result-sep-2026",
   );
-  await expect(notices.getByRole("link", { name: /LAT result/ })).toHaveCount(0);
+  await expect(notices.getByRole("link", { name: "LAT first session 2026 results announced" })).toHaveCount(0);
   await page.getByLabel("Search result notices").fill("no-matching-result-for-e2e");
   await expect(page.getByText("No results match your filters.")).toBeVisible();
   await page.getByRole("link", { name: "Reset filters" }).click();
   await expect(page).toHaveURL(/\/results$/);
-  await expect(notices.getByRole("link", { name: /LAT result/ })).toBeVisible();
+  await expect(notices.getByRole("link", { name: "LAT first session 2026 results announced" })).toBeVisible();
 });
 
 const STATIC_PAGES: [string, string[]][] = [
@@ -237,10 +269,10 @@ test.describe("news", () => {
   });
 
   test("a notice page renders body, attachments and related notices", async ({ page }) => {
-    await page.goto("/news/public-notice-gre-hat-general-haat-subject-tests-fall-2027");
-    await expect(page.getByRole("heading", { level: 1, name: /Public notice: GRE\/HAT-General and HAAT-Subject tests/ })).toBeVisible();
-    await expect(page.getByText(/Under HEC notification No\. 15-54/)).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Annex-I:/ })).toHaveAttribute("href", /annex-i\.pdf$/);
+    await page.goto("/news/usat-reg-dec-2026");
+    await expect(page.getByRole("heading", { level: 1, name: "USAT December 2026 session: registration open" })).toBeVisible();
+    await expect(page.getByText(/Candidates must register and pay through the official ETC portal only/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "USAT candidate instructions" })).toHaveAttribute("href", /sample\.pdf$/);
     await expect(page.getByRole("heading", { name: "Related Notices" })).toBeVisible();
   });
 
@@ -252,9 +284,9 @@ test.describe("news", () => {
 });
 
 test.describe("resources, faqs, contact", () => {
-  test("/resources?type=guide shows the HEC instructions and SOPs with PDF links", async ({ page }) => {
+  test("/resources?type=guide shows only guides, with PDF links", async ({ page }) => {
     await page.goto("/resources?type=guide");
-    await expect(page.locator("#resource-list > li")).toHaveCount(5);
+    await expect(page.locator("#resource-list > li")).toHaveCount(9);
     await expect(page.locator("#resource-list a").first()).toHaveAttribute("href", /\.pdf$/);
     await expect(page.getByLabel("Resource type")).toHaveValue("guide");
   });
@@ -275,7 +307,7 @@ test.describe("resources, faqs, contact", () => {
 
   test("FAQ topics filter and the accordion opens an answer", async ({ page }) => {
     await page.goto("/faqs");
-    await page.getByRole("group", { name: "Topics" }).getByRole("button", { name: /Fees/ }).click();
+    await page.getByRole("group", { name: "Topics" }).getByRole("button", { name: "Applying & fees" }).click();
     await expect(page.getByRole("status")).toHaveText("2 questions");
     const q = page.getByRole("button", { name: /How much does each test cost\?/ });
     await q.click();
@@ -283,11 +315,10 @@ test.describe("resources, faqs, contact", () => {
     await expect(page.getByText(/LAT Rs\. 2,000/)).toBeVisible();
   });
 
-  test("/contact shows settings-driven support details and the form", async ({ page }) => {
-    await page.goto("/contact");
-    await expect(page.locator("#support")).toContainText("051-90408184");
-    await expect(page.locator("#office")).toContainText("Higher Education Commission, Islamabad");
-    await expect(page.getByLabel(/Full name/)).toBeVisible();
-    await expect(page.getByLabel(/Subject/)).toBeVisible();
+  // Not followed: the help desk is an outside site.
+  test("/contact redirects to HEC's online help desk", async ({ request }) => {
+    const res = await request.get("/contact", { maxRedirects: 0 });
+    expect(res.status()).toBe(307);
+    expect(res.headers().location).toBe("https://onlinehelp.hec.gov.pk");
   });
 });

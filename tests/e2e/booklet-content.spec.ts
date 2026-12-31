@@ -100,11 +100,12 @@ test("institutions and candidate services carry the booklet's additions", async 
 });
 
 test("contact details from the booklet", async ({ page }) => {
-  await page.goto("/contact");
-  await expect(page.locator("#support")).toContainText("051-90408184");
-  await expect(page.locator("#support")).toContainText("etc@hec.gov.pk");
-  await expect(page.locator("#office")).toContainText("Higher Education Commission, Islamabad");
-  await expect(page.locator("main")).not.toContainText("[to be provided]");
+  await page.goto("/about");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toContainText("051-90408184");
+  await expect(footer).toContainText("etc@hec.gov.pk");
+  await expect(footer).toContainText("Higher Education Commission, Islamabad");
+  await expect(footer).not.toContainText("[to be provided]");
 });
 
 test("updated A4 profile: NSCT, result validity, 48 clients and vision", async ({ page }) => {

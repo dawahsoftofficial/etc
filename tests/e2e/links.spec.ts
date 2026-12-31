@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 // Port of the mockup's links test: every internal link reachable from the 13 templates resolves (no 404s).
-const START = ["/", "/about", "/tests", "/tests/usat", "/candidate-services", "/institutions", "/quality", "/news", "/news/public-notice-gre-hat-general-haat-subject-tests-fall-2027", "/resources", "/faqs", "/contact"];
+const START = ["/", "/about", "/tests", "/tests/usat", "/candidate-services", "/institutions", "/quality", "/news", "/news/usat-reg-dec-2026", "/resources", "/faqs"];
 
 test("no internal link returns 404", async ({ page, request }) => {
   test.setTimeout(300_000);
@@ -24,7 +24,7 @@ test("no internal link returns 404", async ({ page, request }) => {
 });
 
 test("every in-page anchor on a template points at an element that exists", async ({ page }) => {
-  for (const path of ["/about", "/quality", "/institutions", "/candidate-services", "/contact", "/tests/usat"]) {
+  for (const path of ["/about", "/quality", "/institutions", "/candidate-services", "/tests/usat"]) {
     await page.goto(path);
     const missing = await page.$$eval('a[href^="#"]:not([target="_blank"])', (as) =>
       as.map((a) => a.getAttribute("href")!.slice(1)).filter((id) => id && !document.getElementById(id)),
