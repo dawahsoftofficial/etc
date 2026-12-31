@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { authConfig } from "./auth.config";
+import { dropSessionCookie, renewsSession } from "@/lib/auth/session-renewal";
 import { buildCsp, securityHeaders } from "@/lib/csp";
 import { MEDIA_PREFIX } from "@/lib/media-path";
 import { gate, siteVisibility } from "@/lib/site-gate";
@@ -64,7 +65,7 @@ const guarded = auth((req) => act(req, !!req.auth?.user));
 const ICONS = new Set(["/favicon.ico", "/icon.png", "/apple-icon.png"]);
 const isStaticAsset = (path: string) => path.startsWith("/_next/static/") || path.startsWith("/_next/image") || ICONS.has(path);
 
-export default function middleware(req: NextRequest, ev: NextFetchEvent) {
+export default async function middleware(req: NextRequest, ev: NextFetchEvent) {
   const path = req.nextUrl.pathname;
   if (isStaticAsset(path)) return NextResponse.next();
   // Media is open to everyone and cached for a year, so no session lookup: its cookies must never land in a shared cache.
@@ -72,7 +73,9 @@ export default function middleware(req: NextRequest, ev: NextFetchEvent) {
   if (path.startsWith(MEDIA_PREFIX)) return NextResponse.next();
   // Once the site is public, only the admin panel needs the session lookup.
   if (siteVisibility(process.env.SITE_VISIBILITY) === "public" && !path.startsWith("/admin")) return next(req);
-  return guarded(req, ev as never);
+  const res = (await guarded(req, ev as never)) as unknown as Response;
+  if (!renewsSession(req.method, req.headers.get("sec-fetch-mode"))) dropSessionCookie(res.headers);
+  return res;
 }
 
 // Every request passes through, so while the site is admins-only the gate also covers pages, images and downloads.
